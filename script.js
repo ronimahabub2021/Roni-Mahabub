@@ -4,8 +4,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initThemeToggle();
     initMobileMenu();
     initSmoothScroll();
-    initCounters();
-    initSkillBars();
+    
+    
     initContactForm();
     initBackToTop();
     initCurrentYear();
