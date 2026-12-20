@@ -28,11 +28,11 @@ function initChatbot() {
         
         skills: [
             "Roni specializes in:",
-            "• Machine Learning: Scikit-learn, Pandas, NumPy, Feature Engineering, XGBoost",
-            "• Deep Learning: TensorFlow, PyTorch, Keras, Neural Networks, CNN/RNN",
-            "• NLP: Transformers, BERT, spaCy, NLTK, HuggingFace",
-            "• Computer Vision: OpenCV, YOLO, Image Processing",
-            "• Deployment: FastAPI, Streamlit, Docker, AWS/GCP",
+            "• LLM Agents & RAG: LangGraph, Gemini/OpenAI/Claude APIs, prompt engineering",
+            "• AI Automation: n8n workflows, webhooks, REST APIs, Telegram",
+            "• Machine Learning: scikit-learn, TensorFlow/Keras, Pandas, NumPy",
+            "• Backend & Data: FastAPI, PostgreSQL, SQLite, Next.js, TypeScript, React",
+            "• Deployment: Docker, Render, Git & GitHub",
             "• Programming: Python, SQL, Git, Jupyter"
         ],
         
