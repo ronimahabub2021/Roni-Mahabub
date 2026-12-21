@@ -1,1122 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Md. Roni Mahabub 🧠 AI Engineer Portfolio</title>
-    
-    <!-- AI Brain Icon as Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
-    
-    <!-- External Libraries -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- CSS Files -->
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="chatbot.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Md. Roni Mahabub — AI Engineer | AI Automation Engineer</title>
+<meta name="description" content="Md. Roni Mahabub builds intelligent AI systems, AI agents, RAG applications and n8n + FastAPI business automation. Live demos, code, architecture and tests on GitHub.">
+<meta name="author" content="Md. Roni Mahabub">
+<meta property="og:title" content="Md. Roni Mahabub — AI Engineer | AI Automation Engineer">
+<meta property="og:description" content="Building intelligent AI systems, agents & business automation solutions. 5 live demos on GitHub.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a1226'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='%23ff8c00' text-anchor='middle'>R</text></svg>">
+<style>
+:root{--bg:#070d1d;--bg2:#0a1226;--card:#101a33;--line:#1e2c4f;--text:#e8eef9;--muted:#a9b8d4;--accent:#ff8c00;--accent2:#00c8b4;--radius:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(7,13,29,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--text)}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+nav ul a{color:var(--muted);font-size:.95rem}
+nav ul a:hover{color:var(--text);text-decoration:none}
+section{padding:72px 0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:10px}
+h2 .bar{color:var(--accent)}
+.sub{color:var(--muted);max-width:720px;margin-bottom:36px}
+.hero{padding:88px 0 64px;background:radial-gradient(900px 420px at 85% -10%,#16295c 0%,transparent 60%),var(--bg)}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;margin-bottom:14px}
+.hero .role{font-size:clamp(1.15rem,3vw,1.5rem);color:var(--accent2);font-weight:700;margin:12px 0}
+.hero p{color:var(--muted);max-width:680px;font-size:1.08rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);color:var(--text);background:var(--card)}
+.btn:hover{text-decoration:none;border-color:var(--accent2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#14100a}
+.btn.primary:hover{background:#ffa133}
+.hero img.banner{width:100%;border-radius:var(--radius);border:1px solid var(--line);margin-top:44px;display:block}
+.grid{display:grid;gap:22px}
+.grid.cols3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid.cols2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card h3{margin-bottom:10px;font-size:1.15rem}
+.card p{color:var(--muted);font-size:.97rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tag{font-size:.8rem;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--bg2)}
+.project{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.project img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
+.project .body{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.project .status{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+.project .links{margin-top:auto;padding-top:14px;display:flex;gap:16px;font-weight:700}
+.ps{font-size:.93rem;color:var(--muted)}
+.ps b{color:var(--text)}
+ul.feat{margin:6px 0 0 18px;color:var(--muted);font-size:.93rem}
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:28px;display:grid;gap:30px}
+.timeline .item{position:relative}
+.timeline .item::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.timeline h3{font-size:1.1rem}
+.timeline .meta{color:var(--accent2);font-size:.9rem;font-weight:600}
+.timeline p{color:var(--muted);font-size:.97rem;max-width:760px}
+.contact-box{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:48px 24px}
+.contact-box p{color:var(--muted);max-width:560px;margin:0 auto}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.note{font-size:.88rem;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin-top:26px}
+@media(max-width:640px){section{padding:52px 0}.hero{padding:56px 0 44px}nav ul{gap:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="light-mode">
-    
-    <!-- Popup Overlay -->
-    <div class="popup-overlay" id="popupOverlay"></div>
-
-    <!-- Visitor Welcome Popup -->
-    <div class="visitor-popup" id="visitorPopup">
-        <button class="visitor-popup-close" id="visitorPopupClose">
-            <i class="fas fa-times"></i>
-        </button>
-        
-        <div class="visitor-avatar">
-            <i class="fas fa-user-check"></i>
-        </div>
-        
-        <h2 id="visitorGreeting">Welcome to My Portfolio!</h2>
-        
-        <p id="visitorMessage">
-            Thank you for visiting my AI Engineering portfolio. I'm excited to show you my work in machine learning, deep learning, and AI solutions.
-        </p>
-        
-        <div class="visitor-stats">
-            <div class="stat-item">
-                <div class="stat-number" id="visitCount">1</div>
-                <div class="stat-label">Visit</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number" id="uniqueVisitor">New</div>
-                <div class="stat-label">Visitor</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number" id="visitTime">Now</div>
-                <div class="stat-label">Time</div>
-            </div>
-        </div>
-        
-        <div class="visitor-popup-buttons">
-            <button class="visitor-popup-btn primary" id="explorePortfolio">
-                <i class="fas fa-rocket"></i>
-                Explore Portfolio
-            </button>
-            <button class="visitor-popup-btn secondary" id="chatWithAI">
-                <i class="fas fa-robot"></i>
-                Chat with AI
-            </button>
-        </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="sticky top-0 z-50 glass backdrop-blur-md border-b border-gray-100/50 shadow-lg dark-mode:border-gray-800/50">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <!-- Logo -->
-            <div class="flex items-center">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center mr-3 shadow-lg">
-                    <i class="fas fa-brain text-white text-xl"></i>
-                </div>
-                <div>
-                    <div class="text-xl font-bold text-blue-700 dark-mode:text-blue-400">Roni Mahabub</div>
-                    <div class="text-xs text-gray-500 dark-mode:text-gray-400">AI Engineer</div>
-                </div>
-            </div>
-            
-            <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center space-x-8">
-                <a href="#about" class="nav-link font-medium text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 transition-all">
-                    About
-                </a>
-                <a href="#skills" class="nav-link font-medium text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 transition-all">
-                    Skills
-                </a>
-                <a href="#projects" class="nav-link font-medium text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 transition-all">
-                    Projects
-                </a>
-                <a href="#experience" class="nav-link font-medium text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 transition-all">
-                    Experience
-                </a>
-                <a href="#contact" class="nav-link font-medium text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 transition-all">
-                    Contact
-                </a>
-                
-                <!-- Theme Toggle Button -->
-                <button id="themeToggle" class="theme-toggle p-3 rounded-full bg-gray-100 dark-mode:bg-gray-800 hover:bg-gray-200 dark-mode:hover:bg-gray-700 transition-all shadow-md hover:shadow-lg">
-                    <i id="themeIcon" class="fas fa-moon text-gray-700 dark-mode:text-yellow-300 text-lg"></i>
-                </button>
-            </div>
-            
-            <!-- Mobile Menu Button -->
-            <div class="md:hidden flex items-center space-x-4">
-                <button id="themeToggleMobile" class="theme-toggle p-3 rounded-full bg-gray-100 dark-mode:bg-gray-800">
-                    <i id="themeIconMobile" class="fas fa-moon text-gray-700 dark-mode:text-yellow-300"></i>
-                </button>
-                <button id="mobileMenuBtn" class="p-2 text-gray-600 dark-mode:text-gray-400">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobileMenu" class="mobile-menu mobile-menu-hidden md:hidden glass backdrop-blur-md border-t border-gray-100/50 dark-mode:border-gray-800/50 px-6 py-4 shadow-lg">
-            <div class="flex flex-col space-y-4">
-                <a href="#about" class="font-medium py-3 text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 border-b border-gray-100/50 dark-mode:border-gray-800/50 transition-all">
-                    About
-                </a>
-                <a href="#skills" class="font-medium py-3 text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 border-b border-gray-100/50 dark-mode:border-gray-800/50 transition-all">
-                    Skills
-                </a>
-                <a href="#projects" class="font-medium py-3 text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 border-b border-gray-100/50 dark-mode:border-gray-800/50 transition-all">
-                    Projects
-                </a>
-                <a href="#experience" class="font-medium py-3 text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 border-b border-gray-100/50 dark-mode:border-gray-800/50 transition-all">
-                    Experience
-                </a>
-                <a href="#contact" class="font-medium py-3 text-gray-700 dark-mode:text-gray-300 hover:text-blue-600 dark-mode:hover:text-blue-400 transition-all">
-                    Contact
-                </a>
-            </div>
-        </div>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="logo" href="#top">Md. Roni <span>Mahabub</span></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="gradient-bg">
-        <div class="container mx-auto px-4 py-20 md:py-28">
-            <div class="flex flex-col md:flex-row items-center justify-between">
-                <!-- Left Content -->
-                <div class="md:w-2/3 mb-12 md:mb-0 animate-slideUp">
-                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-100/80 dark-mode:bg-blue-900/80 text-blue-700 dark-mode:text-blue-300 text-sm font-medium mb-6 glass">
-                        <i class="fas fa-bolt mr-2"></i> AI Engineer · AI Automation Engineer · AI Trainer
-                    </div>
-                    
-                    <h1 class="text-5xl md:text-6xl font-bold mb-6 dark-mode:text-white leading-tight">
-                        Hi, I'm <span class="text-blue-700 dark-mode:text-blue-400 typewriter">Roni</span>
-                    </h1>
-                    
-                    <p class="text-2xl text-gray-700 dark-mode:text-gray-300 mb-8 max-w-3xl font-light">
-                        AI Engineer building <span class="font-bold text-blue-600 dark-mode:text-blue-400">LLM Agents</span>, 
-                        <span class="font-bold text-purple-600 dark-mode:text-purple-400">RAG Applications</span>, and 
-                        <span class="font-bold text-green-600 dark-mode:text-green-400">n8n AI Automations</span>
-                    </p>
-                    
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-wrap gap-4 mb-12">
-                        <a href="#projects" class="btn-shine bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
-                            <i class="fas fa-rocket mr-3"></i>Explore Projects
-                        </a>
-                        <a href="#contact" class="btn-shine bg-white/90 dark-mode:bg-gray-800/90 hover:bg-white dark-mode:hover:bg-gray-800 text-gray-800 dark-mode:text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 border border-gray-300/50 dark-mode:border-gray-700/50 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
-                            <i class="fas fa-paper-plane mr-3"></i>Contact Me
-                        </a>
-                    </div>
-                    
-                    <!-- Quick Info -->
-                    <div class="flex flex-wrap gap-6 text-gray-700 dark-mode:text-gray-400">
-                        <div class="flex items-center bg-white/50 dark-mode:bg-gray-800/50 px-4 py-2 rounded-lg">
-                            <i class="fas fa-graduation-cap text-blue-500 dark-mode:text-blue-400 mr-3 text-lg"></i>
-                            <span>B.Sc. in Computer Science</span>
-                        </div>
-                        <div class="flex items-center bg-white/50 dark-mode:bg-gray-800/50 px-4 py-2 rounded-lg">
-                            <i class="fas fa-code text-purple-500 dark-mode:text-purple-400 mr-3 text-lg"></i>
-                            <span>NSDA Level 6 (AI/ML)</span>
-                        </div>
-                        <div class="flex items-center bg-white/50 dark-mode:bg-gray-800/50 px-4 py-2 rounded-lg">
-                            <i class="fas fa-chart-line text-green-500 dark-mode:text-green-400 mr-3 text-lg"></i>
-                            <span>AI Trainer — 3–4 Years</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Right Content - Profile Image -->
-                <div class="md:w-1/3 flex justify-center">
-                    <div class="relative floating">
-                        <div class="profile-image rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 dark-mode:from-blue-700 dark-mode:via-purple-700 dark-mode:to-pink-700 flex items-center justify-center overflow-hidden relative shadow-2xl">
-                            <img src="Roni_img.jpg" alt="Md. Roni Mahabub" class="w-full h-full object-cover" onerror="this.style.display='none'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent dark-mode:from-gray-900/70 dark-mode:to-transparent"></div>
-                            <div class="absolute bottom-6 flex flex-col items-center justify-center text-white text-center px-6">
-                                <div class="text-lg opacity-95 drop-shadow-lg mt-1">AI Engineer</div>
-                            </div>
-                        </div>
-                        
-                        <!-- Badges -->
-                        <div class="absolute -top-4 -left-4 bg-gradient-to-r from-green-500 to-emerald-600 dark-mode:from-green-600 dark-mode:to-emerald-700 text-white px-5 py-3 rounded-xl text-sm font-bold shadow-xl animate-pulse">
-                            <i class="fas fa-star mr-2"></i> LLM Agents
-                        </div>
-                        <div class="absolute -bottom-4 -right-4 bg-gradient-to-r from-purple-500 to-pink-600 dark-mode:from-purple-600 dark-mode:to-pink-700 text-white px-5 py-3 rounded-xl text-sm font-bold shadow-xl">
-                            <i class="fas fa-code mr-2"></i> AI Automation (n8n)
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Me Section -->
-    <section id="about" class="py-20 bg-gradient-to-br from-white to-gray-50 dark-mode:from-gray-900 dark-mode:to-gray-800">
-        <div class="container mx-auto px-4">
-            <!-- Section Header -->
-            <div class="text-center mb-20">
-                <div class="inline-flex items-center justify-center p-2 bg-gradient-to-r from-blue-100 to-purple-100 dark-mode:from-blue-900/30 dark-mode:to-purple-900/30 rounded-full mb-6">
-                    <span class="text-blue-600 dark-mode:text-blue-400 font-medium px-4 py-1">AI Engineering Profile</span>
-                </div>
-                <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-gray-800 to-blue-700 dark-mode:from-white dark-mode:to-blue-400 bg-clip-text text-transparent">
-                    Building Intelligent Systems
-                </h2>
-                <p class="text-xl text-gray-600 dark-mode:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                    Transforming complex business challenges into scalable AI solutions with a focus on <span class="font-semibold text-blue-600 dark-mode:text-blue-400">practical AI systems</span> with honest scope.
-                </p>
-            </div>
-
-            <!-- Main Content Grid -->
-            <div class="grid lg:grid-cols-2 gap-12 mb-20">
-                <!-- Left Column: Journey & Stats -->
-                <div class="space-y-8">
-                    <div class="relative group">
-                        <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-1000"></div>
-                        <div class="relative glass dark-mode:glass p-8 rounded-2xl shadow-xl">
-                            <div class="flex items-center mb-8">
-                                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mr-5">
-                                    <i class="fas fa-route text-white text-2xl"></i>
-                                </div>
-                                <h3 class="text-3xl font-bold text-gray-800 dark-mode:text-white">My Engineering Journey</h3>
-                            </div>
-                            <p class="text-gray-700 dark-mode:text-gray-300 text-lg mb-8 leading-relaxed">
-                                building end-to-end AI systems architecture, I bridge the gap between cutting-edge research and practical business applications. Each project is a end-to-end AI projects, from data preparation to deployment-ready code.
-                            </p>
-                            
-                            <!-- Animated Stats -->
-                            <div class="grid grid-cols-2 gap-6">
-                                <div class="bg-gradient-to-br from-blue-50 to-white dark-mode:from-blue-900/20 dark-mode:to-gray-800 p-5 rounded-xl border border-blue-100 dark-mode:border-blue-800/50 transition-transform hover:-translate-y-1 duration-300">
-                                    <div class="flex items-center mb-3">
-                                        <div class="w-10 h-10 rounded-lg bg-blue-100 dark-mode:bg-blue-900 flex items-center justify-center mr-3">
-                                            <i class="fas fa-project-diagram text-blue-600 dark-mode:text-blue-400"></i>
-                                        </div>
-                                        <div>
-                                            <div class="text-4xl font-bold text-gray-800 dark-mode:text-white" >3–4 Years</div>
-                                            <div class="text-gray-600 dark-mode:text-gray-400 text-sm">AI Training & Mentoring</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="bg-gradient-to-br from-purple-50 to-white dark-mode:from-purple-900/20 dark-mode:to-gray-800 p-5 rounded-xl border border-purple-100 dark-mode:border-purple-800/50 transition-transform hover:-translate-y-1 duration-300">
-                                    <div class="flex items-center mb-3">
-                                        <div class="w-10 h-10 rounded-lg bg-purple-100 dark-mode:bg-purple-900 flex items-center justify-center mr-3">
-                                            <i class="fas fa-code text-purple-600 dark-mode:text-purple-400"></i>
-                                        </div>
-                                        <div>
-                                            <div class="text-4xl font-bold text-gray-800 dark-mode:text-white" >17</div>
-                                            <div class="text-gray-600 dark-mode:text-gray-400 text-sm">Public GitHub Repositories</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Core Principles -->
-                    <div class="grid md:grid-cols-3 gap-6">
-                        <div class="bg-white dark-mode:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-5">
-                                <i class="fas fa-lightbulb text-white text-2xl"></i>
-                            </div>
-                            <h4 class="text-xl font-bold mb-3 dark-mode:text-white">Innovation</h4>
-                            <p class="text-gray-600 dark-mode:text-gray-400 text-sm">Leveraging state-of-the-art AI research to create novel solutions</p>
-                        </div>
-                        
-                        <div class="bg-white dark-mode:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-5">
-                                <i class="fas fa-rocket text-white text-2xl"></i>
-                            </div>
-                            <h4 class="text-xl font-bold mb-3 dark-mode:text-white">Deployment</h4>
-                            <p class="text-gray-600 dark-mode:text-gray-400 text-sm">Building deployment-ready systems with reliability in mind</p>
-                        </div>
-                        
-                        <div class="bg-white dark-mode:bg-gray-800 p-6 rounded-2xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300">
-                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-5">
-                                <i class="fas fa-users text-white text-2xl"></i>
-                            </div>
-                            <h4 class="text-xl font-bold mb-3 dark-mode:text-white">Collaboration</h4>
-                            <p class="text-gray-600 dark-mode:text-gray-400 text-sm">Cross-functional teamwork for complex problem-solving</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Problem Solving -->
-                <div class="space-y-8">
-                    <div class="relative">
-                        <div class="absolute -inset-0.5 bg-gradient-to-r from-green-600 to-blue-600 rounded-2xl blur opacity-20"></div>
-                        <div class="relative bg-white dark-mode:bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-100 dark-mode:border-gray-700">
-                            <h3 class="text-3xl font-bold mb-8 text-gray-800 dark-mode:text-white">Engineering Approach</h3>
-                            <div class="space-y-6">
-                                <div class="flex items-start group">
-                                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-green-100 to-green-50 dark-mode:from-green-900/30 dark-mode:to-green-900/10 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <i class="fas fa-check-circle text-green-600 dark-mode:text-green-400 text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-xl font-bold mb-2 dark-mode:text-white group-hover:text-green-600 dark-mode:group-hover:text-green-400 transition-colors">End-to-End Implementation</h4>
-                                        <p class="text-gray-600 dark-mode:text-gray-400">Complete lifecycle from data pipelines → model development → API deployment → monitoring & optimization</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="flex items-start group">
-                                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-blue-100 to-blue-50 dark-mode:from-blue-900/30 dark-mode:to-blue-900/10 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <i class="fas fa-check-circle text-blue-600 dark-mode:text-blue-400 text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-xl font-bold mb-2 dark-mode:text-white group-hover:text-blue-600 dark-mode:group-hover:text-blue-400 transition-colors">Deployment-Ready Focus</h4>
-                                        <p class="text-gray-600 dark-mode:text-gray-400">Prioritizing scalability, performance, reliability, and seamless integration with existing systems</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="flex items-start group">
-                                    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-purple-100 to-purple-50 dark-mode:from-purple-900/30 dark-mode:to-purple-900/10 flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                                        <i class="fas fa-check-circle text-purple-600 dark-mode:text-purple-400 text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="text-xl font-bold mb-2 dark-mode:text-white group-hover:text-purple-600 dark-mode:group-hover:text-purple-400 transition-colors">Business Impact Mindset</h4>
-                                        <p class="text-gray-600 dark-mode:text-gray-400">Aligning technical solutions with real business problems and honest scope</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- AI Solutions -->
-                    <div class="bg-gradient-to-br from-gray-900 to-blue-900 dark-mode:from-gray-800 dark-mode:to-blue-900 p-8 rounded-2xl shadow-2xl">
-                        <h3 class="text-2xl font-bold mb-8 text-white">AI Solutions I Engineer</h3>
-                        <div class="grid grid-cols-2 gap-6">
-                            <div class="bg-white/10 backdrop-blur-sm p-5 rounded-xl hover:bg-white/15 transition-all duration-300">
-                                <div class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center mb-4">
-                                    <i class="fas fa-chart-line text-blue-300 text-xl"></i>
-                                </div>
-                                <h4 class="font-bold text-white mb-2">Predictive Analytics</h4>
-                                <p class="text-blue-100 text-sm">Forecasting systems for trends, prices, and business metrics</p>
-                            </div>
-                            
-                            <div class="bg-white/10 backdrop-blur-sm p-5 rounded-xl hover:bg-white/15 transition-all duration-300">
-                                <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center mb-4">
-                                    <i class="fas fa-language text-green-300 text-xl"></i>
-                                </div>
-                                <h4 class="font-bold text-white mb-2">NLP Systems</h4>
-                                <p class="text-blue-100 text-sm">Text analysis, classification, and semantic understanding</p>
-                            </div>
-                            
-                            <div class="bg-white/10 backdrop-blur-sm p-5 rounded-xl hover:bg-white/15 transition-all duration-300">
-                                <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center mb-4">
-                                    <i class="fas fa-eye text-purple-300 text-xl"></i>
-                                </div>
-                                <h4 class="font-bold text-white mb-2">AI Automation</h4>
-                                <p class="text-blue-100 text-sm">n8n workflows connecting AI agents to APIs, webhooks and messaging</p>
-                            </div>
-                            
-                            <div class="bg-white/10 backdrop-blur-sm p-5 rounded-xl hover:bg-white/15 transition-all duration-300">
-                                <div class="w-12 h-12 rounded-lg bg-yellow-500/20 flex items-center justify-center mb-4">
-                                    <i class="fas fa-server text-yellow-300 text-xl"></i>
-                                </div>
-                                <h4 class="font-bold text-white mb-2">Model Deployment</h4>
-                                <p class="text-blue-100 text-sm">FastAPI services and Docker-packaged AI applications</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CTA -->
-            <div class="text-center mt-12">
-                <div class="inline-flex items-center space-x-4">
-                    <a href="#contact" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300">
-                        <i class="fas fa-paper-plane mr-2"></i>Start a Project
-                    </a>
-                    <a href="#projects" class="px-8 py-4 border-2 border-gray-300 dark-mode:border-gray-700 text-gray-700 dark-mode:text-gray-300 font-semibold rounded-xl hover:border-blue-500 hover:text-blue-600 dark-mode:hover:text-blue-400 transition-all duration-300">
-                        <i class="fas fa-code-branch mr-2"></i>View Case Studies
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-gradient-to-b from-white to-gray-50 dark-mode:from-gray-900 dark-mode:to-gray-800">
-        <div class="container mx-auto px-4">
-            <!-- Section Header -->
-            <div class="text-center mb-16">
-                <div class="inline-flex items-center justify-center p-2 bg-gradient-to-r from-blue-100 to-purple-100 dark-mode:from-blue-900/30 dark-mode:to-purple-900/30 rounded-full mb-6">
-                    <span class="text-blue-600 dark-mode:text-blue-400 font-medium px-4 py-1">Technical Stack</span>
-                </div>
-                <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-gray-800 to-blue-700 dark-mode:from-white dark-mode:to-blue-400 bg-clip-text text-transparent">
-                    Full-Stack AI Expertise
-                </h2>
-                <p class="text-xl text-gray-600 dark-mode:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                    Tools I actually build with — every item below appears in my public projects or teaching.
-                </p>
-            </div>
-
-            <!-- Skill Categories Grid -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-                <!-- Programming -->
-                <div class="group relative">
-                    <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-blue-700 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                    <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300">
-                        <div class="flex items-center mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mr-4">
-                                <i class="fas fa-code text-white text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold dark-mode:text-white">Programming & Tools</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="skill-tag bg-blue-500/10 text-blue-700 dark-mode:text-blue-300 border border-blue-200 dark-mode:border-blue-800">Python</span>
-                            <span class="skill-tag bg-blue-500/10 text-blue-700 dark-mode:text-blue-300 border border-blue-200 dark-mode:border-blue-800">SQL</span>
-                            <span class="skill-tag bg-blue-500/10 text-blue-700 dark-mode:text-blue-300 border border-blue-200 dark-mode:border-blue-800">Git</span>
-                            <span class="skill-tag bg-blue-500/10 text-blue-700 dark-mode:text-blue-300 border border-blue-200 dark-mode:border-blue-800">GitHub</span>
-                            <span class="skill-tag bg-blue-500/10 text-blue-700 dark-mode:text-blue-300 border border-blue-200 dark-mode:border-blue-800">Bash</span>
-                            <span class="skill-tag bg-blue-500/10 text-blue-700 dark-mode:text-blue-300 border border-blue-200 dark-mode:border-blue-800">Colab</span>
-                            <span class="skill-tag bg-blue-500/10 text-blue-700 dark-mode:text-blue-300 border border-blue-200 dark-mode:border-blue-800">Jupyter</span>
-                            <span class="skill-tag bg-blue-500/10 text-blue-700 dark-mode:text-blue-300 border border-blue-200 dark-mode:border-blue-800">kaggle Notebook</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Machine Learning -->
-                <div class="group relative">
-                    <div class="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-green-700 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                    <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300">
-                        <div class="flex items-center mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mr-4">
-                                <i class="fas fa-chart-bar text-white text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold dark-mode:text-white">Machine Learning</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="skill-tag bg-green-500/10 text-green-700 dark-mode:text-green-300 border border-green-200 dark-mode:border-green-800">Scikit-learn</span>
-                            <span class="skill-tag bg-green-500/10 text-green-700 dark-mode:text-green-300 border border-green-200 dark-mode:border-green-800">Pandas</span>
-                            <span class="skill-tag bg-green-500/10 text-green-700 dark-mode:text-green-300 border border-green-200 dark-mode:border-green-800">NumPy</span>
-                            <span class="skill-tag bg-green-500/10 text-green-700 dark-mode:text-green-300 border border-green-200 dark-mode:border-green-800">Matplotlib</span>
-                            <span class="skill-tag bg-green-500/10 text-green-700 dark-mode:text-green-300 border border-green-200 dark-mode:border-green-800">Seaborn</span>
-                            <span class="skill-tag bg-green-500/10 text-green-700 dark-mode:text-green-300 border border-green-200 dark-mode:border-green-800">Plotly</span>
-                            <span class="skill-tag bg-green-500/10 text-green-700 dark-mode:text-green-300 border border-green-200 dark-mode:border-green-800">Feature Eng.</span>
-                            
-                            
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Deep Learning -->
-                <div class="group relative">
-                    <div class="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-purple-700 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                    <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300">
-                        <div class="flex items-center mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mr-4">
-                                <i class="fas fa-network-wired text-white text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold dark-mode:text-white">Deep Learning</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="skill-tag bg-purple-500/10 text-purple-700 dark-mode:text-purple-300 border border-purple-200 dark-mode:border-purple-800">TensorFlow</span>
-                            <span class="skill-tag bg-purple-500/10 text-purple-700 dark-mode:text-purple-300 border border-purple-200 dark-mode:border-purple-800">PyTorch</span>
-                            <span class="skill-tag bg-purple-500/10 text-purple-700 dark-mode:text-purple-300 border border-purple-200 dark-mode:border-purple-800">Keras</span>
-                            <span class="skill-tag bg-purple-500/10 text-purple-700 dark-mode:text-purple-300 border border-purple-200 dark-mode:border-purple-800">Neural Nets</span>
-                            <span class="skill-tag bg-purple-500/10 text-purple-700 dark-mode:text-purple-300 border border-purple-200 dark-mode:border-purple-800">CNN/RNN</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- NLP -->
-                <div class="group relative">
-                    <div class="absolute -inset-0.5 bg-gradient-to-r from-red-500 to-red-700 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                    <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300">
-                        <div class="flex items-center mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center mr-4">
-                                <i class="fas fa-language text-white text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold dark-mode:text-white">Natural Language</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            
-                            
-                            
-                            <span class="skill-tag bg-red-500/10 text-red-700 dark-mode:text-red-300 border border-red-200 dark-mode:border-red-800">NLTK</span>
-                            
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Computer Vision -->
-                <div class="group relative">
-                    <div class="absolute -inset-0.5 bg-gradient-to-r from-yellow-500 to-yellow-700 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                    <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300">
-                        <div class="flex items-center mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-yellow-600 flex items-center justify-center mr-4">
-                                <i class="fas fa-eye text-white text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold dark-mode:text-white">AI Automation &amp; Agents</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="skill-tag bg-yellow-500/10 text-yellow-700 dark-mode:text-yellow-300 border border-yellow-200 dark-mode:border-yellow-800">n8n</span><span class="skill-tag bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200">LangGraph</span><span class="skill-tag bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200">LLM APIs</span>
-                            
-                            <span class="skill-tag bg-yellow-500/10 text-yellow-700 dark-mode:text-yellow-300 border border-yellow-200 dark-mode:border-yellow-800">REST APIs</span><span class="skill-tag bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200">Webhooks</span><span class="skill-tag bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200">Prompt Engineering</span>
-                            
-                            
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Deployment -->
-                <div class="group relative">
-                    <div class="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-indigo-700 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                    <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300">
-                        <div class="flex items-center mb-5">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center mr-4">
-                                <i class="fas fa-server text-white text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold dark-mode:text-white">Deployment &amp; Tools</h3>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="skill-tag bg-indigo-500/10 text-indigo-700 dark-mode:text-indigo-300 border border-indigo-200 dark-mode:border-indigo-800">FastAPI</span>
-                            <span class="skill-tag bg-indigo-500/10 text-indigo-700 dark-mode:text-indigo-300 border border-indigo-200 dark-mode:border-indigo-800">PostgreSQL</span><span class="skill-tag bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200">SQLite</span><span class="skill-tag bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200">Next.js</span><span class="skill-tag bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200">TypeScript</span><span class="skill-tag bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200">React</span><span class="skill-tag bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200">Render</span>
-                            <span class="skill-tag bg-indigo-500/10 text-indigo-700 dark-mode:text-indigo-300 border border-indigo-200 dark-mode:border-indigo-800">Docker</span>
-                            
-                            
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Where I Focus --> <div class="mt-16"> <div class="text-center mb-10"> <h3 class="text-3xl font-bold mb-4">Where I Focus</h3> <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">No self-rated percentages — open the featured projects below and judge the code.</p> </div> <div class="grid md:grid-cols-3 gap-6"> <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg"> <h3 class="text-xl font-bold mb-3">LLM Agents &amp; RAG</h3> <p class="text-gray-600 dark:text-gray-400">LangGraph supervisor agents, Gemini/OpenAI/Claude APIs, knowledge-grounded chat with human handoff.</p> </div> <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg"> <h3 class="text-xl font-bold mb-3">AI Automation</h3> <p class="text-gray-600 dark:text-gray-400">n8n workflows for orders, leads and support — webhooks, REST APIs, Docker self-hosting, taught hands-on.</p> </div> <div class="skill-card bg-white dark:bg-gray-800 p-6 rounded-xl shadow-lg"> <h3 class="text-xl font-bold mb-3">ML &amp; APIs</h3> <p class="text-gray-600 dark:text-gray-400">scikit-learn and TensorFlow/Keras models served as FastAPI endpoints, with tests and honest limitations.</p> </div> </div> </div>
-
-            <!-- Kaggle Badge -->
-            <div class="relative group max-w-4xl mx-auto">
-                <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                <div class="relative bg-gradient-to-r from-gray-900 to-blue-900 dark-mode:from-gray-800 dark-mode:to-blue-900 p-8 rounded-2xl shadow-2xl">
-                    <div class="flex flex-col lg:flex-row items-center">
-                        <div class="lg:w-1/4 flex justify-center mb-6 lg:mb-0">
-                            <div class="relative">
-                                <div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full blur opacity-50 animate-pulse"></div>
-                                <div class="relative w-24 h-24 rounded-full bg-gradient-to-r from-blue-600 to-purple-700 flex items-center justify-center">
-                                    <i class="fab fa-kaggle text-white text-4xl"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="lg:w-3/4 text-center lg:text-left">
-                            <h3 class="text-2xl font-bold mb-3 text-white">Kaggle Profile</h3>
-                            <p class="text-blue-100 mb-5 max-w-2xl">
-                                I share notebooks and learn in public on Kaggle, alongside my GitHub projects.</p>
-                            <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
-                                <a href="https://www.kaggle.com/ronimahabub21" target="_blank" class="px-6 py-3 bg-white text-blue-700 dark-mode:text-blue-900 font-semibold rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-300 inline-flex items-center">
-                                    <i class="fab fa-kaggle mr-2 text-lg"></i>
-                                    View Kaggle Profile
-                                </a>
-                                <a href="https://www.kaggle.com/ronimahabub21/code" target="_blank" class="px-6 py-3 bg-blue-700/50 dark-mode:bg-blue-600/50 text-white font-semibold rounded-lg hover:bg-blue-700/70 dark-mode:hover:bg-blue-600/70 transition-all duration-300 inline-flex items-center border border-blue-500 dark-mode:border-blue-400">
-                                    <i class="fas fa-code mr-2"></i>
-                                    Explore Notebooks
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 bg-white dark-mode:bg-gray-900">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold mb-4 dark-mode:text-white">Featured Projects</h2>
-                <p class="text-xl text-gray-600 dark-mode:text-gray-400 max-w-3xl mx-auto">
-                    Real projects with public code — open any card to inspect. Demo data is labelled.
-                </p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-8 mb-12">
-                <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-blue-100/50 text-blue-700 text-sm font-semibold mb-4">LLM Agent</span><h3 class="text-2xl font-bold dark-mode:text-white mb-3">Deep-Research-AI</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">Plans a topic, searches web and academic sources (arXiv, OpenAlex, Crossref), and writes a cited report exportable to PDF/DOCX/Markdown.</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-700 text-sm">LangGraph</span><span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-700 text-sm">FastAPI</span><span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-700 text-sm">Next.js</span><span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-700 text-sm">TypeScript</span></div><a href="https://github.com/ronimahabub2021/Deep-Research-AI" target="_blank" class="btn-shine bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-block">View Code</a></div> <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-green-100/50 text-green-700 text-sm font-semibold mb-4">AI Support · Demo Project</span><h3 class="text-2xl font-bold dark-mode:text-white mb-3">ShopBD AI Support</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">Gemini chat grounded in a business knowledge base, human handoff, order verification and an admin dashboard. Demo/sample data is labelled.</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">Gemini API</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">FastAPI</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">React</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">Docker</span></div><a href="https://github.com/ronimahabub2021/customer-support-agent" target="_blank" class="btn-shine bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-block">View Code</a> <a href="https://shopbd-frontend.onrender.com" target="_blank" class="btn-shine bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-6 py-3 rounded-xl font-semibold inline-flex items-center ml-3">Live Demo</a></div> <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-orange-100/50 text-orange-700 text-sm font-semibold mb-4">AI Automation</span><h3 class="text-2xl font-bold dark-mode:text-white mb-3">n8n AI Automation Workflows</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">Importable workflows: order intake validation, lead scoring with reply drafts, and a daily Telegram reminder. Demo/sample data, credential-free core.</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-700 text-sm">n8n</span><span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-700 text-sm">Webhooks</span><span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-700 text-sm">Telegram</span><span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-700 text-sm">JavaScript</span></div><a href="https://github.com/ronimahabub2021/n8n-ai-automation-workflows" target="_blank" class="btn-shine bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-block">View Code</a></div>
-                
-                <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-purple-100/50 text-purple-700 text-sm font-semibold mb-4">Full-Stack Automation</span><h3 class="text-2xl font-bold dark-mode:text-white mb-3">PERMS Exam Result System</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">Excel import, validation and publishing for admins; Roll + Phone result lookup for candidates, in Bangla and English.</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-700 text-sm">Next.js</span><span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-700 text-sm">FastAPI</span><span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-700 text-sm">PostgreSQL</span></div><a href="https://github.com/ronimahabub2021/perms-exam-result-system" target="_blank" class="btn-shine bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-block">View Code</a></div> <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-pink-100/50 text-pink-700 text-sm font-semibold mb-4">Multi-Agent</span><h3 class="text-2xl font-bold dark-mode:text-white mb-3">RONI AI Agent (LangGraph)</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">Supervisor agent routes Bangla/English requests to research and data sub-agents, with a streaming Bangla chat UI.</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-700 text-sm">LangGraph</span><span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-700 text-sm">FastAPI</span><span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-700 text-sm">Groq</span><span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-700 text-sm">SSE</span></div><a href="https://github.com/ronimahabub2021/ai-agent-app" target="_blank" class="btn-shine bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-block">View Code</a></div> <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-teal-100/50 text-teal-700 text-sm font-semibold mb-4">ML APIs</span><h3 class="text-2xl font-bold dark-mode:text-white mb-3">Sentiment &amp; Weather Prediction APIs</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">BiLSTM sentiment analysis and NSDA Level 6 weather prediction, each served behind a FastAPI endpoint.</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-700 text-sm">TensorFlow/Keras</span><span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-700 text-sm">scikit-learn</span><span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-700 text-sm">FastAPI</span></div><div class="flex flex-wrap gap-3"><a href="https://github.com/ronimahabub2021/-fastapi-sentiment-analysis-lstm" target="_blank" class="btn-shine bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-block">Sentiment Code</a><a href="https://github.com/ronimahabub2021/Weather-Prediction-System-using-Machine-Learning-FastAPI-NSDA-Level-6-" target="_blank" class="btn-shine bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-block">Weather Code</a></div></div>
-            
-            <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-blue-100 dark-mode:bg-blue-900 text-blue-700 dark-mode:text-blue-300 text-sm font-semibold mb-6">🚀 Live Demo</span><h3 class="text-3xl font-bold mb-4 dark-mode:text-white">AI Business Automation Platform</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">n8n + FastAPI lead/order automation with human approval queue (demo/sample data).</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">FastAPI</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">n8n</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">Python</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">SQLite</span></div><a href="https://github.com/ronimahabub2021/ai-business-automation-platform" target="_blank" class="btn-shine bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-flex items-center">View Code</a> <a href="https://ai-business-automation-platform-rmqc.onrender.com" target="_blank" class="btn-shine bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-6 py-3 rounded-xl font-semibold inline-flex items-center ml-3">Live Demo</a></div> <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-blue-100 dark-mode:bg-blue-900 text-blue-700 dark-mode:text-blue-300 text-sm font-semibold mb-6">🚀 Live Demo</span><h3 class="text-3xl font-bold mb-4 dark-mode:text-white">Enterprise RAG Knowledge Assistant</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">Document Q&A with citations and honest refusal; local TF-IDF vector search, works without API key (demo documents).</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">FastAPI</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">TF-IDF</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">Python</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">RAG</span></div><a href="https://github.com/ronimahabub2021/enterprise-rag-knowledge-assistant" target="_blank" class="btn-shine bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-flex items-center">View Code</a> <a href="https://enterprise-rag-knowledge-assistant-qxzh.onrender.com" target="_blank" class="btn-shine bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-6 py-3 rounded-xl font-semibold inline-flex items-center ml-3">Live Demo</a></div> <!-- More Projects Button -->
-            
-                <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-blue-100 dark-mode:bg-blue-900 text-blue-700 dark-mode:text-blue-300 text-sm font-semibold mb-6">🚀 Live Demo</span><h3 class="text-3xl font-bold mb-4 dark-mode:text-white">Bangla AI Voice Agent</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">Bangla/Banglish/English voice support demo with browser speech recognition + TTS (demo/sample data).</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">FastAPI</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">Web Speech API</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">Python</span></div><a href="https://github.com/ronimahabub2021/bangla-ai-voice-agent" target="_blank" class="btn-shine bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-flex items-center">View Code</a> <a href="https://bangla-ai-voice-agent.onrender.com" target="_blank" class="btn-shine bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-6 py-3 rounded-xl font-semibold inline-flex items-center ml-3">Live Demo</a></div> <div class="project-card glass dark-mode:glass rounded-2xl p-8 shadow-xl"><span class="inline-block px-4 py-2 rounded-full bg-blue-100 dark-mode:bg-blue-900 text-blue-700 dark-mode:text-blue-300 text-sm font-semibold mb-6">🚀 Live Demo</span><h3 class="text-3xl font-bold mb-4 dark-mode:text-white">AI Business Data Analyst</h3><p class="text-gray-600 dark-mode:text-gray-400 mb-6">CSV/Excel analysis, KPIs, charts, forecast and report export (sample data).</p><div class="flex flex-wrap gap-2 mb-8"><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">FastAPI</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">pandas</span><span class="px-3 py-1 rounded-full bg-green-500/20 text-green-700 text-sm">scikit-learn</span></div><a href="https://github.com/ronimahabub2021/ai-business-data-analyst" target="_blank" class="btn-shine bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold inline-flex items-center">View Code</a> <a href="https://ai-business-data-analyst.onrender.com" target="_blank" class="btn-shine bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-6 py-3 rounded-xl font-semibold inline-flex items-center ml-3">Live Demo</a></div>  
-</div><div class="text-center"><a href="https://github.com/ronimahabub2021" target="_blank" class="inline-flex items-center btn-shine bg-gradient-to-r from-gray-800 to-black hover:from-gray-900 hover:to-black dark-mode:from-gray-700 dark-mode:to-gray-800 dark-mode:hover:from-gray-800 dark-mode:hover:to-gray-900 text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
-                    <i class="fab fa-github mr-3 text-xl"></i>
-                    <a href="https://github.com/ronimahabub2021" target="_blank" class="inline-flex items-center btn-shine bg-gradient-to-r from-gray-800 to-black text-white px-8 py-4 rounded-xl font-semibold"><span>View All Projects on GitHub</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section --><section id="experience" class="py-16 bg-gray-50 dark-mode:bg-gray-900">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center dark-mode:text-white">Teaching & Mentoring Experience</h2>
-            
-            <div class="max-w-4xl mx-auto bg-white dark-mode:bg-gray-800 rounded-xl border border-gray-200 dark-mode:border-gray-700 p-8 shadow-sm">
-                <div class="flex flex-col md:flex-row md:items-start">
-                    <div class="md:w-1/3 mb-6 md:mb-0">
-                        <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 dark-mode:bg-blue-900 text-blue-700 dark-mode:text-blue-300 font-medium mb-4">
-                            <i class="fas fa-chalkboard-teacher mr-2"></i> AI Instructor
-                        </div>
-                        <h3 class="text-2xl font-bold mb-2 dark-mode:text-white">Data Science & AI Educator</h3>
-                        <p class="text-gray-600 dark-mode:text-gray-400">Teaching practical AI implementation</p>
-                    </div>
-                    
-                    <div class="md:w-2/3">
-                        <div class="mb-6">
-                            <h4 class="text-lg font-semibold mb-3 dark-mode:text-white">Practical, Project-Based Instruction</h4>
-                            <p class="text-gray-700 dark-mode:text-gray-300 mb-4">I teach AI/ML concepts through hands-on projects, emphasizing the complete pipeline from data collection to deployment. My focus is on building production-capable skills, not just theoretical knowledge.</p>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                                <div class="flex items-start">
-                                    <i class="fas fa-check text-green-500 mt=1 mr-3"></i>
-                                    <div>
-                                        <h5 class="font-medium dark-mode:text-white">End-to-End Project Guidance</h5>
-                                        <p class="text-sm text-gray-600 dark-mode:text-gray-400">Mentoring students through complete AI project lifecycles</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start">
-                                    <i class="fas fa-check text-green-500 mt=1 mr-3"></i>
-                                    <div>
-                                        <h5 class="font-medium dark-mode:text-white">Industry-Relevant Skills</h5>
-                                        <p class="text-sm text-gray-600 dark-mode:text-gray-400">Focus on tools and practices used in production AI teams</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start">
-                                    <i class="fas fa-check text-green-500 mt=1 mr-3"></i>
-                                    <div>
-                                        <h5 class="font-medium dark-mode:text-white">Code Review & Best Practices</h5>
-                                        <p class="text-sm text-gray-600 dark-mode:text-gray-400">Teaching clean, maintainable, and scalable AI code</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start">
-                                    <i class="fas fa-check text-green-500 mt=1 mr-3"></i>
-                                    <div>
-                                        <h5 class="font-medium dark-mode:text-white">Deployment Focus</h5>
-                                        <p class="text-sm text-gray-600 dark-mode:text-gray-400">Model serving, APIs, and integration considerations</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <h4 class="text-lg font-semibold mb-3 dark-mode:text-white">Teaching Philosophy</h4>
-                            <p class="text-gray-700 dark-mode:text-gray-300">"The best way to learn AI engineering is to build real systems that solve real problems. I emphasize the practical challenges of production ML—data quality, model performance, scalability, and maintainability—to prepare students for industry roles."</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- GitHub & Open Source -->
-    <section id="github" class="py-16 bg-white dark-mode:bg-gray-800">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center dark-mode:text-white">GitHub & Open Source</h2>
-            
-            <div class="max-w-6xl mx-auto">
-                <div class="grid md:grid-cols-3 gap-8 mb-12">
-                    <div class="text-center p-6 border border-gray-200 dark-mode:border-gray-700 rounded-xl shadow-sm">
-                        <div class="text-4xl font-bold text-blue-600 dark-mode:text-blue-400 mb-2">17</div>
-                        <div class="text-gray-700 dark-mode:text-gray-300 font-medium">Repositories</div>
-                        <p class="text-gray-600 dark-mode:text-gray-400 text-sm mt-2">Curated public repositories — agents, automation, ML APIs</p>
-                    </div>
-                    
-                    <div class="text-center p-6 border border-gray-200 dark-mode:border-gray-700 rounded-xl shadow-sm">
-                        <div class="text-4xl font-bold text-blue-600 dark-mode:text-blue-400 mb-2">Active</div>
-                        <div class="text-gray-700 dark-mode:text-gray-300 font-medium">Recent Projects</div>
-                        <p class="text-gray-600 dark-mode:text-gray-400 text-sm mt-2">Agents, automation and ML APIs, documented in public</p>
-                    </div>
-                    
-                    <div class="text-center p-6 border border-gray-200 dark-mode:border-gray-700 rounded-xl shadow-sm">
-                        <div class="text-4xl font-bold text-blue-600 dark-mode:text-blue-400 mb-2">Clean</div>
-                        <div class="text-gray-700 dark-mode:text-gray-300 font-medium">README Documentation</div>
-                        <p class="text-gray-600 dark-mode:text-gray-400 text-sm mt-2">Professional project documentation</p>
-                    </div>
-                </div>
-                
-                <p class="text-center text-gray-700 dark-mode:text-gray-300 mb-8">Pinned on GitHub: Deep-Research-AI · ShopBD AI Support · n8n Workflows · PERMS · Sentiment API · Portfolio.</p>
-                
-            
-                
-                        <i class="fab fa-github mr-3 text-xl"></i>
-                        <a href="https://github.com/ronimahabub2021" target="_blank" class="inline-flex items-center bg-gray-800 text-white px-8 py-4 rounded-xl font-semibold"><span>Explore GitHub Profile</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Resume Section -->
-    <section class="py-16 bg-blue-50 dark-mode:bg-gray-900">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-3xl font-bold mb-6 dark-mode:text-white">Ready for AI Engineer &amp; AI Automation Roles</h2>
-            <p class="text-gray-700 dark-mode:text-gray-300 max-w-2xl mx-auto mb-8">Public, documented code: LLM agents and RAG, n8n workflow automation, and ML fundamentals taught hands-on in Bangla and English.</p>
-            
-            <div class="mb-10">
-                <a href="https://drive.google.com/file/d/1ygwRAGQq8jTFESPNdeS-hez8JyV12Bvg/view?usp=sharing" target="_blank" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 dark-mode:bg-blue-700 dark-mode:hover:bg-blue-600 text-white font-bold py-4 px-8 rounded-lg text-lg transition duration-300 shadow-lg hover:shadow-xl">
-                    <i class="fas fa-download mr-3"></i>
-                    <span>Download ATS-Friendly Resume (PDF)</span>
-                </a>
-                <p class="text-gray-600 dark-mode:text-gray-400 text-sm mt-3">Optimized for applicant tracking systems and recruiter review</p>
-            </div>
-            
-            <div class="flex flex-wrap justify-center gap-6 text-gray-700 dark-mode:text-gray-300 max-w-3xl mx-auto">
-                <div class="flex items-center">
-                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                    <span>NSDA Level 6 (AI/ML)</span>
-                </div>
-                <div class="flex items-center">
-                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                    <span>Deployment-ready FastAPI & Docker projects</span>
-                </div>
-                <div class="flex items-center">
-                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                    <span>Strong fundamentals in ML/DL</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-gradient-to-br from-white to-blue-50 dark-mode:from-gray-900 dark-mode:to-gray-800">
-        <div class="container mx-auto px-4">
-            <!-- Section Header -->
-            <div class="text-center mb-16">
-                <div class="inline-flex items-center justify-center p-2 bg-gradient-to-r from-blue-100 to-purple-100 dark-mode:from-blue-900/30 dark-mode:to-purple-900/30 rounded-full mb-6">
-                    <span class="text-blue-600 dark-mode:text-blue-400 font-medium px-4 py-1">Let's Connect</span>
-                </div>
-                <h2 class="text-5xl font-bold mb-6 bg-gradient-to-r from-gray-800 to-blue-700 dark-mode:from-white dark-mode:to-blue-400 bg-clip-text text-transparent">
-                    Get In Touch
-                </h2>
-                <p class="text-xl text-gray-600 dark-mode:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                    Have an AI project in mind? Let's discuss how we can build intelligent solutions together.
-                </p>
-            </div>
-
-            <div class="max-w-6xl mx-auto">
-                <!-- Contact Cards Grid -->
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-                    <!-- Email Card -->
-                    <div class="group relative">
-                        <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                        <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300 h-full">
-                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mx-auto mb-5">
-                                <i class="fas fa-envelope text-white text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-3 text-center dark-mode:text-white">Email</h3>
-                            <p class="text-blue-600 dark-mode:text-blue-400 font-medium text-center break-words mb-4">
-                                ronimahabub2021@gmail.com
-                            </p>
-                            <p class="text-gray-600 dark-mode:text-gray-400 text-sm text-center mb-6">
-                                Professional inquiries and project discussions
-                            </p>
-                            <a href="mailto:ronimahabub2021@gmail.com" 
-                               class="block w-full bg-gradient-to-r from-blue-50 to-white dark-mode:from-gray-700 dark-mode:to-gray-800 hover:from-blue-100 hover:to-blue-50 dark-mode:hover:from-gray-600 dark-mode:hover:to-gray-700 text-blue-700 dark-mode:text-blue-300 font-semibold py-3 px-4 rounded-lg transition-all duration-300 text-center border border-blue-200 dark-mode:border-gray-700 hover:border-blue-300">
-                                <i class="fas fa-paper-plane mr-2"></i>Send Email
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- LinkedIn Card -->
-                    <div class="group relative">
-                        <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-700 to-blue-800 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                        <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300 h-full">
-                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-700 to-blue-800 flex items-center justify-center mx-auto mb-5">
-                                <i class="fab fa-linkedin-in text-white text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-3 text-center dark-mode:text-white">LinkedIn</h3>
-                            <p class="text-blue-600 dark-mode:text-blue-400 font-medium text-center break-words mb-4">
-                                linkedin.com/in/ronimahabub
-                            </p>
-                            <p class="text-gray-600 dark-mode:text-gray-400 text-sm text-center mb-6">
-                                Professional networking and opportunities
-                            </p>
-                            <a href="https://bd.linkedin.com/in/ronimahabub" target="_blank"
-                               class="block w-full bg-gradient-to-r from-blue-50 to-white dark-mode:from-gray-700 dark-mode:to-gray-800 hover:from-blue-100 hover:to-blue-50 dark-mode:hover:from-gray-600 dark-mode:hover:to-gray-700 text-blue-700 dark-mode:text-blue-300 font-semibold py-3 px-4 rounded-lg transition-all duration-300 text-center border border-blue-200 dark-mode:border-gray-700 hover:border-blue-300">
-                                <i class="fab fa-linkedin-in mr-2"></i>Connect
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- GitHub Card -->
-                    <div class="group relative">
-                        <div class="absolute -inset-0.5 bg-gradient-to-r from-gray-800 to-gray-900 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                        <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300 h-full">
-                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center mx-auto mb-5">
-                                <i class="fab fa-github text-white text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-3 text-center dark-mode:text-white">GitHub</h3>
-                            <p class="text-blue-600 dark-mode:text-blue-400 font-medium text-center break-words mb-4">
-                                github.com/ronimahabub2021
-                            </p>
-                            <p class="text-gray-600 dark-mode:text-gray-400 text-sm text-center mb-6">
-                                Explore projects and source code
-                            </p>
-                        
-                               <a href="https://github.com/ronimahabub2021" target="_blank" class="block w-full bg-gradient-to-r from-gray-100 to-white dark-mode:from-gray-700 dark-mode:to-gray-800 hover:from-gray-200 hover:to-gray-100 dark-mode:hover:from-gray-600 dark-mode:hover:to-gray-700 text-gray-800 dark-mode:text-gray-300 font-semibold py-3 px-4 rounded-lg transition-all duration-300 text-center border border-gray-200 dark-mode:border-gray-700 hover:border-gray-300">
-                                <i class="fab fa-github mr-2"></i>View Projects
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Kaggle Card -->
-                    <div class="group relative">
-                        <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                        <div class="relative bg-white dark-mode:bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-100 dark-mode:border-gray-700 hover:shadow-xl transition-all duration-300 h-full">
-                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center mx-auto mb-5">
-                                <i class="fab fa-kaggle text-white text-2xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold mb-3 text-center dark-mode:text-white">Kaggle</h3>
-                            <p class="text-blue-600 dark-mode:text-blue-400 font-medium text-center break-words mb-4">
-                                kaggle.com/ronimahabub21
-                            </p>
-                            <p class="text-gray-600 dark-mode:text-gray-400 text-sm text-center mb-6">
-                                Data science competitions & notebooks
-                            </p>
-                            <a href="https://www.kaggle.com/ronimahabub21" target="_blank"
-                               class="block w-full bg-gradient-to-r from-blue-50 to-purple-50 dark-mode:from-gray-700 dark-mode:to-gray-800 hover:from-blue-100 hover:to-purple-100 dark-mode:hover:from-gray-600 dark-mode:hover:to-gray-700 text-blue-700 dark-mode:text-blue-300 font-semibold py-3 px-4 rounded-lg transition-all duration-300 text-center border border-blue-200 dark-mode:border-gray-700 hover:border-purple-300">
-                                <i class="fab fa-kaggle mr-2"></i>View Profile
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Form and Info -->
-                <div class="grid lg:grid-cols-2 gap-12 mb-16">
-                    <!-- Contact Form -->
-                    <div class="relative group">
-                        <div class="absolute -inset-0.5 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
-                        <div class="relative bg-white dark-mode:bg-gray-800 p-8 rounded-2xl shadow-xl border border-gray-100 dark-mode:border-gray-700">
-                            <div class="flex items-center mb-8">
-                                <div class="w-14 h-14 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center mr-5">
-                                    <i class="fas fa-comments text-white text-2xl"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-2xl font-bold dark-mode:text-white">Send a Message</h3>
-                                    <p class="text-gray-600 dark-mode:text-gray-400">Direct contact for project inquiries</p>
-                                </div>
-                            </div>
-
-                            <form id="contactForm" action="https://formspree.io/f/mpznrgnw" method="POST">
-                                <div class="space-y-6">
-                                    <div class="form-group">
-                                        <label class="block text-gray-700 dark-mode:text-gray-300 mb-2 font-medium" for="name">
-                                            Your Name *
-                                        </label>
-                                        <input type="text" id="name" name="name" required
-                                               class="w-full form-input px-4 py-3 rounded-xl border border-gray-300 dark-mode:border-gray-700 bg-white dark-mode:bg-gray-900/50 focus:outline-none focus:ring-2 focus:ring-blue-500 dark-mode:focus:ring-blue-400 focus:border-transparent transition-all placeholder-gray-500 dark-mode:placeholder-gray-400"
-                                               placeholder="John Doe">
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label class="block text-gray-700 dark-mode:text-gray-300 mb-2 font-medium" for="email">
-                                            Email Address *
-                                        </label>
-                                        <input type="email" id="email" name="email" required
-                                               class="w-full form-input px-4 py-3 rounded-xl border border-gray-300 dark-mode:border-gray-700 bg-white dark-mode:bg-gray-900/50 focus:outline-none focus:ring-2 focus:ring-blue-500 dark-mode:focus:ring-blue-400 focus:border-transparent transition-all placeholder-gray-500 dark-mode:placeholder-gray-400"
-                                               placeholder="john@example.com">
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label class="block text-gray-700 dark-mode:text-gray-300 mb-2 font-medium" for="subject">
-                                            Subject *
-                                        </label>
-                                        <select id="subject" name="subject" required
-                                                class="w-full form-input px-4 py-3 rounded-xl border border-gray-300 dark-mode:border-gray-700 bg-white dark-mode:bg-gray-900/50 focus:outline-none focus:ring-2 focus:ring-blue-500 dark-mode:focus:ring-blue-400 focus:border-transparent transition-all text-gray-700 dark-mode:text-gray-300">
-                                            <option value="" disabled selected>Select a topic</option>
-                                            <option value="Project Inquiry">Project Inquiry</option>
-                                            <option value="Job Opportunity">Job Opportunity</option>
-                                            <option value="Collaboration">Collaboration</option>
-                                            <option value="Technical Question">Technical Question</option>
-                                            <option value="Other">Other</option>
-                                        </select>
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label class="block text-gray-700 dark-mode:text-gray-300 mb-2 font-medium" for="message">
-                                            Message *
-                                        </label>
-                                        <textarea id="message" name="message" rows="5" required
-                                                  class="w-full form-input px-4 py-3 rounded-xl border border-gray-300 dark-mode:border-gray-700 bg-white dark-mode:bg-gray-900/50 focus:outline-none focus:ring-2 focus:ring-blue-500 dark-mode:focus:ring-blue-400 focus:border-transparent transition-all resize-none placeholder-gray-500 dark-mode:placeholder-gray-400"
-                                                  placeholder="Tell me about your project or idea..."></textarea>
-                                    </div>
-
-                                    <!-- Honeypot field -->
-                                    <input type="text" name="_gotcha" style="display:none">
-
-                                    <div class="flex items-start">
-                                        <input type="checkbox" id="consent" name="consent" required
-                                               class="mt-1 w-4 h-4 text-blue-600 dark-mode:text-blue-400 bg-gray-100 dark-mode:bg-gray-700 border-gray-300 dark-mode:border-gray-600 rounded focus:ring-blue-500 dark-mode:focus:ring-blue-400 focus:ring-2">
-                                        <label for="consent" class="ml-2 text-sm text-gray-600 dark-mode:text-gray-400">
-                                            I consent to having my data processed for contact purposes.
-                                        </label>
-                                    </div>
-                                    
-                                    <button type="submit" id="submitBtn"
-                                            class="w-full btn-shine bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 active:translate-y-0">
-                                        <span id="submitText">
-                                            <i class="fas fa-paper-plane mr-2"></i> Send Message
-                                        </span>
-                                        <span id="loadingSpinner" class="hidden">
-                                            <i class="fas fa-spinner fa-spin mr-2"></i> Sending...
-                                        </span>
-                                    </button>
-                                    
-                                    <div id="formMessage" class="hidden p-4 rounded-xl text-center text-sm font-medium"></div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-
-                    <!-- Additional Info -->
-                    <div class="space-y-8">
-                        <div class="bg-gradient-to-br from-gray-50 to-white dark-mode:from-gray-800 dark-mode:to-gray-900 p-8 rounded-2xl border border-gray-200 dark-mode:border-gray-700 shadow-lg">
-                            <h3 class="text-2xl font-bold mb-6 dark-mode:text-white">Response Time</h3>
-                            <div class="space-y-6">
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 rounded-xl bg-green-100 dark-mode:bg-green-900/30 flex items-center justify-center mr-4">
-                                        <i class="fas fa-bolt text-green-600 dark-mode:text-green-400 text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-bold text-lg dark-mode:text-white">Quick Response</h4>
-                                        <p class="text-gray-600 dark-mode:text-gray-400">Typically within 24 hours for professional inquiries</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 rounded-xl bg-blue-100 dark-mode:bg-blue-900/30 flex items-center justify-center mr-4">
-                                        <i class="fas fa-calendar-check text-blue-600 dark-mode:text-blue-400 text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-bold text-lg dark-mode:text-white">Availability</h4>
-                                        <p class="text-gray-600 dark-mode:text-gray-400">Open to freelance projects and full-time opportunities</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-gradient-to-br from-blue-50 to-white dark-mode:from-blue-900/20 dark-mode:to-gray-800 p-8 rounded-2xl border border-blue-100 dark-mode:border-blue-800/30 shadow-lg">
-                            <h3 class="text-2xl font-bold mb-6 text-blue-700 dark-mode:text-blue-400">Current Focus</h3>
-                            <div class="space-y-4">
-                                <div class="flex items-start">
-                                    <div class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center mt-1 mr-3">
-                                        <i class="fas fa-check text-white text-xs"></i>
-                                    </div>
-                                    <p class="text-gray-700 dark-mode:text-gray-300">AI Engineer &amp; AI Automation Engineer roles</p>
-                                </div>
-                                <div class="flex items-start">
-                                    <div class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center mt-1 mr-3">
-                                        <i class="fas fa-check text-white text-xs"></i>
-                                    </div>
-                                    <p class="text-gray-700 dark-mode:text-gray-300">LLM agents and RAG applications</p>
-                                </div>
-                                <div class="flex items-start">
-                                    <div class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center mt=1 mr-3">
-                                        <i class="fas fa-check text-white text-xs"></i>
-                                    </div>
-                                    <p class="text-gray-700 dark-mode:text-gray-300">n8n workflow automation</p>
-                                </div>
-                                <div class="flex items-start">
-                                    <div class="flex-shrink-0 w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center mt=1 mr-3">
-                                        <i class="fas fa-check text-white text-xs"></i>
-                                    </div>
-                                    <p class="text-gray-700 dark-mode:text-gray-300">Hands-on AI training in Bangla &amp; English</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="text-center p-6 bg-gradient-to-r from-gray-50 to-white dark-mode:from-gray-800 dark-mode:to-gray-900 rounded-2xl border border-gray-200 dark-mode:border-gray-700 shadow-lg">
-                            <i class="fas fa-rocket text-3xl text-blue-600 dark-mode:text-blue-400 mb-4"></i>
-                            <h4 class="text-xl font-bold mb-3 dark-mode:text-white">Ready to Start?</h4>
-                            <p class="text-gray-600 dark-mode:text-gray-400 mb-4">
-                                Let's discuss how AI can solve your business challenges.
-                            </p>
-                            <a href="mailto:ronimahabub2021@gmail.com" 
-                               class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl hover:shadow-xl hover:scale-105 transition-all duration-300">
-                                <i class="fas fa-calendar-alt mr-2"></i> Schedule a Call
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CTA Footer -->
-                <div class="text-center pt-8 border-t border-gray-200 dark-mode:border-gray-700">
-                    <p class="text-gray-700 dark-mode:text-gray-300 text-lg mb-2">
-                        <span class="font-semibold text-blue-600 dark-mode:text-blue-400">Open to Opportunities:</span>
-                        AI Engineer • AI Automation Engineer • AI Agent Developer • AI Trainer
-                    </p>
-                    <p class="text-gray-600 dark-mode:text-gray-400">
-                        Let's build intelligent solutions together. Reach out today!
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Chatbot (Left Side) -->
-    <div class="chatbot-container">
-        <div class="chatbot-window" id="chatbotWindow">
-            <!-- Chatbot Header -->
-            <div class="chatbot-header">
-                <div style="display: flex; align-items: center;">
-                    <div class="chatbot-avatar">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <div>
-                        <h3>Roni's AI Assistant</h3>
-                        <p style="font-size: 12px; opacity: 0.9; margin: 0;">Online • Powered by AI</p>
-                    </div>
-                </div>
-                <button class="chatbot-close" id="chatbotClose">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-
-            <!-- Chat Messages Area -->
-            <div class="chatbot-messages" id="chatMessages">
-                <!-- Welcome message will be added here by JavaScript -->
-            </div>
-
-            <!-- Quick Suggestions -->
-            <div class="chatbot-suggestions" id="quickSuggestions">
-                <h4>Quick Questions:</h4>
-                <div class="quick-replies">
-                    <button class="quick-reply-btn" data-question="Tell me about Roni's skills">Skills</button>
-                    <button class="quick-reply-btn" data-question="Show me Roni's projects">Projects</button>
-                    <button class="quick-reply-btn" data-question="How to contact Roni">Contact</button>
-                    <button class="quick-reply-btn" data-question="Tell me about AI engineering">AI Engineering</button>
-                </div>
-            </div>
-
-            <!-- Input Area -->
-            <div class="chatbot-input">
-                <form id="chatbotForm">
-                    <input type="text" 
-                           id="chatInput" 
-                           placeholder="Ask about Roni's AI projects, skills, or experience..."
-                           autocomplete="off">
-                    <button type="submit" id="sendMessage">
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Toggle Button with Notification Badge -->
-        <button class="chatbot-toggle" id="chatbotToggle">
-            <i class="fas fa-robot"></i>
-            <span class="chatbot-notification-badge hidden" id="chatbotNotification">0</span>
-        </button>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Dhaka, Bangladesh · Remote Friendly</p>
+    <h1>Md. Roni Mahabub</h1>
+    <p class="role">AI Engineer | AI Automation Engineer</p>
+    <p>I build intelligent AI systems, AI agents, and automation solutions that solve real-world business problems — n8n workflows backed by FastAPI services, document Q&amp;A with citations, AI customer support with human handoff, and Bangla voice support. Proof, not promises: live demos, source code, architecture diagrams, tests and CI on GitHub.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn" href="https://github.com/ronimahabub2021" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/ronimahabub" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="#contact">Contact</a>
     </div>
+    <img class="banner" src="assets/banner.png" alt="Md. Roni Mahabub — AI Engineer and AI Automation Engineer. Building intelligent AI systems, agents and business automation solutions. n8n, FastAPI, LLM Agents, RAG, Python." width="1584" height="396">
+  </div>
+</section>
 
-    <!-- Back to Top Button -->
-    <button id="backToTop" class="back-to-top p-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg hover:shadow-xl transition-all duration-300">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+<section id="about">
+  <div class="wrap">
+    <h2><span class="bar">|</span> About Me</h2>
+    <p class="sub">AI engineer and trainer with a B.Sc. in Computer Science &amp; Engineering from Varendra University, NSDA Level 6 in AI/Machine Learning, and approximately 3–4 years of AI and technology training experience — 300+ students trained. Teaching AI made me good at explaining systems clearly, which teams and clients appreciate.</p>
+    <div class="grid cols3">
+      <div class="card"><h3>What I Build</h3><p>Business automation, LLM agents, RAG applications, AI support and voice agents, and data tools — designed so small businesses can actually run them.</p></div>
+      <div class="card"><h3>How I Work</h3><p>Honest engineering: labelled demo/sample data, cited answers, human approval where it matters, tests and CI, and no metrics I cannot show.</p></div>
+      <div class="card"><h3>Career Focus</h3><p>Open to AI Automation Engineer, AI Agent Developer and AI Engineer roles — remote or Bangladesh-based — and automation projects.</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-900 dark-mode:bg-gray-950 text-white py-12">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-8 md:mb-0">
-                    <div class="flex items-center mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center mr-4">
-                            <i class="fas fa-brain text-white text-xl"></i>
-                        </div>
-                        <div>
-                            <div class="text-2xl font-bold">Md. Roni Mahabub</div>
-                            <div class="text-gray-400">AI Engineer · AI Automation Engineer · AI Trainer</div>
-                        </div>
-                    </div>
-                    <p class="text-gray-400 max-w-md">
-                        Building intelligent solutions for real-world problems with cutting-edge AI technologies.
-                    </p>
-                </div>
-                
-                <div class="flex space-x-6">
-                
-                       <a href="https://github.com/ronimahabub2021" target="_blank" class="w-12 h-12 rounded-full bg-gray-800 hover:bg-gray-700 dark-mode:hover:bg-gray-600 flex items-center justify-center transition-all duration-300 transform hover:scale-110 hover:shadow-lg"
-                       title="GitHub">
-                        <i class="fab fa-github text-xl"></i>
-                    </a>
-                    <a href="https://bd.linkedin.com/in/ronimahabub" target="_blank" 
-                       class="w-12 h-12 rounded-full bg-blue-700 hover:bg-blue-600 dark-mode:hover:bg-blue-500 flex items-center justify-center transition-all duration-300 transform hover:scale-110 hover:shadow-lg"
-                       title="LinkedIn">
-                        <i class="fab fa-linkedin-in text-xl"></i>
-                    </a>
-                    <a href="mailto:ronimahabub2021@gmail.com" 
-                       class="w-12 h-12 rounded-full bg-red-600 hover:bg-red-500 dark-mode:hover:bg-red-400 flex items-center justify-center transition-all duration-300 transform hover:scale-110 hover:shadow-lg"
-                       title="Email">
-                        <i class="fas fa-envelope text-xl"></i>
-                    </a>
-                    <a href="https://www.kaggle.com/ronimahabub21" target="_blank" 
-                       class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 flex items-center justify-center transition-all duration-300 transform hover:scale-110 hover:shadow-lg"
-                       title="Kaggle">
-                        <i class="fab fa-kaggle text-xl"></i>
-                    </a>
-                </div>
-            </div>
-            
-            <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-400">
-                <p>© <span id="currentYear"></span> Md. Roni Mahabub. All rights reserved.</p>
-                <p class="mt-2">Designed with ❤️ for the AI community</p>
-            </div>
+<section id="skills">
+  <div class="wrap">
+    <h2><span class="bar">|</span> Technical Skills</h2>
+    <p class="sub">Verified from public GitHub repositories and live projects. Technologies I am still learning are not listed as skills.</p>
+    <div class="grid cols3">
+      <div class="card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span></div></div>
+      <div class="card"><h3>Generative AI &amp; Agents</h3><div class="tags"><span class="tag">LLM Integration</span><span class="tag">AI Agents</span><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Prompt Engineering</span><span class="tag">Gemini / Groq APIs</span></div></div>
+      <div class="card"><h3>RAG</h3><div class="tags"><span class="tag">Document Q&amp;A</span><span class="tag">Citations</span><span class="tag">TF-IDF Retrieval</span><span class="tag">Chunking</span><span class="tag">Grounded Chat</span></div></div>
+      <div class="card"><h3>AI Automation</h3><div class="tags"><span class="tag">n8n</span><span class="tag">Workflow Automation</span><span class="tag">Webhooks</span><span class="tag">API Integration</span><span class="tag">Business Process Automation</span></div></div>
+      <div class="card"><h3>Machine Learning &amp; Data</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">TensorFlow / Keras</span><span class="tag">Data Analysis</span></div></div>
+      <div class="card"><h3>Backend &amp; Tools</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">Git / GitHub</span><span class="tag">pytest</span><span class="tag">CI/CD</span><span class="tag">Linux</span><span class="tag">React</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2><span class="bar">|</span> Featured Projects</h2>
+    <p class="sub">Five live demos on Render free tier — first load may take ~50 seconds to wake. Demo projects use clearly labelled sample data.</p>
+    <div class="grid cols2">
+
+      <article class="card project">
+        <img src="assets/project-1.png" alt="AI Business Automation Platform project banner" width="1200" height="627" loading="lazy">
+        <div class="body">
+          <p class="status">Live Demo · Demo / Sample Data</p>
+          <h3>AI Business Automation Platform</h3>
+          <p class="ps"><b>Problem:</b> Small businesses lose leads and orders in manual chat follow-up.</p>
+          <p class="ps"><b>Solution:</b> n8n workflows call a FastAPI backend that validates Bangladeshi phone numbers, scores leads 0–100, drafts replies, and routes orders to a human-approval queue with execution logs.</p>
+          <ul class="feat"><li>Lead scoring + reply drafts (Bangla &amp; English)</li><li>Order approve/reject with invalid-transition protection</li><li>Follow-up scheduling, real DB stats, admin dashboard</li></ul>
+          <div class="tags"><span class="tag">n8n</span><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">SQLite / PostgreSQL</span><span class="tag">Docker</span></div>
+          <p class="links"><a href="https://ai-business-automation-platform-rmqc.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/ai-business-automation-platform" target="_blank" rel="noopener">Source Code</a></p>
         </div>
-    </footer>
+      </article>
 
-    <!-- JavaScript Files -->
-    <script src="script.js"></script>
-    <script src="chatbot.js"></script>
+      <article class="card project">
+        <img src="assets/project-2.png" alt="Enterprise RAG Knowledge Assistant project banner" width="1200" height="627" loading="lazy">
+        <div class="body">
+          <p class="status">Live Demo · Demo Documents</p>
+          <h3>Enterprise RAG Knowledge Assistant</h3>
+          <p class="ps"><b>Problem:</b> Teams need answers from their own documents, not hallucinated guesses.</p>
+          <p class="ps"><b>Solution:</b> Upload PDF/TXT/MD, ask questions, get answers only from retrieved evidence with source citations — and an honest refusal when the documents do not contain the answer.</p>
+          <ul class="feat"><li>Chunking with page metadata + citation snippets</li><li>Local TF-IDF vector search — works with no API key</li><li>Optional LLM generation, extractive fallback, evaluated refusal</li></ul>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">TF-IDF</span><span class="tag">Python</span><span class="tag">RAG</span><span class="tag">scikit-learn</span></div>
+          <p class="links"><a href="https://enterprise-rag-knowledge-assistant-qxzh.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/enterprise-rag-knowledge-assistant" target="_blank" rel="noopener">Source Code</a></p>
+        </div>
+      </article>
+
+      <article class="card project">
+        <img src="assets/project-3.png" alt="Bangla AI Voice Agent project banner" width="1200" height="627" loading="lazy">
+        <div class="body">
+          <p class="status">Live Demo · Demo / Sample Data</p>
+          <h3>Bangla AI Voice Agent</h3>
+          <p class="ps"><b>Problem:</b> Bangladeshi customers ask support questions in Bangla and Banglish, not formal English.</p>
+          <p class="ps"><b>Solution:</b> Browser speech recognition and text-to-speech with a FastAPI intent brain covering delivery, price, order status, returns, course info and human handoff.</p>
+          <ul class="feat"><li>Bangla script, Banglish and English intents</li><li>Web Speech API STT/TTS, text fallback</li><li>Conversation history and stats</li></ul>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Web Speech API</span><span class="tag">Python</span><span class="tag">NLP</span></div>
+          <p class="links"><a href="https://bangla-ai-voice-agent.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/bangla-ai-voice-agent" target="_blank" rel="noopener">Source Code</a></p>
+        </div>
+      </article>
+
+      <article class="card project">
+        <img src="assets/project-4.png" alt="AI Business Data Analyst project banner" width="1200" height="627" loading="lazy">
+        <div class="body">
+          <p class="status">Live Demo · Sample Data</p>
+          <h3>AI Business Data Analyst</h3>
+          <p class="ps"><b>Problem:</b> Business owners have sales spreadsheets but no quick answers from them.</p>
+          <p class="ps"><b>Solution:</b> Upload CSV/Excel for profiling, KPIs, charts, cleaning, natural-language answers from real computed values, a 3-month forecast with caveats, and Markdown report export.</p>
+          <ul class="feat"><li>Deterministic seeded sample dataset, labelled</li><li>Rule-based answers with calculation explanations</li><li>Linear-regression forecast with R² and honest limits</li></ul>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">Python</span></div>
+          <p class="links"><a href="https://ai-business-data-analyst.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/ai-business-data-analyst" target="_blank" rel="noopener">Source Code</a></p>
+        </div>
+      </article>
+
+      <article class="card project">
+        <img src="assets/project-5.png" alt="ShopBD AI Support project banner" width="1200" height="627" loading="lazy">
+        <div class="body">
+          <p class="status">Live Demo · Demo / Sample Data</p>
+          <h3>ShopBD AI Support</h3>
+          <p class="ps"><b>Problem:</b> E-commerce support repeats the same product, delivery and order questions all day.</p>
+          <p class="ps"><b>Solution:</b> Full-stack demo store with Gemini support chat grounded in a business knowledge document, human handoff, orders, JWT/RBAC and an admin dashboard.</p>
+          <ul class="feat"><li>Document-grounded chat (not vector RAG — stated honestly)</li><li>React + FastAPI + SQLite, Docker/Render</li><li>Extensive automated test suite, CI green</li></ul>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Gemini</span><span class="tag">JWT / RBAC</span><span class="tag">Docker</span></div>
+          <p class="links"><a href="https://shopbd-frontend.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/customer-support-agent" target="_blank" rel="noopener">Source Code</a></p>
+        </div>
+      </article>
+
+      <article class="card project">
+        <div class="body">
+          <p class="status">Source Code · Agent Project</p>
+          <h3>Deep-Research-AI &amp; n8n Workflows</h3>
+          <p class="ps"><b>Problem:</b> Research and repetitive business tasks take hours of manual searching and copy-paste.</p>
+          <p class="ps"><b>Solution:</b> A LangGraph research agent that plans, searches web and academic sources, and writes cited reports — plus three importable, credential-free n8n workflows: order-intake validation, lead scoring with reply drafts, and daily reminders.</p>
+          <ul class="feat"><li>LangGraph multi-agent orchestration</li><li>Cited report generation</li><li>Importable n8n workflow JSON with sample data</li></ul>
+          <div class="tags"><span class="tag">LangGraph</span><span class="tag">TypeScript</span><span class="tag">n8n</span><span class="tag">Python</span></div>
+          <p class="links"><a href="https://github.com/ronimahabub2021/Deep-Research-AI" target="_blank" rel="noopener">Research Agent</a><a href="https://github.com/ronimahabub2021/n8n-ai-automation-workflows" target="_blank" rel="noopener">n8n Workflows</a></p>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">Every project repository includes a README with Problem → Solution → Result, architecture diagram, demo video, tests and CI status. Demo/sample data is always labelled; no customer or revenue claims are made.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2><span class="bar">|</span> Services</h2>
+    <p class="sub">Services I can genuinely provide, backed by the live projects above. Contact for pricing.</p>
+    <div class="grid cols3">
+      <div class="card"><h3>AI Automation</h3><p>n8n workflow automation for lead capture, order intake, follow-ups and notifications, backed by FastAPI services.</p></div>
+      <div class="card"><h3>AI Agent Development</h3><p>LLM agents for research, support and internal tools using LangGraph and modern LLM APIs.</p></div>
+      <div class="card"><h3>RAG &amp; Chatbots</h3><p>Document Q&amp;A assistants with citations and honest refusal, plus grounded customer-support chat with human handoff.</p></div>
+      <div class="card"><h3>Python Backend &amp; APIs</h3><p>FastAPI backends, REST APIs, webhooks and third-party API integration with tests and Docker deployment.</p></div>
+      <div class="card"><h3>Data Tools</h3><p>CSV/Excel analysis dashboards, KPI reporting and forecasting for small businesses.</p></div>
+      <div class="card"><h3>AI Training</h3><p>Hands-on AI, Python, ML and automation training — 300+ students trained, project-based teaching.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2><span class="bar">|</span> Experience</h2>
+    <p class="sub">Training and technology roles. Personal GitHub projects are listed separately above and are not presented as employment.</p>
+    <div class="timeline">
+      <div class="item">
+        <h3>AI Engineer &amp; AI Trainer — e-Learning &amp; Earning Ltd.</h3>
+        <p class="meta">Sep 2026 – Present · Dhaka, Bangladesh</p>
+        <p>AI/ML and Generative AI applications plus project-based training and mentoring: LLM, RAG and AI-agent concepts with Python, LangChain, LangGraph and FastAPI. Part of 300+ learners trained across my training roles.</p>
+      </div>
+      <div class="item">
+        <h3>AI Trainer — Prime Tech Solutions Ltd. (BDSET)</h3>
+        <p class="meta">Jun 2024 – Jun 2026 · Hybrid</p>
+        <p>Machine Learning, Deep Learning, NLP, Generative AI and Agentic AI training under the BDSET project: customized curriculum, hands-on projects and mentoring with Python, pandas, NumPy, scikit-learn and TensorFlow.</p>
+      </div>
+      <div class="item">
+        <h3>Mentor — Rajshahi University Research Society (RURS)</h3>
+        <p class="meta">Aug 2025 – Nov 2025 · Rajshahi</p>
+        <p>Mentoring students in research and technology activities.</p>
+      </div>
+      <div class="item">
+        <h3>Instructor — ICT Division, Bangladesh</h3>
+        <p class="meta">Jan 2024 – May 2024</p>
+        <p>ICT and Python instruction with hands-on, project-based mentorship.</p>
+      </div>
+      <div class="item">
+        <h3>AI Engineer &amp; Instructor — Core Campus</h3>
+        <p class="meta">Jan 2023 – Dec 2023</p>
+        <p>AI and Python instruction with practical project guidance.</p>
+      </div>
+      <div class="item">
+        <h3>Machine Learning Engineer — Freelance</h3>
+        <p class="meta">Jul 2022 – Oct 2023 · Remote</p>
+        <p>End-to-end Python ML projects including crop recommendation and house-price prediction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2><span class="bar">|</span> Education &amp; Certifications</h2>
+    <p class="sub"></p>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>Education</h3>
+        <p><b style="color:var(--text)">B.Sc. in Computer Science &amp; Engineering</b><br>Varendra University, Rajshahi · 2018 – 2023</p>
+      </div>
+      <div class="card">
+        <h3>Certifications</h3>
+        <ul class="feat">
+          <li>NSDA Level 6 — AI in Immersive Technology (AI/ML), 360 hours</li>
+          <li>NSDA Level 3 — Web Design &amp; Development for Freelancing</li>
+          <li>IBM — AI Fundamentals / Data Analysis with Python</li>
+          <li>Microsoft — Introduction to Generative AI Concepts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let’s Build Something Intelligent</h2>
+      <p>Open to AI Automation Engineer / AI Engineer roles and automation projects — remote or Bangladesh-based. The fastest way to reach me is email or LinkedIn.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn primary" href="mailto:ronimahabub2021@gmail.com">ronimahabub2021@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ronimahabub" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/ronimahabub2021" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Md. Roni Mahabub — AI Engineer | AI Automation Engineer</span>
+    <span><a href="https://github.com/ronimahabub2021" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ronimahabub" target="_blank" rel="noopener">LinkedIn</a> · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
 </html>
