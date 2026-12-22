@@ -1,0 +1,13 @@
+{
+  "name": "RM. — Md. Roni Mahabub",
+  "short_name": "RM.",
+  "description": "Md. Roni Mahabub — AI Engineer | AI Automation Engineer",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#030201",
+  "theme_color": "#030201",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

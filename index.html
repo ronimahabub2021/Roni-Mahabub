@@ -1,325 +1,487 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Md. Roni Mahabub — AI Engineer | AI Automation Engineer</title>
-<meta name="description" content="Md. Roni Mahabub builds intelligent AI systems, AI agents, RAG applications and n8n + FastAPI business automation. Live demos, code, architecture and tests on GitHub.">
-<meta name="author" content="Md. Roni Mahabub">
+<meta name="description" content="Md. Roni Mahabub — AI Engineer & AI Automation Engineer. n8n + FastAPI automation, LLM agents, RAG, Bangla voice support. 5 live demos on GitHub. Open to remote / Bangladesh roles.">
+<link rel="canonical" href="https://ronimahabub2021.github.io/Roni-Mahabub/">
+<meta property="og:url" content="https://ronimahabub2021.github.io/Roni-Mahabub/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:title" content="Md. Roni Mahabub — AI Engineer | AI Automation Engineer">
-<meta property="og:description" content="Building intelligent AI systems, agents & business automation solutions. 5 live demos on GitHub.">
+<meta property="og:description" content="Building Intelligent Systems. Automating the Future.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/banner.png">
+<meta property="og:image" content="https://ronimahabub2021.github.io/Roni-Mahabub/assets/creator-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a1226'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='%23ff8c00' text-anchor='middle'>R</text></svg>">
-<style>
-:root{--bg:#070d1d;--bg2:#0a1226;--card:#101a33;--line:#1e2c4f;--text:#e8eef9;--muted:#a9b8d4;--accent:#ff8c00;--accent2:#00c8b4;--radius:16px}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-a{color:var(--accent2);text-decoration:none}
-a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(7,13,29,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;flex-wrap:wrap;gap:10px}
-.logo{font-weight:800;font-size:1.15rem;color:var(--text)}
-.logo span{color:var(--accent)}
-nav ul{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
-nav ul a{color:var(--muted);font-size:.95rem}
-nav ul a:hover{color:var(--text);text-decoration:none}
-section{padding:72px 0}
-h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.12;letter-spacing:-.02em}
-h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:10px}
-h2 .bar{color:var(--accent)}
-.sub{color:var(--muted);max-width:720px;margin-bottom:36px}
-.hero{padding:88px 0 64px;background:radial-gradient(900px 420px at 85% -10%,#16295c 0%,transparent 60%),var(--bg)}
-.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;margin-bottom:14px}
-.hero .role{font-size:clamp(1.15rem,3vw,1.5rem);color:var(--accent2);font-weight:700;margin:12px 0}
-.hero p{color:var(--muted);max-width:680px;font-size:1.08rem}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);color:var(--text);background:var(--card)}
-.btn:hover{text-decoration:none;border-color:var(--accent2)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#14100a}
-.btn.primary:hover{background:#ffa133}
-.hero img.banner{width:100%;border-radius:var(--radius);border:1px solid var(--line);margin-top:44px;display:block}
-.grid{display:grid;gap:22px}
-.grid.cols3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.grid.cols2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.card h3{margin-bottom:10px;font-size:1.15rem}
-.card p{color:var(--muted);font-size:.97rem}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.tag{font-size:.8rem;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--bg2)}
-.project{overflow:hidden;padding:0;display:flex;flex-direction:column}
-.project img{width:100%;height:auto;display:block;border-bottom:1px solid var(--line)}
-.project .body{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.project .status{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
-.project .links{margin-top:auto;padding-top:14px;display:flex;gap:16px;font-weight:700}
-.ps{font-size:.93rem;color:var(--muted)}
-.ps b{color:var(--text)}
-ul.feat{margin:6px 0 0 18px;color:var(--muted);font-size:.93rem}
-.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:28px;display:grid;gap:30px}
-.timeline .item{position:relative}
-.timeline .item::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
-.timeline h3{font-size:1.1rem}
-.timeline .meta{color:var(--accent2);font-size:.9rem;font-weight:600}
-.timeline p{color:var(--muted);font-size:.97rem;max-width:760px}
-.contact-box{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:48px 24px}
-.contact-box p{color:var(--muted);max-width:560px;margin:0 auto}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.92rem}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.note{font-size:.88rem;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin-top:26px}
-@media(max-width:640px){section{padding:52px 0}.hero{padding:56px 0 44px}nav ul{gap:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<meta name="twitter:title" content="Md. Roni Mahabub — AI Engineer | AI Automation Engineer">
+<meta name="twitter:description" content="Building Intelligent Systems. Automating the Future.">
+<meta name="twitter:image" content="https://ronimahabub2021.github.io/Roni-Mahabub/assets/creator-hero.jpg">
+<meta name="theme-color" content="#030201">
+<meta name="author" content="Md. Roni Mahabub">
+<meta property="og:site_name" content="RM. — Md. Roni Mahabub">
+<meta name="keywords" content="Md. Roni Mahabub, AI Engineer Bangladesh, AI Automation Engineer, n8n developer, FastAPI, LLM agents, RAG, LangGraph, Bangla voice agent, AI Trainer Dhaka">
+<meta name="geo.region" content="BD">
+<meta name="geo.placename" content="Dhaka, Bangladesh">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="Md. Roni Mahabub, AI Engineer and AI Automation Engineer">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="893">
+<meta name="twitter:image:alt" content="Md. Roni Mahabub, AI Engineer and AI Automation Engineer">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#person",
+      "name": "Md. Roni Mahabub",
+      "url": "https://ronimahabub2021.github.io/Roni-Mahabub/",
+      "image": "https://ronimahabub2021.github.io/Roni-Mahabub/assets/creator-hero.jpg",
+      "jobTitle": [
+        "AI Engineer",
+        "AI Automation Engineer"
+      ],
+      "description": "AI Engineer and AI Automation Engineer building LLM agents, RAG systems and n8n + FastAPI business automation. AI Trainer in Bangladesh, open to remote roles.",
+      "email": "mailto:ronimahabub2021@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dhaka",
+        "addressCountry": "BD"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Varendra University"
+      },
+      "knowsAbout": [
+        "AI Agents",
+        "Agentic AI",
+        "Generative AI",
+        "RAG",
+        "n8n Automation",
+        "FastAPI",
+        "Python",
+        "LangGraph",
+        "Machine Learning"
+      ],
+      "sameAs": [
+        "https://github.com/ronimahabub2021",
+        "https://www.linkedin.com/in/ronimahabub",
+        "https://www.kaggle.com/ronimahabub21"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#website",
+      "url": "https://ronimahabub2021.github.io/Roni-Mahabub/",
+      "name": "RM. — Md. Roni Mahabub",
+      "description": "Portfolio of Md. Roni Mahabub, AI Engineer and AI Automation Engineer.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#profilepage",
+      "url": "https://ronimahabub2021.github.io/Roni-Mahabub/",
+      "name": "Md. Roni Mahabub — AI Engineer | AI Automation Engineer",
+      "isPartOf": {
+        "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#website"
+      },
+      "about": {
+        "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#person"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#projects",
+      "name": "Featured AI projects by Md. Roni Mahabub",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "AI Business Automation Platform",
+            "description": "n8n lead/order workflows with FastAPI backend, human-approval queue and execution logs. Demo/sample data.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://ai-business-automation-platform-rmqc.onrender.com",
+            "codeRepository": "https://github.com/ronimahabub2021/ai-business-automation-platform",
+            "image": "https://ronimahabub2021.github.io/Roni-Mahabub/assets/posters/project-1.webp",
+            "author": {
+              "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Enterprise RAG Knowledge Assistant",
+            "description": "Document Q&A with citations and honest refusal using local TF-IDF lexical retrieval. Demo documents.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://enterprise-rag-knowledge-assistant-qxzh.onrender.com",
+            "codeRepository": "https://github.com/ronimahabub2021/enterprise-rag-knowledge-assistant",
+            "image": "https://ronimahabub2021.github.io/Roni-Mahabub/assets/posters/project-2.webp",
+            "author": {
+              "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "ShopBD AI Support",
+            "description": "Full-stack e-commerce support agent with grounded Gemini chat, orders, human handoff and admin. Demo/sample data.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://shopbd-frontend.onrender.com",
+            "codeRepository": "https://github.com/ronimahabub2021/customer-support-agent",
+            "image": "https://ronimahabub2021.github.io/Roni-Mahabub/assets/posters/project-5.webp",
+            "author": {
+              "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Bangla AI Voice Agent",
+            "description": "Bangla, Banglish and English browser voice support demo with Web Speech STT/TTS. Demo/sample data.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://bangla-ai-voice-agent.onrender.com",
+            "codeRepository": "https://github.com/ronimahabub2021/bangla-ai-voice-agent",
+            "image": "https://ronimahabub2021.github.io/Roni-Mahabub/assets/posters/project-3.webp",
+            "author": {
+              "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "AI Business Data Analyst",
+            "description": "CSV/Excel KPIs, charts, cleaning, forecast and report export. Sample data labelled.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://ai-business-data-analyst.onrender.com",
+            "codeRepository": "https://github.com/ronimahabub2021/ai-business-data-analyst",
+            "image": "https://ronimahabub2021.github.io/Roni-Mahabub/assets/posters/project-4.webp",
+            "author": {
+              "@id": "https://ronimahabub2021.github.io/Roni-Mahabub/#person"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=Anton&family=Poppins:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='34' fill='white'%3ERM%3Ctspan fill='%23ff5a1a'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/creator-hero.webp" fetchpriority="high">
+<link rel="stylesheet" href="preloader.css">
+<noscript><style>#rm-loader{display:none!important}</style></noscript>
+<link rel="stylesheet" href="style.css?v=20261222-va8">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav aria-label="Main navigation">
-      <a class="logo" href="#top">Md. Roni <span>Mahabub</span></a>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<div id="rm-loader" role="status" aria-label="Loading">
+  <div class="rm-glow"></div>
+  <div class="rm-ring"></div>
+  <div class="rm-logo"><span>R</span><span>M</span><span class="rm-dot">.</span></div>
+  <div class="rm-bar"><div class="rm-fill"></div></div>
+  <div class="rm-pct">0%</div>
+</div>
+<script src="preloader.js"></script>
+<div class="ring" id="ring"></div>
+<header class="nav">
+  <div style="display:flex;align-items:center">
+    <a class="brand" href="#" aria-label="RM. home">RM<i>.</i></a>
+    <div class="tcw" aria-hidden="true"><span class="trk" id="trk"><i class="hd"></i></span><span id="tc">00:00:00:00</span></div>
   </div>
+  <nav class="links" id="navLinks" aria-label="Primary">
+    <a href="#work">Work</a><a href="#services">Services</a>
+    <a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="cta" href="#contact"><i class="shine"></i><span class="dot"></span><span class="t">Let’s Work Together</span> <b>↗</b></a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 </header>
+<main>
+<div class="page" data-sec>
+  <section class="frame" id="hero" aria-label="Introduction">
+    <div class="word" id="word" aria-hidden="true">AI ENGINEER</div>
 
-<main id="top">
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Dhaka, Bangladesh · Remote Friendly</p>
-    <h1>Md. Roni Mahabub</h1>
-    <p class="role">AI Engineer | AI Automation Engineer</p>
-    <p>I build intelligent AI systems, AI agents, and automation solutions that solve real-world business problems — n8n workflows backed by FastAPI services, document Q&amp;A with citations, AI customer support with human handoff, and Bangla voice support. Proof, not promises: live demos, source code, architecture diagrams, tests and CI on GitHub.</p>
-    <div class="btns">
-      <a class="btn primary" href="#projects">View Projects</a>
-      <a class="btn" href="https://github.com/ronimahabub2021" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/ronimahabub" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="#contact">Contact</a>
+    <div class="photo-wrap" id="pw">
+      <img class="hero-img" id="photo" src="assets/creator-hero.webp" width="1600" height="893" alt="Md. Roni Mahabub, AI Engineer" fetchpriority="high" decoding="async">
+      <div class="ring3d" id="ring3d"><div class="tilt"><div class="spin" id="spin"></div></div></div>
     </div>
-    <img class="banner" src="assets/banner.png" alt="Md. Roni Mahabub — AI Engineer and AI Automation Engineer. Building intelligent AI systems, agents and business automation solutions. n8n, FastAPI, LLM Agents, RAG, Python." width="1584" height="396">
+
+    <!-- Robot lens: cursor-er pashe gol lens-e robot dekha jay (config.images.robot dile oi image use hobe) -->
+    <div class="lens-layer" id="lensLayer" aria-hidden="true">
+      <svg id="robotSvg" viewBox="0 0 1101 614" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="mt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a505e"/><stop offset="1" stop-color="#0c0f15"/></linearGradient>
+          <linearGradient id="or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa257"/><stop offset="1" stop-color="#b93c08"/></linearGradient>
+          <linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a2e"/><stop offset="1" stop-color="#5a1604"/></linearGradient>
+          <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffb46b"/><stop offset="1" stop-color="#ff4d0a" stop-opacity="0"/></radialGradient>
+          <filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <g class="hero" id="robotHero">
+          <path class="capeL" d="M476 212 L436 216 Q388 304 374 436 Q432 412 472 350 Z" fill="url(#cape)" stroke="#2a1006" stroke-width="2"/>
+          <path class="capeR" d="M654 212 L694 216 Q742 304 756 436 Q698 412 658 350 Z" fill="url(#cape)" stroke="#2a1006" stroke-width="2"/>
+          <g class="armL"><path d="M486 238 L432 320 L522 394" fill="none" stroke="#ff7a2e" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M486 238 L432 320 L522 394" fill="none" stroke="url(#mt)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="432" cy="320" r="22" fill="url(#or)" stroke="#2a1006" stroke-width="2"/>
+            <circle class="hglow" cx="522" cy="396" r="30" fill="#ff7a2e" filter="url(#gl)"/><circle cx="522" cy="396" r="21" fill="url(#mt)" stroke="#ff7a2e" stroke-width="2"/></g>
+          <g class="armR"><path d="M642 238 L724 324 L636 394" fill="none" stroke="#ff7a2e" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M642 238 L724 324 L636 394" fill="none" stroke="url(#mt)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="724" cy="324" r="22" fill="url(#or)" stroke="#2a1006" stroke-width="2"/>
+            <circle class="hglow" cx="636" cy="396" r="30" fill="#ff7a2e" filter="url(#gl)"/><circle cx="636" cy="396" r="21" fill="url(#mt)" stroke="#ff7a2e" stroke-width="2"/></g>
+          <g id="heroBody">
+            <path d="M466 212 Q564 188 664 212 L746 344 L416 344 Z" fill="url(#mt)" stroke="#ff7a2e" stroke-width="2.5"/>
+            <path d="M492 226 L636 226 L612 334 L516 334 Z" fill="#10131a" stroke="#ff7a2e" stroke-opacity=".6" stroke-width="2"/>
+            <path d="M470 250 L492 300 M658 250 L636 300" stroke="#ff7a2e" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="452" cy="238" rx="48" ry="30" fill="url(#or)" stroke="#2a1006" stroke-width="2"/>
+            <ellipse cx="678" cy="238" rx="48" ry="30" fill="url(#or)" stroke="#2a1006" stroke-width="2"/>
+            <circle class="cglow" cx="565" cy="278" r="46" fill="url(#core)"/>
+            <polygon points="565,248 591,263 591,293 565,308 539,293 539,263" fill="#1a0a05" stroke="#ff8a3d" stroke-width="2.5"/>
+            <polygon class="cglow" points="565,262 579,270 579,286 565,294 551,286 551,270" fill="#fff4e4"/>
+            <g class="orbit"><circle cx="565" cy="278" r="60" fill="none" stroke="#ff8a3d" stroke-opacity=".45" stroke-dasharray="3 9" stroke-width="2"/>
+              <circle cx="625" cy="278" r="5" fill="#ffd2a0"/><circle cx="505" cy="278" r="4" fill="#ffb46b"/><circle cx="565" cy="218" r="3" fill="#fff"/></g>
+          </g>
+          <rect x="544" y="174" width="42" height="40" rx="8" fill="#161a22" stroke="#ff7a2e" stroke-opacity=".6"/>
+          <g id="heroHead">
+            <path d="M552 38 L564 8 L576 38 Z" fill="url(#or)" stroke="#2a1006" stroke-width="1.5"/>
+            <rect x="494" y="98" width="16" height="58" rx="7" fill="url(#mt)" stroke="#ff7a2e" stroke-width="2"/>
+            <rect x="618" y="98" width="16" height="58" rx="7" fill="url(#mt)" stroke="#ff7a2e" stroke-width="2"/>
+            <path d="M504 92 Q504 36 564 33 Q624 36 624 92 L624 148 Q624 184 590 186 L538 186 Q504 184 504 148 Z" fill="url(#mt)" stroke="#ff7a2e" stroke-width="2.5"/>
+            <path d="M522 58 Q564 42 606 58 L600 78 Q564 68 528 78 Z" fill="url(#or)" stroke="#2a1006" stroke-width="1.5"/>
+            <path d="M512 86 L616 86 L608 120 L520 120 Z" fill="#04060a" stroke="#ff7a2e" stroke-opacity=".85" stroke-width="1.5"/>
+            <g id="eyes">
+              <ellipse cx="545" cy="103" rx="15" ry="11" fill="#ff7a2e" filter="url(#gl)"/><ellipse cx="583" cy="103" rx="15" ry="11" fill="#ff7a2e" filter="url(#gl)"/>
+              <ellipse class="eye" cx="545" cy="103" rx="12" ry="8.5" fill="#ffc690"/><ellipse class="eye" cx="583" cy="103" rx="12" ry="8.5" fill="#ffc690"/>
+              <circle class="pup" cx="545" cy="103" r="4.4" fill="#fff"/><circle class="pup" cx="583" cy="103" r="4.4" fill="#fff"/>
+            </g>
+            <path d="M534 142 H594 M538 152 H590" stroke="#ff7a2e" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M530 164 L598 164 L588 183 L540 183 Z" fill="url(#or)" stroke="#2a1006" stroke-width="1.5"/>
+          </g>
+        </g>
+      </svg>
+      <img id="robotImg" alt="" hidden>
+    </div>
+    <div class="lens" id="lens" aria-hidden="true"></div>
+    <button class="apple" id="apple" type="button" aria-label="Show project videos" aria-expanded="false"><span class="tip">PROJECTS</span></button>
+
+    <div class="chip c1" data-d="-26">Agents<small>Tool-using, multi-step</small></div>
+    <div class="chip c2" data-d="18">LangGraph + FastAPI<small>FastAPI backends</small></div>
+    <div class="chip c3" data-d="-34">Automation<small>Workflows that run themselves</small></div>
+
+    <div class="info">
+      <h1><span class="sr-only">Md. Roni Mahabub — AI Engineer and AI Automation Engineer in Bangladesh. </span>Building the future <em>with</em> AI.</h1>
+      <ul class="tl">
+        <li><span class="n">01</span>AI Engineer &amp; AI Automation Engineer</li>
+        <li><span class="n">02</span>Customer-support agents for e-commerce</li>
+        <li><span class="n">03</span>300+ students trained as an AI Trainer</li>
+      </ul>
+      <a class="more" href="#work">Explore Projects</a><button class="watch" type="button" data-intro><i></i>Watch intro</button>
+      <p class="hint"><span class="mouse"></span>MOVE YOUR CURSOR OVER ME</p>
+    </div>
+
+    <aside class="follow" aria-label="Social links">
+      <span>FOLLOW ME</span>
+      <a href="https://github.com/ronimahabub2021" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+      <a href="https://www.linkedin.com/in/ronimahabub" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+      <a href="https://www.kaggle.com/ronimahabub21" target="_blank" rel="noopener" aria-label="Kaggle">K</a>
+    </aside>
+
+  </section>
+</div>
+
+<section class="reel" id="reel" data-sec aria-label="Showreel">
+  <div class="wrap">
+    <p class="eyebrow"><b id="eyN">02</b><span id="eyT">SHOWREEL</span></p>
+    <div class="reel-head">
+      <h2 class="big" id="reelTitle"></h2>
+      <p class="reel-copy" id="reelCopy"></p>
+    </div>
+    <div class="player">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br rb"></i>
+      <div class="pscreen" id="pscreen">
+        <div class="poster" id="poster"></div>
+        <button class="playbtn" id="playbtn" type="button" aria-label="Play reel"><span class="halo"></span><b></b><em id="playLabel">PLAY REEL</em></button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
   </div>
 </section>
-
-<section id="about">
-  <div class="wrap">
-    <h2><span class="bar">|</span> About Me</h2>
-    <p class="sub">AI engineer and trainer with a B.Sc. in Computer Science &amp; Engineering from Varendra University, NSDA Level 6 in AI/Machine Learning, and approximately 3–4 years of AI and technology training experience — 300+ students trained. Teaching AI made me good at explaining systems clearly, which teams and clients appreciate.</p>
-    <div class="grid cols3">
-      <div class="card"><h3>What I Build</h3><p>Business automation, LLM agents, RAG applications, AI support and voice agents, and data tools — designed so small businesses can actually run them.</p></div>
-      <div class="card"><h3>How I Work</h3><p>Honest engineering: labelled demo/sample data, cited answers, human approval where it matters, tests and CI, and no metrics I cannot show.</p></div>
-      <div class="card"><h3>Career Focus</h3><p>Open to AI Automation Engineer, AI Agent Developer and AI Engineer roles — remote or Bangladesh-based — and automation projects.</p></div>
+<section class="story" id="story" data-sec aria-label="My story">
+  <div class="wrap story-grid">
+    <div>
+      <p class="eyebrow pill"><b id="stN">03</b><span id="stT">MY STORY</span></p>
+      <h2 class="big" id="storyTitle"></h2>
     </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <h2><span class="bar">|</span> Technical Skills</h2>
-    <p class="sub">Verified from public GitHub repositories and live projects. Technologies I am still learning are not listed as skills.</p>
-    <div class="grid cols3">
-      <div class="card"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">SQL</span></div></div>
-      <div class="card"><h3>Generative AI &amp; Agents</h3><div class="tags"><span class="tag">LLM Integration</span><span class="tag">AI Agents</span><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Prompt Engineering</span><span class="tag">Gemini / Groq APIs</span></div></div>
-      <div class="card"><h3>RAG</h3><div class="tags"><span class="tag">Document Q&amp;A</span><span class="tag">Citations</span><span class="tag">TF-IDF Retrieval</span><span class="tag">Chunking</span><span class="tag">Grounded Chat</span></div></div>
-      <div class="card"><h3>AI Automation</h3><div class="tags"><span class="tag">n8n</span><span class="tag">Workflow Automation</span><span class="tag">Webhooks</span><span class="tag">API Integration</span><span class="tag">Business Process Automation</span></div></div>
-      <div class="card"><h3>Machine Learning &amp; Data</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">TensorFlow / Keras</span><span class="tag">Data Analysis</span></div></div>
-      <div class="card"><h3>Backend &amp; Tools</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Docker</span><span class="tag">Git / GitHub</span><span class="tag">pytest</span><span class="tag">CI/CD</span><span class="tag">Linux</span><span class="tag">React</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="wrap">
-    <h2><span class="bar">|</span> Featured Projects</h2>
-    <p class="sub">Five live demos on Render free tier — first load may take ~50 seconds to wake. Demo projects use clearly labelled sample data.</p>
-    <div class="grid cols2">
-
-      <article class="card project">
-        <img src="assets/project-1.png" alt="AI Business Automation Platform project banner" width="1200" height="627" loading="lazy">
-        <div class="body">
-          <p class="status">Live Demo · Demo / Sample Data</p>
-          <h3>AI Business Automation Platform</h3>
-          <p class="ps"><b>Problem:</b> Small businesses lose leads and orders in manual chat follow-up.</p>
-          <p class="ps"><b>Solution:</b> n8n workflows call a FastAPI backend that validates Bangladeshi phone numbers, scores leads 0–100, drafts replies, and routes orders to a human-approval queue with execution logs.</p>
-          <ul class="feat"><li>Lead scoring + reply drafts (Bangla &amp; English)</li><li>Order approve/reject with invalid-transition protection</li><li>Follow-up scheduling, real DB stats, admin dashboard</li></ul>
-          <div class="tags"><span class="tag">n8n</span><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">SQLite / PostgreSQL</span><span class="tag">Docker</span></div>
-          <p class="links"><a href="https://ai-business-automation-platform-rmqc.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/ai-business-automation-platform" target="_blank" rel="noopener">Source Code</a></p>
-        </div>
-      </article>
-
-      <article class="card project">
-        <img src="assets/project-2.png" alt="Enterprise RAG Knowledge Assistant project banner" width="1200" height="627" loading="lazy">
-        <div class="body">
-          <p class="status">Live Demo · Demo Documents</p>
-          <h3>Enterprise RAG Knowledge Assistant</h3>
-          <p class="ps"><b>Problem:</b> Teams need answers from their own documents, not hallucinated guesses.</p>
-          <p class="ps"><b>Solution:</b> Upload PDF/TXT/MD, ask questions, get answers only from retrieved evidence with source citations — and an honest refusal when the documents do not contain the answer.</p>
-          <ul class="feat"><li>Chunking with page metadata + citation snippets</li><li>Local TF-IDF vector search — works with no API key</li><li>Optional LLM generation, extractive fallback, evaluated refusal</li></ul>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">TF-IDF</span><span class="tag">Python</span><span class="tag">RAG</span><span class="tag">scikit-learn</span></div>
-          <p class="links"><a href="https://enterprise-rag-knowledge-assistant-qxzh.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/enterprise-rag-knowledge-assistant" target="_blank" rel="noopener">Source Code</a></p>
-        </div>
-      </article>
-
-      <article class="card project">
-        <img src="assets/project-3.png" alt="Bangla AI Voice Agent project banner" width="1200" height="627" loading="lazy">
-        <div class="body">
-          <p class="status">Live Demo · Demo / Sample Data</p>
-          <h3>Bangla AI Voice Agent</h3>
-          <p class="ps"><b>Problem:</b> Bangladeshi customers ask support questions in Bangla and Banglish, not formal English.</p>
-          <p class="ps"><b>Solution:</b> Browser speech recognition and text-to-speech with a FastAPI intent brain covering delivery, price, order status, returns, course info and human handoff.</p>
-          <ul class="feat"><li>Bangla script, Banglish and English intents</li><li>Web Speech API STT/TTS, text fallback</li><li>Conversation history and stats</li></ul>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Web Speech API</span><span class="tag">Python</span><span class="tag">NLP</span></div>
-          <p class="links"><a href="https://bangla-ai-voice-agent.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/bangla-ai-voice-agent" target="_blank" rel="noopener">Source Code</a></p>
-        </div>
-      </article>
-
-      <article class="card project">
-        <img src="assets/project-4.png" alt="AI Business Data Analyst project banner" width="1200" height="627" loading="lazy">
-        <div class="body">
-          <p class="status">Live Demo · Sample Data</p>
-          <h3>AI Business Data Analyst</h3>
-          <p class="ps"><b>Problem:</b> Business owners have sales spreadsheets but no quick answers from them.</p>
-          <p class="ps"><b>Solution:</b> Upload CSV/Excel for profiling, KPIs, charts, cleaning, natural-language answers from real computed values, a 3-month forecast with caveats, and Markdown report export.</p>
-          <ul class="feat"><li>Deterministic seeded sample dataset, labelled</li><li>Rule-based answers with calculation explanations</li><li>Linear-regression forecast with R² and honest limits</li></ul>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">Python</span></div>
-          <p class="links"><a href="https://ai-business-data-analyst.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/ai-business-data-analyst" target="_blank" rel="noopener">Source Code</a></p>
-        </div>
-      </article>
-
-      <article class="card project">
-        <img src="assets/project-5.png" alt="ShopBD AI Support project banner" width="1200" height="627" loading="lazy">
-        <div class="body">
-          <p class="status">Live Demo · Demo / Sample Data</p>
-          <h3>ShopBD AI Support</h3>
-          <p class="ps"><b>Problem:</b> E-commerce support repeats the same product, delivery and order questions all day.</p>
-          <p class="ps"><b>Solution:</b> Full-stack demo store with Gemini support chat grounded in a business knowledge document, human handoff, orders, JWT/RBAC and an admin dashboard.</p>
-          <ul class="feat"><li>Document-grounded chat (not vector RAG — stated honestly)</li><li>React + FastAPI + SQLite, Docker/Render</li><li>Extensive automated test suite, CI green</li></ul>
-          <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Gemini</span><span class="tag">JWT / RBAC</span><span class="tag">Docker</span></div>
-          <p class="links"><a href="https://shopbd-frontend.onrender.com" target="_blank" rel="noopener">Live Demo</a><a href="https://github.com/ronimahabub2021/customer-support-agent" target="_blank" rel="noopener">Source Code</a></p>
-        </div>
-      </article>
-
-      <article class="card project">
-        <div class="body">
-          <p class="status">Source Code · Agent Project</p>
-          <h3>Deep-Research-AI &amp; n8n Workflows</h3>
-          <p class="ps"><b>Problem:</b> Research and repetitive business tasks take hours of manual searching and copy-paste.</p>
-          <p class="ps"><b>Solution:</b> A LangGraph research agent that plans, searches web and academic sources, and writes cited reports — plus three importable, credential-free n8n workflows: order-intake validation, lead scoring with reply drafts, and daily reminders.</p>
-          <ul class="feat"><li>LangGraph multi-agent orchestration</li><li>Cited report generation</li><li>Importable n8n workflow JSON with sample data</li></ul>
-          <div class="tags"><span class="tag">LangGraph</span><span class="tag">TypeScript</span><span class="tag">n8n</span><span class="tag">Python</span></div>
-          <p class="links"><a href="https://github.com/ronimahabub2021/Deep-Research-AI" target="_blank" rel="noopener">Research Agent</a><a href="https://github.com/ronimahabub2021/n8n-ai-automation-workflows" target="_blank" rel="noopener">n8n Workflows</a></p>
-        </div>
-      </article>
-
-    </div>
-    <p class="note">Every project repository includes a README with Problem → Solution → Result, architecture diagram, demo video, tests and CI status. Demo/sample data is always labelled; no customer or revenue claims are made.</p>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <h2><span class="bar">|</span> Services</h2>
-    <p class="sub">Services I can genuinely provide, backed by the live projects above. Contact for pricing.</p>
-    <div class="grid cols3">
-      <div class="card"><h3>AI Automation</h3><p>n8n workflow automation for lead capture, order intake, follow-ups and notifications, backed by FastAPI services.</p></div>
-      <div class="card"><h3>AI Agent Development</h3><p>LLM agents for research, support and internal tools using LangGraph and modern LLM APIs.</p></div>
-      <div class="card"><h3>RAG &amp; Chatbots</h3><p>Document Q&amp;A assistants with citations and honest refusal, plus grounded customer-support chat with human handoff.</p></div>
-      <div class="card"><h3>Python Backend &amp; APIs</h3><p>FastAPI backends, REST APIs, webhooks and third-party API integration with tests and Docker deployment.</p></div>
-      <div class="card"><h3>Data Tools</h3><p>CSV/Excel analysis dashboards, KPI reporting and forecasting for small businesses.</p></div>
-      <div class="card"><h3>AI Training</h3><p>Hands-on AI, Python, ML and automation training — 300+ students trained, project-based teaching.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <h2><span class="bar">|</span> Experience</h2>
-    <p class="sub">Training and technology roles. Personal GitHub projects are listed separately above and are not presented as employment.</p>
-    <div class="timeline">
-      <div class="item">
-        <h3>AI Engineer &amp; AI Trainer — e-Learning &amp; Earning Ltd.</h3>
-        <p class="meta">Sep 2026 – Present · Dhaka, Bangladesh</p>
-        <p>AI/ML and Generative AI applications plus project-based training and mentoring: LLM, RAG and AI-agent concepts with Python, LangChain, LangGraph and FastAPI. Part of 300+ learners trained across my training roles.</p>
-      </div>
-      <div class="item">
-        <h3>AI Trainer — Prime Tech Solutions Ltd. (BDSET)</h3>
-        <p class="meta">Jun 2024 – Jun 2026 · Hybrid</p>
-        <p>Machine Learning, Deep Learning, NLP, Generative AI and Agentic AI training under the BDSET project: customized curriculum, hands-on projects and mentoring with Python, pandas, NumPy, scikit-learn and TensorFlow.</p>
-      </div>
-      <div class="item">
-        <h3>Mentor — Rajshahi University Research Society (RURS)</h3>
-        <p class="meta">Aug 2025 – Nov 2025 · Rajshahi</p>
-        <p>Mentoring students in research and technology activities.</p>
-      </div>
-      <div class="item">
-        <h3>Instructor — ICT Division, Bangladesh</h3>
-        <p class="meta">Jan 2024 – May 2024</p>
-        <p>ICT and Python instruction with hands-on, project-based mentorship.</p>
-      </div>
-      <div class="item">
-        <h3>AI Engineer &amp; Instructor — Core Campus</h3>
-        <p class="meta">Jan 2023 – Dec 2023</p>
-        <p>AI and Python instruction with practical project guidance.</p>
-      </div>
-      <div class="item">
-        <h3>Machine Learning Engineer — Freelance</h3>
-        <p class="meta">Jul 2022 – Oct 2023 · Remote</p>
-        <p>End-to-end Python ML projects including crop recommendation and house-price prediction.</p>
+    <div class="player sp">
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br rb"></i>
+      <div class="pscreen" id="sscreen">
+        <div class="poster" id="sposter"></div>
+        <button class="playbtn" id="splay" type="button" aria-label="Watch my story"><span class="halo"></span><b></b><em id="splayLabel">WATCH MY STORY</em></button>
       </div>
     </div>
   </div>
 </section>
 
-<section id="education">
+<section class="work" id="work" data-sec aria-label="Work">
   <div class="wrap">
-    <h2><span class="bar">|</span> Education &amp; Certifications</h2>
-    <p class="sub"></p>
-    <div class="grid cols2">
-      <div class="card">
-        <h3>Education</h3>
-        <p><b style="color:var(--text)">B.Sc. in Computer Science &amp; Engineering</b><br>Varendra University, Rajshahi · 2018 – 2023</p>
-      </div>
-      <div class="card">
-        <h3>Certifications</h3>
-        <ul class="feat">
-          <li>NSDA Level 6 — AI in Immersive Technology (AI/ML), 360 hours</li>
-          <li>NSDA Level 3 — Web Design &amp; Development for Freelancing</li>
-          <li>IBM — AI Fundamentals / Data Analysis with Python</li>
-          <li>Microsoft — Introduction to Generative AI Concepts</li>
-        </ul>
-      </div>
-    </div>
+    <p class="eyebrow"><b id="wkN">04</b></p>
+    <h2 class="big giant" id="workTitle"></h2>
+    <nav class="tabs" id="tabs" aria-label="Work categories"></nav>
+    <div id="cats"></div>
   </div>
 </section>
 
-<section id="contact">
+<section class="ba" id="ba" data-sec aria-label="Before and after">
   <div class="wrap">
-    <div class="contact-box">
-      <h2>Let’s Build Something Intelligent</h2>
-      <p>Open to AI Automation Engineer / AI Engineer roles and automation projects — remote or Bangladesh-based. The fastest way to reach me is email or LinkedIn.</p>
-      <div class="btns" style="justify-content:center">
-        <a class="btn primary" href="mailto:ronimahabub2021@gmail.com">ronimahabub2021@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/ronimahabub" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/ronimahabub2021" target="_blank" rel="noopener">GitHub</a>
-      </div>
+    <p class="eyebrow pill center"><b id="baN">05</b><span id="baT">BEFORE & AFTER</span></p>
+    <h2 class="big" id="baTitle"></h2>
+    <div class="phones" id="phones"></div>
+  </div>
+</section>
+<section class="svc" id="services" data-sec aria-label="Services">
+  <div class="wrap">
+    <p class="eyebrow pill"><b id="svN">06</b><span id="svT">SERVICES</span></p>
+    <h2 class="big" id="svTitle"></h2>
+    <p class="lead2" id="svCopy"></p>
+    <div class="svc-grid" id="svGrid"></div>
+  </div>
+</section>
+
+<section class="fb" id="feedback" hidden style="display:none" data-sec aria-label="Client feedback">
+  <div class="wrap">
+    <p class="eyebrow pill"><b id="fbN">07</b><span id="fbT">CLIENT FEEDBACK</span></p>
+    <h2 class="big" id="fbTitle"></h2>
+    <p class="lead2" id="fbCopy"></p>
+    <div class="flow" id="flow"></div>
+    <div class="fctl"><button class="fb-btn" id="fPrev" type="button" aria-label="Previous">&#8249;</button><span class="dots" id="fDots"></span><button class="fb-btn" id="fNext" type="button" aria-label="Next">&#8250;</button></div>
+    <p class="drag">DRAG TO EXPLORE</p>
+  </div>
+</section>
+
+<section class="about" id="about" data-sec aria-label="About">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow pill"><b id="abN">08</b><span id="abT">ABOUT</span></p>
+      <h2 class="big" id="abTitle"></h2>
+      <p class="a-lead" id="abLead"></p>
+      <div class="a-card" id="abCard"></div>
+      <div class="a-tools" id="abTools"></div>
+      <button class="watch" type="button" data-intro style="margin:24px 0 0"><i></i>Watch logo intro</button>
     </div>
+    <div class="a-wrap" id="abWrap"><div class="a-stage" id="abStage"><figure class="a-photo" id="abPhoto"></figure></div></div>
+  </div>
+</section>
+
+<section class="sol" id="solution" data-sec aria-label="My solution">
+  <div class="wrap">
+    <p class="eyebrow pill"><b id="soN">09</b><span id="soT">MY SOLUTION</span></p>
+    <h2 class="big" id="soTitle"></h2>
+    <div class="vs" id="vs"></div>
+  </div>
+</section>
+<section class="faq" id="faq" data-sec aria-label="FAQ">
+  <div class="wrap">
+    <p class="eyebrow pill"><b id="fqN">10</b><span id="fqT">FAQ</span></p>
+    <h2 class="big" id="fqTitle"></h2>
+    <p class="lead2" id="fqCopy"></p>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-sec aria-label="Contact">
+  <div class="wrap">
+    <p class="eyebrow pill center"><b id="ctN">11</b><span id="ctT">CONTACT</span></p>
+    <h2 class="big" id="ctTitle"></h2>
+    <p class="c-sub">Fastest reply on WhatsApp &mdash; or send a Gmail, no mail app needed.</p>
+    <div class="c-actions">
+      <a class="book wa-main" id="ctWhats" href="#" target="_blank" rel="noopener"><i class="bd"></i><span>Chat on WhatsApp</span><u>&#8599;</u></a>
+      <a class="book" id="ctBook" href="#" target="_blank" rel="noopener"><i class="bd"></i><span></span><u>&#8599;</u></a>
+      <button class="mailp copy-mail" id="ctCopy" type="button" aria-live="polite"><small></small><b></b><em>Copy</em></button>
+    </div>
+    <p class="c-alt">Prefer your own mail app? <a id="ctMail" href="#">Email me directly</a></p>
+    <div class="c-chips" id="ctChips"></div>
+    <div class="c-soc" id="ctSoc"></div>
+    <footer class="foot"><a class="brand" href="#" aria-label="Back to top">RM<i>.</i></a><span id="ftTag"></span><span id="ftCopy"></span></footer>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Md. Roni Mahabub — AI Engineer | AI Automation Engineer</span>
-    <span><a href="https://github.com/ronimahabub2021" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ronimahabub" target="_blank" rel="noopener">LinkedIn</a> · <a href="#top">Back to top</a></span>
-  </div>
-</footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<a class="scroll" id="scrollBtn" href="#reel" aria-label="Scroll down">
+  <svg class="txt" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+    <text><textPath href="#c" textLength="236" lengthAdjust="spacing">SCROLL • EXPLORE • SCROLL • EXPLORE •</textPath></text></svg>
+  <svg class="prog" viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="bar" id="sbar" cx="50" cy="50" r="46"/></svg>
+  <b>↓</b>
+</a>
+
+<nav class="mobile-cta" aria-label="Quick contact">
+  <a id="mWhats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  <a id="mGmail" href="#" target="_blank" rel="noopener">Send Gmail</a>
+</nav>
+
+<dialog class="vm" id="vm" aria-label="Project details">
+  <button class="x" id="vmClose" type="button" aria-label="Close">&#10005;</button>
+  <div class="vm-body" id="vmBody"></div>
+</dialog>
+
+<dialog class="intro-dlg" id="introDlg" aria-label="Logo intro">
+  <button class="x" id="introClose" type="button" aria-label="Close">&#10005;</button>
+  <iframe id="introFrame" title="RM. logo intro" loading="lazy" allow="autoplay"></iframe>
+</dialog>
+
+<script src="config.js" defer></script>
+<script src="main.js" defer></script>
+<script src="favicon.js" defer></script>
+<script>window.VA_LLM_ENDPOINT="https://roni-voice-llm-backend.onrender.com/chat";</script>
+<script src="voice-agent.js?v=20261222-llm-only" defer></script>
 </body>
 </html>
