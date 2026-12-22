@@ -1042,3 +1042,61 @@ body.va-open .va-float,body.va-open .wa-float,body.va-open .scroll,body.va-open 
 .rec-grid .rec-card blockquote{font-size:16px}
 .rec-grid .rec-card .rec-link{margin-top:auto}
 @media(max-width:760px){.rec-grid{grid-template-columns:1fr}}
+
+/* Mobile friendly 2026-12-22: 360/390/768 geometry, no h-scroll, touch 44px */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe{max-width:100%}
+@media(max-width:900px){
+  .reel,.story,.work,.svc,.fb,.about,.sol,.faq,.ba,.contact{padding-left:18px;padding-right:18px}
+  section .wrap,.wrap{padding-left:0;padding-right:0}
+  .burger{width:44px;height:44px}
+  .links.open{max-width:calc(100vw - 28px)}
+  .links.open a{min-height:44px;display:flex;align-items:center}
+  .hero-name{margin-left:0}
+  .info .more{margin-left:0}
+  .hero-ctas{margin-left:0}
+  .hero-ctas .more,.hero-ctas .watch{min-height:44px}
+  .c-chips a,.schips a{min-height:44px}
+  .vlinks a,.ba-links a,.rec-link{min-height:44px}
+  .va-icon-btn{width:40px;height:40px}
+  .va-lang-btn{min-height:40px}
+  .va-chip{min-height:36px}
+  .flow{overflow:visible}
+  .fb{overflow:hidden}
+}
+@media(max-width:640px){
+  .reel,.story,.work,.svc,.fb,.about,.sol,.faq,.ba,.contact{padding-top:56px;padding-bottom:56px;padding-left:16px;padding-right:16px}
+  .big{font-size:clamp(34px,11.5vw,54px);overflow-wrap:break-word}
+  .info{left:16px;right:16px;bottom:16px}
+  .info h1{font-size:clamp(26px,8vw,34px)}
+  .hero-ctas{gap:8px}
+  .hero-ctas .more,.hero-ctas .watch{flex:1 1 auto;justify-content:center;text-align:center;padding:11px 12px}
+  .tl{flex-wrap:wrap}
+  .tabs{grid-template-columns:1fr 1fr;gap:8px}
+  .tab{min-height:56px;padding:10px 12px 16px}
+  .cat{padding:12px}
+  .chead h3{font-size:17px}
+  .scard{padding:20px;min-height:0}
+  .ba-body{padding:20px 16px}
+  .ba-col{padding:16px}
+  .ba-tab{min-height:44px;padding:10px 13px}
+  .ba-links a{flex:1;justify-content:center}
+  .flow{height:540px}
+  .fc{width:min(88vw,350px);margin-left:calc(min(88vw,350px)/-2)}
+  .exp-item{padding:16px 14px 16px 34px}
+  .edu-card,.rec-card{padding:20px 16px}
+  /* fixed stack: CTA bottom, WA left + Talk right above it, no scroll ring */
+  .scroll{display:none!important}
+  .wa-float{left:12px;right:auto;width:48px;height:48px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .va-float{right:12px;height:48px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 84px)}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:400px){
+  .va-panel{left:8px;right:8px;top:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:18px}
+  .va-head{padding:10px 8px;gap:5px}
+  .va-title strong{font-size:13.5px}
+  .va-conn{font-size:11px}
+  .hero-ctas .watch{flex-basis:100%}
+  .ba-demo{left:10px;bottom:10px;font-size:10px}
+  .mobile-cta a{font-size:13.5px}
+}
