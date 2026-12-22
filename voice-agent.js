@@ -74,8 +74,8 @@
     return /^(happy|sad|confused|urgent|interested|looking|from|a|the)$/i.test(n) ? '' : n;
   }
   var GREET = {
-    en: 'Hello! Ask about Roni’s projects, services or training. Type below, or tap the mic to talk.',
-    bn: 'হ্যালো! রনির প্রজেক্ট, সার্ভিস বা ট্রেনিং নিয়ে জিজ্ঞেস করুন। নিচে লিখুন, অথবা মাইকে চাপ দিয়ে কথা বলুন।'
+    en: 'Hello! How can I help you?',
+    bn: 'হ্যালো! আমি কীভাবে সাহায্য করতে পারি?'
   };
   var CHIPS = {
     en: ['Show live demos', 'What services?', 'Book a session', 'Pricing?', 'Hire Roni'],
