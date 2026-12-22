@@ -39,7 +39,7 @@ if(C.images.robot){var rt=new Image();rt.onload=function(){robotImg.src=C.images
 
 /* ---------- Boro word frame-er bhitore fit ---------- */
 function fit(){word.style.fontSize='100px';var w=word.offsetWidth||1;
-  word.style.fontSize=Math.min(100*frame.clientWidth*.9/w,frame.clientHeight*.62)+'px'}
+  word.style.fontSize=Math.min(100*frame.clientWidth*.9/w,frame.clientHeight*(innerHeight<=720&&innerWidth>900?.42:.62))+'px'}
 fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 
 /* ---------- Timeline playhead ---------- */
