@@ -242,10 +242,10 @@ var F=C.feedback||{items:[]};
 $('#fbN').textContent=F.eyebrow[0];$('#fbT').textContent=F.eyebrow[1];addTitle($('#fbTitle'),F.title);$('#fbCopy').textContent=F.copy;
 var fitems=F.items&&F.items.length?F.items:[{ph:1},{ph:1},{ph:1}],flowEl=$('#flow'),fprev=$('#fPrev'),fnext=$('#fNext'),fdots=$('#fDots'),fcur=0;
 flowEl.innerHTML=fitems.map(function(it,i){return '<article class="fc" data-i="'+i+'">'+(it.image?'<figure class="fshot"><img loading="lazy" decoding="async" src="'+esc(it.image)+'" alt="WhatsApp feedback screenshot from '+esc(it.name||'a student')+'" draggable="false"></figure>'+
-  '<div class="fcap"><blockquote>&ldquo;'+esc(it.text||'')+'&rdquo;</blockquote><h3>'+esc(it.name||'Student')+'</h3>'+(it.role?'<p>'+esc(it.role)+'</p>':'')+'</div>':
+  '<div class="fcap"><blockquote>&ldquo;'+esc(it.text||'')+'&rdquo;</blockquote>'+(it.en?'<p class="ftrans"><span>EN</span>'+esc(it.en)+'</p>':'')+'<h3>'+esc(it.name||'Student')+'</h3>'+(it.role?'<p>'+esc(it.role)+'</p>':'')+'</div>':
   '<div class="fph"><b>\u201c</b><p>'+esc(it.text||'')+'</p><small>'+esc(it.name||'Feedback')+'</small></div>')+
   '<button class="zoom" type="button" aria-label="Read feedback screenshot full size">+</button></article>'}).join('');
-fdots.innerHTML=fitems.map(function(){return '<i></i>'}).join('');
+fdots.innerHTML=fitems.map(function(_,i){return '<button type="button" aria-label="Go to feedback '+(i+1)+' of '+fitems.length+'"></button>'}).join('');
 var fcs=[].slice.call(flowEl.children),fds=[].slice.call(fdots.children);
 function layoutFlow(){var w=fcs[0].offsetWidth;
   fcs.forEach(function(el,i){var o=i-fcur,a=Math.abs(o);
@@ -254,6 +254,8 @@ function layoutFlow(){var w=fcs[0].offsetWidth;
   fds.forEach(function(d,i){d.classList.toggle('on',i===fcur)});fprev.disabled=fcur===0;fnext.disabled=fcur===fcs.length-1}
 function goFlow(n){fcur=clamp(n,0,fcs.length-1);layoutFlow()}
 fprev.addEventListener('click',function(){goFlow(fcur-1)});fnext.addEventListener('click',function(){goFlow(fcur+1)});
+fds.forEach(function(d,i){d.addEventListener('click',function(){goFlow(i)})});
+flowEl.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();goFlow(fcur-1)}else if(e.key==='ArrowRight'){e.preventDefault();goFlow(fcur+1)}});
 var fx0=null,fmoved=false;
 flowEl.addEventListener('pointerdown',function(e){fx0=e.clientX;fmoved=false});
 flowEl.addEventListener('pointermove',function(e){if(fx0==null||fmoved)return;var dx=e.clientX-fx0;if(Math.abs(dx)>50){fmoved=true;goFlow(fcur+(dx<0?1:-1))}});

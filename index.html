@@ -400,7 +400,7 @@
 <link rel="preload" as="image" href="assets/creator-hero.webp" imagesrcset="assets/creator-hero-800.webp 800w, assets/creator-hero.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <style>html.rm-lock,html.rm-lock body{overflow:hidden}#rm-loader{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .35s ease,transform .45s cubic-bezier(.7,0,.2,1);font-family:'Poppins',sans-serif}#rm-loader.out{opacity:0;transform:scale(1.1);pointer-events:none}#rm-loader .rm-glow{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 100%,rgba(255,90,26,.38),transparent 70%),radial-gradient(40% 35% at 50% 45%,rgba(120,40,8,.45),transparent 70%);animation:rmBreath 3s ease-in-out infinite}#rm-loader .rm-ring{position:absolute;width:clamp(260px,34vw,440px);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(255,120,50,.5);animation:rmSpin 14s linear infinite;margin-top:-40px}#rm-loader .rm-ring::after{content:"";position:absolute;top:-8px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:1px solid rgba(255,160,90,.8)}#rm-loader .rm-logo{position:relative;display:flex;font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-size:clamp(110px,17vw,230px);line-height:1;margin-top:-40px;filter:drop-shadow(0 0 22px rgba(255,90,26,.65))}#rm-loader .rm-logo span{display:block;opacity:0;transform:translateY(40px);animation:rmRise .8s cubic-bezier(.2,.8,.2,1) forwards;background:linear-gradient(100deg,#fff 38%,#ffb27a 50%,#fff 62%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation-name:rmRise,rmSweep;animation-duration:.8s,2.2s;animation-iteration-count:1,infinite;animation-delay:.1s,.9s;animation-timing-function:cubic-bezier(.2,.8,.2,1),linear}#rm-loader .rm-logo span:nth-child(2){animation-delay:.25s,1s}#rm-loader .rm-logo .rm-dot{background:linear-gradient(#ff9a52,#ff4a0a);-webkit-background-clip:text;background-clip:text;animation:rmRise .8s .45s cubic-bezier(.2,.8,.2,1) forwards,rmPulse 1.4s 1.2s ease-in-out infinite}#rm-loader.go .rm-logo{animation:rmFlash .35s ease-out forwards}#rm-loader .rm-bar{position:relative;width:min(180px,40vw);height:2px;margin-top:34px;background:rgba(255,255,255,.12);overflow:hidden;border-radius:2px}#rm-loader .rm-fill{position:absolute;inset:0;background:linear-gradient(90deg,#ff4a0a,#ffb27a);transform:scaleX(0);transform-origin:left}#rm-loader .rm-pct{margin-top:14px;font-size:12px;letter-spacing:.35em;color:#ff7a2f;padding-left:.35em;font-variant-numeric:tabular-nums}#rm-loader .rm-ember{position:absolute;bottom:-12px;border-radius:50%;background:#ff7a2f;box-shadow:0 0 10px 2px rgba(255,100,30,.7);opacity:0;animation:rmEmber linear infinite}@keyframes rmRise{to{opacity:1;transform:none}}@keyframes rmSweep{from{background-position:130% 0}to{background-position:-130% 0}}@keyframes rmPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.5) drop-shadow(0 0 14px #ff5a1a)}}@keyframes rmSpin{to{transform:rotate(360deg)}}@keyframes rmBreath{0%,100%{opacity:.75}50%{opacity:1}}@keyframes rmEmber{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-105vh);opacity:0}}@keyframes rmFlash{0%{filter:drop-shadow(0 0 22px rgba(255,90,26,.65))}50%{transform:scale(1.07);filter:drop-shadow(0 0 70px rgba(255,170,90,1)) brightness(1.4)}100%{transform:scale(1.04);filter:drop-shadow(0 0 30px rgba(255,90,26,.5))}}@media (prefers-reduced-motion:reduce){#rm-loader .rm-ring,#rm-loader .rm-ember{animation:none}}html.rm-lock main *,html.rm-lock header *{animation-play-state:paused!important}</style>
 <noscript><style>#rm-loader{display:none!important}</style></noscript>
-<link rel="stylesheet" href="style.css?v=20261222-achphotos">
+<link rel="stylesheet" href="style.css?v=20261222-auditfix">
 </head>
 <body>
 <div id="rm-loader" role="status" aria-label="Loading">
@@ -410,7 +410,7 @@
   <div class="rm-bar"><div class="rm-fill"></div></div>
   <div class="rm-pct">0%</div>
 </div>
-<script>/* RM. preloader logic */ (function(){ var el=document.getElementById('rm-loader');if(!el)return; var root=document.documentElement,fill=el.querySelector('.rm-fill'),pct=el.querySelector('.rm-pct'); var MIN=200,MAX=1600,t0=Date.now(),loaded=document.readyState==='complete',p=0,done=false; root.classList.add('rm-lock'); for(var i=0;i<12;i++){var e=document.createElement('i');e.className='rm-ember';var s=2+Math.random()*4; e.style.cssText='left:'+Math.random()*100+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(4+Math.random()*5)+'s;animation-delay:'+(-Math.random()*6)+'s;--dx:'+((Math.random()-.5)*160)+'px';el.appendChild(e)} window.addEventListener('load',function(){loaded=true}); function finish(){if(done)return;done=true;el.classList.add('go'); setTimeout(function(){el.classList.add('out')},80); setTimeout(function(){root.classList.remove('rm-lock');el.remove()},550)} (function tick(){ var age=Date.now()-t0,ready=(loaded&&age>=MIN)||age>=MAX; var target=ready?100:Math.min(92,age/MIN*90); p+=(target-p)*.1;if(ready&&p>99.4)p=100; fill.style.transform='scaleX('+p/100+')';pct.textContent=Math.round(p)+'%'; if(p>=100){finish();return}requestAnimationFrame(tick)})(); })();</script>
+<script>/* RM. preloader logic */ (function(){ var el=document.getElementById('rm-loader');if(!el)return; var root=document.documentElement,fill=el.querySelector('.rm-fill'),pct=el.querySelector('.rm-pct'); var MIN=0,MAX=900,t0=Date.now(),loaded=document.readyState==='complete',p=0,done=false; root.classList.add('rm-lock'); for(var i=0;i<6;i++){var e=document.createElement('i');e.className='rm-ember';var s=2+Math.random()*4; e.style.cssText='left:'+Math.random()*100+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(4+Math.random()*5)+'s;animation-delay:'+(-Math.random()*6)+'s;--dx:'+((Math.random()-.5)*160)+'px';el.appendChild(e)} window.addEventListener('load',function(){loaded=true}); function finish(){if(done)return;done=true;el.classList.add('go'); setTimeout(function(){el.classList.add('out')},40); setTimeout(function(){root.classList.remove('rm-lock');el.remove()},350)} (function tick(){ var age=Date.now()-t0,ready=(loaded&&age>=MIN)||age>=MAX; var target=ready?100:Math.min(92,age/MIN*90); p+=(target-p)*.22;if(ready&&p>99.4)p=100; fill.style.transform='scaleX('+p/100+')';pct.textContent=Math.round(p)+'%'; if(p>=100){finish();return}requestAnimationFrame(tick)})(); })();</script>
 <div class="ring" id="ring"></div>
 <header class="nav">
   <div style="display:flex;align-items:center">
@@ -503,6 +503,7 @@
       </ul>
       <div class="hero-ctas"><a class="more" href="#work">See Live Demos</a><a class="watch hero-talk" href="#contact" data-track="hero_start_project">Start a Project</a><button class="watch" type="button" data-intro><i></i>Watch intro</button></div>
       <p class="hero-trust"><a href="#work">5 live demos</a><i aria-hidden="true">·</i><a href="#about">4 LinkedIn recommendations</a><i aria-hidden="true">·</i><a href="#feedback">Real student feedback</a><i aria-hidden="true">·</i><span>300+ students trained</span></p>
+      <p class="hero-avail"><span class="avail-dot" aria-hidden="true"></span>Available for projects &amp; roles &middot; Dhaka, Bangladesh (GMT+6) &middot; Remote worldwide</p>
       <p class="hint"><span class="mouse"></span>MOVE YOUR CURSOR OVER ME</p>
     </div>
 
@@ -587,9 +588,9 @@
     <p class="eyebrow pill"><b id="fbN">07</b><span id="fbT">CLIENT FEEDBACK</span></p>
     <h2 class="big" id="fbTitle"></h2>
     <p class="lead2" id="fbCopy"></p>
-    <div class="flow" id="flow"></div>
-    <div class="fctl"><button class="fb-btn" id="fPrev" type="button" aria-label="Previous">&#8249;</button><span class="dots" id="fDots"></span><button class="fb-btn" id="fNext" type="button" aria-label="Next">&#8250;</button></div>
-    <p class="drag">DRAG TO EXPLORE</p>
+    <div class="flow" id="flow" tabindex="0" role="region" aria-label="Student feedback carousel. Use left and right arrow keys to browse."></div>
+    <div class="fctl"><button class="fb-btn" id="fPrev" type="button" aria-label="Previous feedback">&#8249;</button><span class="dots" id="fDots"></span><button class="fb-btn" id="fNext" type="button" aria-label="Next feedback">&#8250;</button></div>
+    <p class="drag">USE ARROWS, DRAG, OR SWIPE</p>
   </div>
 </section>
 
@@ -641,7 +642,7 @@
   <div class="wrap">
     <p class="eyebrow pill center"><b id="ctN">11</b><span id="ctT">CONTACT</span></p>
     <h2 class="big" id="ctTitle"></h2>
-    <p class="c-sub">Tell me what you want to build or automate. Fastest reply on WhatsApp &mdash; or use the short form below. Contact for pricing: every quote follows a brief, never a guess.</p>
+    <p class="c-sub">Tell me what you want to build or automate. Fastest reply on WhatsApp &mdash; or use the short form below. Contact for pricing: every quote follows a brief, never a guess. Based in Dhaka, Bangladesh (GMT+6) &mdash; WhatsApp is the fastest way to reach me.</p>
     <div class="c-actions">
       <a class="book wa-main" id="ctWhats" href="#" target="_blank" rel="noopener"><i class="bd"></i><span>Chat on WhatsApp</span><u>&#8599;</u></a>
       <a class="book" id="ctBook" href="#" target="_blank" rel="noopener"><i class="bd"></i><span></span><u>&#8599;</u></a>
@@ -708,10 +709,10 @@
   <iframe id="introFrame" title="RM. logo intro" loading="lazy" allow="autoplay"></iframe>
 </dialog>
 
-<script src="config.js?v=20261222-achphotos" defer></script>
-<script src="main.js?v=20261222-achphotos" defer></script>
+<script src="config.js?v=20261222-auditfix" defer></script>
+<script src="main.js?v=20261222-auditfix" defer></script>
 <script src="favicon.js" defer></script>
 <script>window.VA_LLM_ENDPOINT="https://roni-voice-llm-backend.onrender.com/chat";</script>
-<script src="voice-agent.js?v=20261222-achphotos" defer></script>
+<script src="voice-agent.js?v=20261222-auditfix" defer></script>
 </body>
 </html>

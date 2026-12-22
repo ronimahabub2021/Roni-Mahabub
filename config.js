@@ -87,7 +87,7 @@ window.SITE = {
       ["Varendra University", "BSc in Computer Science & Engineering"],
       [
         "Prime Tech Solutions Ltd",
-        "Data Science Trainer & ML Analyst",
+        "AI Trainer",
       ],
       ["e-Learning & Earning Ltd.", "AI Trainer \u00b7 BDSET project"],
     ],
@@ -142,7 +142,7 @@ window.SITE = {
       {
         tab: "Automation", title: "AI Business Automation Platform", poster: "assets/posters/project-1.webp",
         problem: "Leads and orders arrive scattered across channels, with manual follow-up, no scoring and no record of what was sent or approved.",
-        result: "One intake flow: Bangla + English intent detection, BD phone validation, lead scoring, a human-approval queue and execution logs on a dashboard. Telegram/email senders stay safely \u201cnot configured\u201d until real credentials are added.",
+        result: "One intake flow: Bangla + English intent detection, BD phone validation, lead scoring, a human-approval queue and execution logs on a dashboard. Telegram/email notifications connect to your own accounts during setup, with keys kept in your server settings.",
         tech: "n8n \u00b7 FastAPI \u00b7 Python",
         demo: "https://ai-business-automation-platform-rmqc.onrender.com",
         github: "https://github.com/ronimahabub2021/ai-business-automation-platform",
@@ -256,11 +256,11 @@ window.SITE = {
   feedback: {
     eyebrow: ["07", "STUDENT FEEDBACK"],
     title: ["Real ~feedback"],
-    copy: "Real WhatsApp messages from students I have trained. Tap + to read each screenshot full size.",
+    copy: "Real WhatsApp messages from students I have trained, with English translations. Use the arrows or tap + to read each screenshot full size.",
     items: [
       { image: "assets/feedback/feedback-1.webp", name: "Student", role: "AI Automation student", text: "You don\u2019t filter your knowledge and give 100% to your students. You pushed us to do the advance part so that we can compete globally and nationally." },
-      { image: "assets/feedback/feedback-2.webp", name: "Naeem", role: "Student", text: "Jotil bisoy gulao onek shohoj kore bujhiye den example diye. n8n niye age voy chilo, ekhon nije nije practice korte pari." },
-      { image: "assets/feedback/feedback-3.webp", name: "MD Takrim Ul Alam", role: "Graduate Student and Researcher, University of Rajshahi", text: "আপনার নোলেজ আর প্রেজেন্টেশন স্কিল দুইটাই টপনচ।" },
+      { image: "assets/feedback/feedback-2.webp", name: "Naeem", role: "Student", text: "Jotil bisoy gulao onek shohoj kore bujhiye den example diye. n8n niye age voy chilo, ekhon nije nije practice korte pari.", en: "You explain even complex topics very simply, with examples. I used to be afraid of n8n; now I can practise on my own." },
+      { image: "assets/feedback/feedback-3.webp", name: "MD Takrim Ul Alam", role: "Graduate Student and Researcher, University of Rajshahi", text: "আপনার নোলেজ আর প্রেজেন্টেশন স্কিল দুইটাই টপনচ।", en: "Both your knowledge and your presentation skills are top-notch." },
     ],
   },
   about: {
@@ -272,7 +272,7 @@ window.SITE = {
       title: "AI Trainer \u00b7 e-Learning & Earning Ltd.",
       lines: [
         "Training students in AI, data science and automation (300+ trained).",
-        "Previously Data Science Trainer & ML Analyst at Prime Tech Solutions Ltd. (BDSET). B.Sc. CSE, Varendra University.",
+        "Previously AI Trainer at Prime Tech Solutions Ltd. (BDSET), Jun 2024 \u2014 Jun 2026. B.Sc. CSE, Varendra University.",
       ],
     },
     toolsLabel: "TOOLS I USE",
