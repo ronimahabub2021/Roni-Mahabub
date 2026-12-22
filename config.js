@@ -335,6 +335,11 @@ window.SITE = {
       { name: "Meta Front-End", issuer: "Meta", date: "Jan 2026" },
       { name: "AWS ML Associate", issuer: "Amazon Web Services (AWS)", date: "Jan 2026" },
     ],
+    photos: [
+      { src: "assets/achievements/rurs-crest.webp", alt: "Md. Roni Mahabub receiving a crest at a Rajshahi University Research Society event", caption: "RURS crest of honour", sub: "Rajshahi University Research Society (RURS)", href: "https://www.facebook.com/groups/1507933816241382/posts/2530278387340248/", linkLabel: "View on Facebook \u2197" },
+      { src: "assets/achievements/rurs-python-class.webp", alt: "RURS Certification Course on Python class poster with Md. Roni Mahabub", caption: "RURS Python class", sub: "Python Data Analysis, Visualisation & Interpretation \u00b7 3 Aug 2025", href: "https://www.linkedin.com/posts/ronimahabub_rurs-python-dataanalysis-ugcPost-7402423216235061248-o2wC/", linkLabel: "View on LinkedIn \u2197" },
+      { src: "assets/achievements/nsda-level-3.webp", alt: "Md. Roni Mahabub NSDA competent, Web Design and Development for Freelancing Level 3", caption: "NSDA Level 3 \u2014 Competent", sub: "Web Design & Development for Freelancing \u00b7 NSDA", href: "https://www.linkedin.com/posts/ronimahabub_nsda-certification-webdevelopment-share-7340512225830326272-fo3n/", linkLabel: "View on LinkedIn \u2197" },
+    ],
     skillsLabel: "TOP SKILLS",
     skills: ["Python", "FastAPI", "n8n", "LangGraph", "LLM Agents", "RAG", "Machine Learning", "Data Analysis"],
     href: "https://www.linkedin.com/in/ronimahabub",

@@ -304,6 +304,7 @@ if(achWrap&&ACH.certifications){
   achWrap.innerHTML='<div class="career-head ach-head"><p class="eyebrow pill"><span>'+esc(ACH.label||'ACHIEVEMENTS')+'</span></p><h3 class="career-title" id="achTitle"></h3></div>'+
   '<div class="ach-stats">'+(ACH.stats||[]).map(function(s){return '<div class="ach-stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join('')+'</div>'+
   '<div class="ach-grid">'+ACH.certifications.map(function(ct){return '<article class="ach-card"><small>CERTIFICATION</small><h4>'+esc(ct.name)+'</h4><p>'+esc(ct.issuer)+'</p><span class="exp-period">'+esc(ct.date)+'</span></article>'}).join('')+'</div>'+
+  '<div class="ach-gallery">'+(ACH.photos||[]).map(function(ph){return '<figure class="ach-photo"><img src="'+esc(ph.src)+'" alt="'+esc(ph.alt||ph.caption)+'" loading="lazy" decoding="async"><figcaption><h4>'+esc(ph.caption)+'</h4><p>'+esc(ph.sub||'')+'</p>'+(ph.href?'<a class="rec-link" href="'+esc(ph.href)+'" target="_blank" rel="noopener">'+esc(ph.linkLabel||'View post \u2197')+'</a>':'')+'</figcaption></figure>'}).join('')+'</div>'+
   '<div class="ach-skills"><small>'+esc(ACH.skillsLabel||'TOP SKILLS')+'</small><div>'+(ACH.skills||[]).map(function(s){return '<span class="ach-chip">'+esc(s)+'</span>'}).join('')+'</div></div>'+
   '<a class="rec-link ach-link" href="'+esc(ACH.href||'https://www.linkedin.com/in/ronimahabub')+'" target="_blank" rel="noopener">View certifications on LinkedIn \u2197</a>';
   addTitle($('#achTitle'),[ACH.title||'Certifications & ~achievements']);

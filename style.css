@@ -55,3 +55,12 @@
 .ach-chip{padding:8px 14px;border:1px solid #ff8a3d44;border-radius:999px;font-size:13.5px;background:#ff5a1412}
 .ach-link{display:inline-flex;margin-top:20px;min-height:44px;align-items:center}
 @media(max-width:640px){.ach-grid,.ach-stats{grid-template-columns:1fr}.ach-card,.ach-stat{padding:18px 16px}}
+
+.ach-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.ach-photo{overflow:hidden;border:1px solid #ffffff1a;border-radius:18px;background:#ffffff08}
+.ach-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ach-photo figcaption{padding:16px 18px 18px}
+.ach-photo h4{margin:0 0 6px;font-size:17px}.ach-photo p{color:var(--mute);font-size:13.5px;margin:0 0 10px}
+.ach-photo a{display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:900px){.ach-gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.ach-gallery{grid-template-columns:1fr}}
