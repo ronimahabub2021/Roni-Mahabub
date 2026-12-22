@@ -1023,3 +1023,10 @@ body.va-open .va-float,body.va-open .wa-float,body.va-open .scroll,body.va-open 
 .fcap h3{margin:0;font:600 16px/1.3 var(--body);color:#fff}
 .fcap p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute)}
 @media(max-width:640px){.flow{height:560px}.fc{width:min(86vw,360px);margin-left:calc(min(86vw,360px)/-2)}.fcap blockquote{font-size:13.5px}}
+
+/* LinkedIn recommendations grid */
+.rec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(24px,4vw,40px)}
+.rec-grid .rec-card{display:flex;flex-direction:column;align-items:flex-start}
+.rec-grid .rec-card blockquote{font-size:16px}
+.rec-grid .rec-card .rec-link{margin-top:auto}
+@media(max-width:760px){.rec-grid{grid-template-columns:1fr}}

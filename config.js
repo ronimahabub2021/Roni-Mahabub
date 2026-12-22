@@ -282,15 +282,17 @@ window.SITE = {
       school: "Varendra University",
       period: "2018 \u2014 2023",
     },
-    recommendation: {
-      label: "RECOMMENDATION",
-      name: "Al-Amin Islam",
-      role: "General Secretary, RURS",
-      quote: "I highly recommend Md. Roni Mahabub for his expertise and dedication as a Machine Learning Trainer. He has a strong understanding of machine learning concepts and an excellent ability to explain complex topics in a clear, structured, and practical manner.",
-      note: "View Roni\u2019s LinkedIn profile for his professional experience and recommendations.",
-      href: "https://www.linkedin.com/in/ronimahabub",
-      linkLabel: "View on LinkedIn \u2197",
-    },
+    recommendations: [
+      {
+        name: "Al-Amin Islam",
+        role: "General Secretary, RURS",
+        quote: "I highly recommend Md. Roni Mahabub for his expertise and dedication as a Machine Learning Trainer. He has a strong understanding of machine learning concepts and an excellent ability to explain complex topics in a clear, structured, and practical manner.",
+      },
+      { name: "Ratul Islam", role: "Junior ML Engineer", quote: "He is a knowledgeable, supportive, and dedicated teacher who explains complex concepts in a clear and understandable way." },
+      { name: "Shahanaz Islam", role: "AI Enthusiast \u00b7 CSE Graduate", quote: "He explains complex concepts in a clear, practical, and beginner-friendly way. His hands-on teaching approach helps learners build real projects and gain confidence quickly." },
+      { name: "Anjuman Ara", role: "Senior Executive, Software \u00b7 E-Learning & Earning Ltd.", quote: "He has deep knowledge of AI concepts and a remarkable ability to explain complex topics in a simple, practical, and engaging way." },
+    ],
+    recommendationHref: "https://www.linkedin.com/in/ronimahabub",
   },
 
   // Section 09: Our Solution

@@ -287,11 +287,14 @@ if(CR.experience){
   }).join('');
   var ED=CR.education||{};
   $('#eduCard').innerHTML='<small>'+esc(ED.label||'EDUCATION')+'</small><h4>'+esc(ED.degree)+'</h4><p>'+esc(ED.school)+'</p><span class="exp-period">'+esc(ED.period)+'</span>';
-  var RC=CR.recommendation||{};
-  $('#recCard').innerHTML='<small>'+esc(RC.label||'RECOMMENDATION')+'</small>'+
-    (RC.quote?'<blockquote>&ldquo;'+esc(RC.quote)+'&rdquo;</blockquote>':'<p class="rec-note">'+esc(RC.note||'')+'</p>')+
-    '<h4>'+esc(RC.name)+'</h4><p>'+esc(RC.role)+'</p>'+
-    '<a class="rec-link" href="'+esc(RC.href)+'" target="_blank" rel="noopener">'+esc(RC.linkLabel||'View on LinkedIn')+'</a>';
+  var recs=CR.recommendations||(CR.recommendation?[CR.recommendation]:[]);
+  var recGrid=$('#recGrid');
+  if(recGrid)recGrid.innerHTML=recs.map(function(RC){
+    return '<article class="rec-card"><small>LINKEDIN RECOMMENDATION</small>'+
+      (RC.quote?'<blockquote>&ldquo;'+esc(RC.quote)+'&rdquo;</blockquote>':'<p class="rec-note">Recommended Md. Roni Mahabub on LinkedIn.</p>')+
+      '<h4>'+esc(RC.name)+'</h4><p>'+esc(RC.role)+'</p>'+
+      '<a class="rec-link" href="'+esc(RC.href||CR.recommendationHref||'https://www.linkedin.com/in/ronimahabub')+'" target="_blank" rel="noopener">View on LinkedIn \u2197</a></article>';
+  }).join('');
 }
 
 /* ---------- Section 09: Our Solution ---------- */
