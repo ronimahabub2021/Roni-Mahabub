@@ -1012,3 +1012,14 @@ body.va-open .va-float,body.va-open .wa-float,body.va-open .scroll,body.va-open 
 @media(max-width:900px){.career-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.exp-item{flex-direction:column;gap:12px;padding-right:16px}.exp-period{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.exp-item,.rec-link{transition:none}.exp-item:hover,.rec-link:hover{transform:none}}
+
+/* Real student feedback cards */
+.flow{height:clamp(520px,58vw,640px)}
+.fc{width:clamp(280px,34vw,430px);margin-left:calc(clamp(280px,34vw,430px)/-2);display:flex;flex-direction:column}
+.fshot{flex:1 1 auto;min-height:0;display:grid;place-items:center;padding:14px 14px 6px;background:#0d1512}
+.fc .fshot img{width:100%;height:100%;max-height:100%;object-fit:contain;padding:0;border-radius:14px}
+.fcap{flex:0 0 auto;padding:16px 20px 20px;border-top:1px solid #ffffff14;background:linear-gradient(160deg,#1a130f,#0b0807)}
+.fcap blockquote{margin:0 0 12px;font-size:14.5px;line-height:1.55;color:#f3e7dc}
+.fcap h3{margin:0;font:600 16px/1.3 var(--body);color:#fff}
+.fcap p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute)}
+@media(max-width:640px){.flow{height:560px}.fc{width:min(86vw,360px);margin-left:calc(min(86vw,360px)/-2)}.fcap blockquote{font-size:13.5px}}

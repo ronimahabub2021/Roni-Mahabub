@@ -237,9 +237,10 @@ $('#svGrid').innerHTML=V.cards.map(function(c,i){return '<article class="scard">
 var F=C.feedback||{items:[]};
 $('#fbN').textContent=F.eyebrow[0];$('#fbT').textContent=F.eyebrow[1];addTitle($('#fbTitle'),F.title);$('#fbCopy').textContent=F.copy;
 var fitems=F.items&&F.items.length?F.items:[{ph:1},{ph:1},{ph:1}],flowEl=$('#flow'),fprev=$('#fPrev'),fnext=$('#fNext'),fdots=$('#fDots'),fcur=0;
-flowEl.innerHTML=fitems.map(function(it,i){return '<div class="fc" data-i="'+i+'">'+(it.image?'<img loading="lazy" decoding="async" src="'+esc(it.image)+'" alt="'+esc(it.name||'Feedback')+'" draggable="false">':
+flowEl.innerHTML=fitems.map(function(it,i){return '<article class="fc" data-i="'+i+'">'+(it.image?'<figure class="fshot"><img loading="lazy" decoding="async" src="'+esc(it.image)+'" alt="WhatsApp feedback screenshot from '+esc(it.name||'a student')+'" draggable="false"></figure>'+
+  '<div class="fcap"><blockquote>&ldquo;'+esc(it.text||'')+'&rdquo;</blockquote><h3>'+esc(it.name||'Student')+'</h3>'+(it.role?'<p>'+esc(it.role)+'</p>':'')+'</div>':
   '<div class="fph"><b>\u201c</b><p>'+esc(it.text||'')+'</p><small>'+esc(it.name||'Feedback')+'</small></div>')+
-  '<button class="zoom" type="button" aria-label="Zoom">+</button></div>'}).join('');
+  '<button class="zoom" type="button" aria-label="Read feedback screenshot full size">+</button></article>'}).join('');
 fdots.innerHTML=fitems.map(function(){return '<i></i>'}).join('');
 var fcs=[].slice.call(flowEl.children),fds=[].slice.call(fdots.children);
 function layoutFlow(){var w=fcs[0].offsetWidth;

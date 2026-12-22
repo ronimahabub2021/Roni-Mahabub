@@ -222,10 +222,14 @@ window.SITE = {
 
   // Section 07: Feedback. items: { image, name, text }. Khali thakle placeholder card dekhabe.
   feedback: {
-    eyebrow: ["07", "CLIENT FEEDBACK"],
+    eyebrow: ["07", "STUDENT FEEDBACK"],
     title: ["Real ~feedback"],
-    copy: "Messages and screenshots from the students and clients I have worked with.",
-    items: [],
+    copy: "Real WhatsApp messages from students I have trained. Tap + to read each screenshot full size.",
+    items: [
+      { image: "assets/feedback/feedback-1.webp", name: "Student", role: "AI Automation student", text: "You don\u2019t filter your knowledge and give 100% to your students. You pushed us to do the advance part so that we can compete globally and nationally." },
+      { image: "assets/feedback/feedback-2.webp", name: "Naeem", role: "Student", text: "Jotil bisoy gulao onek shohoj kore bujhiye den example diye. n8n niye age voy chilo, ekhon nije nije practice korte pari." },
+      { image: "assets/feedback/feedback-3.webp", name: "MD Takrim Ul Alam", role: "Graduate Student and Researcher, University of Rajshahi", text: "আপনার নোলেজ আর প্রেজেন্টেশন স্কিল দুইটাই টপনচ।" },
+    ],
   },
 
   // Section 08: About. **text** = orange bold
