@@ -185,12 +185,12 @@ catsEl.innerHTML=cats.map(function(c,i){
     '<div class="cgrid '+(c.ratio==='port'?'port':'')+'">'+items.map(function(it,j){
       return '<button class="vcard" type="button" data-c="'+i+'" data-k="'+j+'" aria-label="'+esc(it.title||c.title)+'"><div class="vth">'+
         (it.poster?'<img width="1280" height="720" loading="lazy" decoding="async" src="'+esc(it.poster)+'" alt="'+esc(it.title||c.title)+' thumbnail">':'<div class="vph" style="width:100%;height:100%"><span>'+esc(it.title||c.title)+'</span><small>OPEN PROJECT</small></div>')+
-        '</div><i class="vpl"></i><em>PLAY</em>'+(it.title&&it.poster?'<span class="vt">'+esc(it.title)+'</span>':'')+'</button>'}).join('')+'</div></div>'}).join('');
+        '</div><i class="vpl"></i><em>PLAY</em>'+'</button>'}).join('')+'</div></div>'}).join('');
 catsEl.addEventListener('click',function(e){var b=e.target.closest('.vcard');if(!b)return;var c=cats[+b.dataset.c],it=(c.items||[])[+b.dataset.k]||{title:c.title};
   openModal({title:it.title||c.title,desc:it.desc||'',video:it.video,youtube:it.youtube,poster:it.poster,github:it.github,demo:it.demo})});
 /* Play button card-er bhitore cursor-er sathe sathe chole (pointer hide hoy) */
 var vstates=[].map.call(catsEl.querySelectorAll('.vcard'),function(card){var o={c:card,x:.5,y:.5,tx:.5,ty:.5};
-  card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();o.tx=clamp((e.clientX-r.left)/r.width,.07,.93);o.ty=clamp((e.clientY-r.top)/r.height,.1,.88)});
+  card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();o.tx=.5;o.ty=.5});
   card.addEventListener('mouseenter',function(){ring.classList.add('hide')});
   card.addEventListener('mouseleave',function(){o.tx=.5;o.ty=.5;ring.classList.remove('hide')});
   return o});
