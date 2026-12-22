@@ -134,15 +134,15 @@
       var bn = lang === 'bn';
       connLabel.textContent =
         state === 'checking' ? (bn ? 'সংযোগ পরীক্ষা…' : 'Checking connection…') :
-        state === 'connected' ? ((detail || 'Gemini') + (bn ? ' সংযুক্ত' : ' connected')) :
+        state === 'connected' ? (bn ? 'সংযুক্ত' : 'Connected') :
         state === 'error' ? (bn ? 'সংযুক্ত নয়' : 'Not connected') :
         (bn ? 'অফলাইন মোড' : 'Offline mode');
     }
     if (connBanner) {
       connBanner.hidden = state !== 'error';
       if (state === 'error') connBanner.querySelector('span').textContent = lang === 'bn'
-        ? '⚠️ Gemini ব্যাকএন্ডে সংযোগ হচ্ছে না — উত্তর পেতে Retry চাপুন। সার্ভার জাগতে প্রায় ১ মিনিট লাগতে পারে।'
-        : '⚠️ Cannot reach the Gemini backend — tap Retry. The server may take about a minute to wake.';
+        ? '⚠️ সংযোগ হচ্ছে না — উত্তর পেতে Retry চাপুন। সার্ভার জাগতে প্রায় ১ মিনিট লাগতে পারে।'
+        : '⚠️ Cannot connect right now — tap Retry. The server may take about a minute to wake.';
     }
   }
   function checkConnection() {
@@ -155,8 +155,8 @@
       .then(function (d) {
         if (timer) clearTimeout(timer);
         var ok = !!(d && d.ok);
-        setConn(ok ? 'connected' : 'error', d && d.provider ? String(d.provider).replace(/^./, function(c){return c.toUpperCase();}) : 'Gemini');
-        if (ok && d.tts) setVoiceStatus((lang === 'bn' ? 'প্রাকৃতিক ভয়েস: ' : 'Natural voice: ') + (d.tts.voice || 'Aoede') + ' · Gemini', 'natural');
+        setConn(ok ? 'connected' : 'error');
+        if (ok && d.tts) setVoiceStatus(lang === 'bn' ? 'প্রাকৃতিক ভয়েস' : 'Natural voice', 'natural');
         return ok;
       })
       .catch(function () { if (timer) clearTimeout(timer); setConn('error'); return false; });
@@ -275,7 +275,7 @@
       }).catch(function (e) { if (timer) clearTimeout(timer); throw e; });
     };
     var fetchChunk = function (part) {
-      setVoiceStatus(lang === 'bn' ? 'প্রাকৃতিক Gemini ভয়েস লোড হচ্ছে…' : 'Loading natural Gemini voice…', 'loading');
+      setVoiceStatus(lang === 'bn' ? 'ভয়েস লোড হচ্ছে…' : 'Loading voice…', 'loading');
       return fetchChunkOnce(part).catch(function (firstError) {
         if (finished || seq !== speakSeq) throw firstError;
         setVoiceStatus(lang === 'bn' ? 'প্রাকৃতিক ভয়েস আবার চেষ্টা করছি…' : 'Retrying natural voice…', 'loading');
@@ -294,7 +294,7 @@
       if (nextBlob) nextBlob.catch(function () {}); /* prefetch, handled on use */
       cur.then(function (meta) {
         if (finished || seq !== speakSeq) return;
-        setVoiceStatus((lang === 'bn' ? 'প্রাকৃতিক ভয়েস: ' : 'Natural voice: ') + meta.voice + ' · Gemini', 'natural');
+        setVoiceStatus(lang === 'bn' ? 'প্রাকৃতিক ভয়েস' : 'Natural voice', 'natural');
         var url = URL.createObjectURL(meta.blob);
         var audio = new Audio(url); currentAudio = audio;
         audio.onended = function () { URL.revokeObjectURL(url); setTimeout(playNext, 140); };
@@ -417,7 +417,7 @@
     };
     attempt(false).then(function (replyText) {
       loading.remove(); processing = false; lastFailedText = '';
-      setConn('connected', 'Gemini');
+      setConn('connected');
       if (replyText == null) {
         setStatus(lang === 'bn' ? 'একই উত্তর এসেছে — অন্যভাবে জিজ্ঞেস করুন' : 'Same reply received — please rephrase');
         setVoiceState(sessionActive ? 'listening' : 'idle');
@@ -437,8 +437,8 @@
       setConn('error'); setVoiceState('error');
       /* Clear error + retry only — never a fake/auto-generated answer */
       addMsg(lang === 'bn'
-        ? '⚠️ দুঃখিত, Gemini-র সঙ্গে সংযোগ হয়নি, তাই উত্তর দিতে পারছি না। Retry চাপুন, অথবা WhatsApp-এ রনিকে মেসেজ করুন।'
-        : '⚠️ Sorry, I could not reach Gemini, so I cannot answer right now. Tap Retry, or message Roni on WhatsApp.',
+        ? '⚠️ দুঃখিত, সংযোগ হয়নি, তাই উত্তর দিতে পারছি না। Retry চাপুন, অথবা WhatsApp-এ রনিকে মেসেজ করুন।'
+        : '⚠️ Sorry, I could not connect, so I cannot answer right now. Tap Retry, or message Roni on WhatsApp.',
         'bot', [
           { label: lang === 'bn' ? '↻ আবার চেষ্টা (Retry)' : '↻ Retry', action: '__retry__' },
           { label: 'WhatsApp', href: waLink(lang === 'bn' ? 'আসসালামু আলাইকুম রনি, আমার একটি প্রশ্ন আছে: ' + t : 'Hello Roni, I have a question: ' + t) }
@@ -683,7 +683,7 @@
     panel.appendChild(el('div', 'va-chips'));
     statusEl = el('p', 'va-status'); statusEl.setAttribute('aria-live', 'polite');
     panel.appendChild(statusEl);
-    voiceStatusEl = el('p', 'va-voice-status', 'Natural voice: Aoede · Gemini');
+    voiceStatusEl = el('p', 'va-voice-status', 'Natural voice');
     voiceStatusEl.setAttribute('aria-live', 'polite');
     panel.appendChild(voiceStatusEl);
 

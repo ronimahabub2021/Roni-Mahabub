@@ -126,35 +126,35 @@ window.SITE = {
         short: "Automation",
         icon: "</>",
         ratio: "land",
-        items: [{ title:"AI Business Automation Platform", desc:"n8n + FastAPI lead/order automation with human approval. Demo/sample data.", poster:"assets/posters/project-1.webp", video:"videos/project-1.mp4", github:"https://github.com/ronimahabub2021/ai-business-automation-platform", demo:"https://ai-business-automation-platform-rmqc.onrender.com" }],
+        items: [{ title:"AI Business Automation Platform", desc:"n8n + FastAPI lead/order automation with human approval. Demo/sample data.", outcome:"Outcome: lead/order intake with scoring, human approval and logs — demo/sample data.", tech:"Tech: n8n · FastAPI · Python", poster:"assets/posters/project-1.webp", video:"videos/project-1.mp4", github:"https://github.com/ronimahabub2021/ai-business-automation-platform", demo:"https://ai-business-automation-platform-rmqc.onrender.com" }],
       },
       {
         title: "Enterprise RAG Knowledge Assistant",
         short: "RAG",
         icon: "\u25ce",
         ratio: "land",
-        items: [{ title:"Enterprise RAG Knowledge Assistant", desc:"Cited document Q&A, TF-IDF lexical retrieval, honest refusal.", poster:"assets/posters/project-2.webp", video:"videos/project-2.mp4", github:"https://github.com/ronimahabub2021/enterprise-rag-knowledge-assistant", demo:"https://enterprise-rag-knowledge-assistant-qxzh.onrender.com" }],
+        items: [{ title:"Enterprise RAG Knowledge Assistant", desc:"Cited document Q&A, TF-IDF lexical retrieval, honest refusal.", outcome:"Outcome: cited answers from uploaded documents, honest refusal when not found.", tech:"Tech: Python · TF-IDF retrieval · FastAPI", poster:"assets/posters/project-2.webp", video:"videos/project-2.mp4", github:"https://github.com/ronimahabub2021/enterprise-rag-knowledge-assistant", demo:"https://enterprise-rag-knowledge-assistant-qxzh.onrender.com" }],
       },
       {
         title: "ShopBD AI Support",
         short: "Support Agent",
         icon: "\u2709",
         ratio: "land",
-        items: [{ title:"ShopBD AI Support", desc:"Grounded support chat, orders, human handoff. Demo/sample data.", poster:"assets/posters/project-5.webp", video:"videos/project-5.mp4", github:"https://github.com/ronimahabub2021/customer-support-agent", demo:"https://shopbd-frontend.onrender.com" }],
+        items: [{ title:"ShopBD AI Support", desc:"Grounded support chat, orders, human handoff. Demo/sample data.", outcome:"Outcome: grounded support chat with orders, human handoff and admin — demo/sample data.", tech:"Tech: FastAPI · React · Gemini chat", poster:"assets/posters/project-5.webp", video:"videos/project-5.mp4", github:"https://github.com/ronimahabub2021/customer-support-agent", demo:"https://shopbd-frontend.onrender.com" }],
       },
       {
         title: "Bangla AI Voice Agent",
         short: "Voice Agent",
         icon: "\u2318",
         ratio: "land",
-        items: [{ title:"Bangla AI Voice Agent", desc:"Bangla/Banglish/English voice support demo.", poster:"assets/posters/project-3.webp", video:"videos/project-3.mp4", github:"https://github.com/ronimahabub2021/bangla-ai-voice-agent", demo:"https://bangla-ai-voice-agent.onrender.com" }],
+        items: [{ title:"Bangla AI Voice Agent", desc:"Bangla/Banglish/English voice support demo.", outcome:"Outcome: Bangla/Banglish/English voice support demo in the browser.", tech:"Tech: Web Speech STT/TTS · FastAPI", poster:"assets/posters/project-3.webp", video:"videos/project-3.mp4", github:"https://github.com/ronimahabub2021/bangla-ai-voice-agent", demo:"https://bangla-ai-voice-agent.onrender.com" }],
       },
       {
         title: "AI Business Data Analyst",
         short: "Data Analyst",
         icon: "\u25a6",
         ratio: "land",
-        items: [{ title:"AI Business Data Analyst", desc:"KPIs, charts, forecast, reports. Sample data.", poster:"assets/posters/project-4.webp", video:"videos/project-4.mp4", github:"https://github.com/ronimahabub2021/ai-business-data-analyst", demo:"https://ai-business-data-analyst.onrender.com" }],
+        items: [{ title:"AI Business Data Analyst", desc:"KPIs, charts, forecast, reports. Sample data.", outcome:"Outcome: KPIs, charts, cleaning, forecast and report export — sample data labelled.", tech:"Tech: Python · CSV/Excel · Charts", poster:"assets/posters/project-4.webp", video:"videos/project-4.mp4", github:"https://github.com/ronimahabub2021/ai-business-data-analyst", demo:"https://ai-business-data-analyst.onrender.com" }],
       },
     ],
   },
@@ -178,6 +178,11 @@ window.SITE = {
       {
         icon: "</>",
         title: "Agentic AI Systems",
+        desc: "Custom agents for support, research and voice — grounded in your business knowledge, with human handoff where it matters.",
+        deliverables: ["Working agent with live demo", "Backend API + admin/handoff flow", "Setup guide for your team"],
+        process: "Brief → prototype → staged review → handover",
+        timeline: "Timeline agreed after the brief, reviewed in stages",
+        pricing: "Contact for pricing — quote depends on scope",
         chips: [
           ["Support Agents", "#cat2"],
           ["Voice Agents", "#cat3"],
@@ -187,6 +192,11 @@ window.SITE = {
       {
         icon: "\u2709",
         title: "Chatbots & Automation",
+        desc: "Chatbots and n8n workflows that handle repetitive support, lead and order tasks — tested before they go live.",
+        deliverables: ["Chatbot / n8n workflow build", "Integration with your tools", "Testing + go-live support"],
+        process: "Brief → workflow map → build → test → launch",
+        timeline: "Timeline agreed after the brief, reviewed in stages",
+        pricing: "Contact for pricing — quote depends on scope",
         chips: [
           ["E-commerce Support", "#cat2"],
           ["n8n Automation", "#cat0"],
@@ -196,6 +206,11 @@ window.SITE = {
       {
         icon: "\u2726",
         title: "AI Training",
+        desc: "Hands-on AI, data science and automation training for students and teams — practical, project-based sessions.",
+        deliverables: ["Structured class sessions", "Hands-on practice materials", "Project guidance + Q&A"],
+        process: "Needs discussion → session plan → classes → feedback",
+        timeline: "Schedule agreed with your team or institute",
+        pricing: "Contact for pricing — quote depends on scope",
         chips: [
           ["AI Trainer", "#about"],
           ["Data Science", "#about"],
@@ -292,6 +307,22 @@ window.SITE = {
       {
         q: "What if it does not work the way I expected?",
         a: "We review the work in stages, so changes are caught early and I keep improving it with you instead of leaving problems for the end.",
+      },
+      {
+        q: "How much does a project cost?",
+        a: "Pricing depends on scope, integrations and timeline, so I quote after a short brief. Message me on WhatsApp or email for pricing — no obligation.",
+      },
+      {
+        q: "How long will my project take?",
+        a: "Timeline is agreed after we discuss your goals and data. Work is reviewed in stages, so you see progress early instead of waiting for a final reveal.",
+      },
+      {
+        q: "Do you work remotely?",
+        a: "Yes — I work remotely and am Bangladesh-based, so I can collaborate with local and international clients online.",
+      },
+      {
+        q: "Are you available for new work?",
+        a: "I am open to AI Automation Engineer / AI Engineer roles and automation projects. Send a short brief and I will reply with next steps.",
       },
     ],
   },
