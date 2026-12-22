@@ -330,10 +330,10 @@ window.SITE = {
       ["4", "LinkedIn recommendations"],
     ],
     certifications: [
-      { name: "Google Data Analytics", issuer: "Google", date: "Jan 2026" },
-      { name: "IBM ML", issuer: "IBM", date: "Jan 2026" },
-      { name: "Meta Front-End", issuer: "Meta", date: "Jan 2026" },
-      { name: "AWS ML Associate", issuer: "Amazon Web Services (AWS)", date: "Jan 2026" },
+      { name: "AI in Immersive Technology – Level 6", issuer: "NSDA", date: "Jun 2026" },
+      { name: "Web Design and Development for Freelancing – Level 3", issuer: "NSDA", date: "May 2025" },
+      { name: "Introduction to Generative AI Concepts", issuer: "Microsoft Learn", date: "Jun 2025" },
+      { name: "Data Analysis with Python", issuer: "IBM", date: "Jun 2025" },
     ],
     photos: [
       { src: "assets/achievements/rurs-crest.webp", alt: "Md. Roni Mahabub receiving a crest at a Rajshahi University Research Society event", caption: "RURS crest of honour", sub: "Rajshahi University Research Society (RURS)", href: "https://www.facebook.com/groups/1507933816241382/posts/2530278387340248/", linkLabel: "View on Facebook \u2197" },
