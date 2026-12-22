@@ -5,32 +5,23 @@
 window.SITE = {
   brand: "RM", // logo text (dot auto-add hoy)
   pageTitle: "Md. Roni Mahabub — AI Engineer | AI Automation Engineer",
-
   giantWord: "AI ENGINEER", // pichoner boro word
-
   headlineHTML: '<span class="sr-only">Md. Roni Mahabub — AI Engineer and AI Automation Engineer in Bangladesh. </span>Building the future <em>with</em> AI.', // <em> = orange italic
-
   timeline: [
-    // left-er 3-ta item
     "AI Engineer & AI Automation Engineer",
     "Customer-support agents for e-commerce",
     "300+ students trained as an AI Trainer",
   ],
-
   exploreLink: { text: "Explore Projects", href: "#work" },
   navCta: { text: "Let\u2019s Work Together", href: "#contact" },
-
   nav: [
-    // top menu (scroll korle active link-er niche line ashe)
     ["Work", "#work"],
     ["Services", "#services"],
     ["About", "#about"],
     ["FAQ", "#faq"],
     ["Contact", "#contact"],
   ],
-
   social: [
-    // right-er Follow me
     { label: "GH", name: "GitHub", href: "https://github.com/ronimahabub2021" },
     {
       label: "in",
@@ -43,26 +34,19 @@ window.SITE = {
       href: "https://www.kaggle.com/ronimahabub21",
     },
   ],
-
   chips: [
-    // floating glass chips (max 3 dekhabe)
     { title: "Agents", sub: "Tool-using, multi-step" },
     { title: "LangGraph + FastAPI", sub: "Agent backends & APIs" },
     { title: "Automation", sub: "n8n + FastAPI workflows" },
   ],
-
   images: {
     cutout: "", // transparent PNG thakle ekhane "hero-cutout.png" dao (best result); khali thakle photo use hobe
     photo: "assets/creator-hero.webp", // optimized hero photo (original JPG-o assets folder-e ache)
     fallback: "assets/creator-hero.jpg", // webp load na hole original JPG
     robot: "assets/robot-hero.webp", // OPTIONAL: robot image (hero photo-r sathe same size/framing). Khali thakle built-in robot dekhabe
   },
-
   apple: { x: 0.429, y: 0.594 }, // photo-r upor Apple logo-r jaygay (0 theke 1). Click korle video ring khule
   ringRepeat: 2, // projects list ringe koybar repeat hobe (ring bhora dekhate)
-
-  // Click korle video ring-e ei project gulo ghurbe. video/github/demo apnar real file/link dile boshabe.
-  // video path rm-hero folder-er bhitore.
   projects: [
     { tag:"AUTOMATION", title:"AI Business Automation Platform", desc:"n8n lead/order workflows + FastAPI backend, human-approval queue, execution logs. Demo/sample data.", video:"videos/project-1.mp4", poster:"assets/posters/project-1.webp", github:"https://github.com/ronimahabub2021/ai-business-automation-platform", demo:"https://ai-business-automation-platform-rmqc.onrender.com" },
     { tag:"RAG", title:"Enterprise RAG Knowledge Assistant", desc:"Document Q&A with citations and honest refusal. Local TF-IDF lexical retrieval, demo documents.", video:"videos/project-2.mp4", poster:"assets/posters/project-2.webp", github:"https://github.com/ronimahabub2021/enterprise-rag-knowledge-assistant", demo:"https://enterprise-rag-knowledge-assistant-qxzh.onrender.com" },
@@ -70,8 +54,6 @@ window.SITE = {
     { tag:"VOICE AGENT", title:"Bangla AI Voice Agent", desc:"Bangla/Banglish/English browser voice support demo with Web Speech STT/TTS. Demo/sample data.", video:"videos/project-3.mp4", poster:"assets/posters/project-3.webp", github:"https://github.com/ronimahabub2021/bangla-ai-voice-agent", demo:"https://bangla-ai-voice-agent.onrender.com" },
     { tag:"DATA AGENT", title:"AI Business Data Analyst", desc:"CSV/Excel KPIs, charts, cleaning, forecast and report export. Sample data labelled.", video:"videos/project-4.mp4", poster:"assets/posters/project-4.webp", github:"https://github.com/ronimahabub2021/ai-business-data-analyst", demo:"https://ai-business-data-analyst.onrender.com" },
   ],
-
-  // Section 02: "Watch first. Hire second." (showreel)
   showreel: {
     eyebrow: ["02", "SHOWREEL"],
     headline: ["Watch first.", "~Hire second."], // "~" = orange
@@ -88,15 +70,11 @@ window.SITE = {
       ["\u2726", "Chatbots"],
     ],
   },
-
-  // Counter gulo scroll-er sathe gonbe. Shudhu real number dao.
   stats: [
     { value: 300, suffix: "+", label: "Students trained" },
     { value: 5, suffix: "", label: "Live AI demos" },
     { value: 1, suffix: "", label: "Govt. training project (BDSET)" },
   ],
-
-  // Section 03: My Story
   story: {
     eyebrow: ["03", "MY STORY"],
     headline: ["The story", "behind my", "~AI journey"],
@@ -114,9 +92,6 @@ window.SITE = {
       ["e-Learning & Earning Ltd.", "AI Trainer \u00b7 BDSET project"],
     ],
   },
-
-  // Section 04: Work. Category-r bhitore items boshao: { title, video / youtube, poster, desc, github, demo }
-  // ratio: "land" (16:9) ba "port" (9:16 reels). items khali thakle placeholder card dekhabe.
   work: {
     eyebrow: "04",
     title: "Work",
@@ -158,8 +133,6 @@ window.SITE = {
       },
     ],
   },
-
-  // Section 05: Before & After — 5 project-er problem -> result. Demo project, sample data; kono invented metric na.
   beforeAfter: {
     eyebrow: ["05", "BEFORE & AFTER"],
     title: "Problem \u2192 ~Result",
@@ -208,8 +181,6 @@ window.SITE = {
       },
     ],
   },
-
-  // Section 06: Services. chips: [text, link] (#cat0 = Work-er prothom category)
   services: {
     eyebrow: ["06", "SERVICES"],
     title: ["What I ~do best"],
@@ -259,8 +230,6 @@ window.SITE = {
       },
     ],
   },
-
-  // Section 07: Feedback. items: { image, name, text }. Khali thakle placeholder card dekhabe.
   feedback: {
     eyebrow: ["07", "STUDENT FEEDBACK"],
     title: ["Real ~feedback"],
@@ -271,8 +240,6 @@ window.SITE = {
       { image: "assets/feedback/feedback-3.webp", name: "MD Takrim Ul Alam", role: "Graduate Student and Researcher, University of Rajshahi", text: "আপনার নোলেজ আর প্রেজেন্টেশন স্কিল দুইটাই টপনচ।" },
     ],
   },
-
-  // Section 08: About. **text** = orange bold
   about: {
     eyebrow: ["08", "ABOUT"],
     title: ["About ~me"],
@@ -303,8 +270,6 @@ window.SITE = {
     ],
     caption: "Md. Roni Mahabub",
   },
-
-  // Experience timeline, education and recommendation (from LinkedIn profile)
   career: {
     experienceLabel: "EXPERIENCE",
     experienceTitle: "Experience ~timeline",
@@ -334,8 +299,6 @@ window.SITE = {
     ],
     recommendationHref: "https://www.linkedin.com/in/ronimahabub",
   },
-
-  // Section 09: Our Solution
   solution: {
     eyebrow: ["09", "MY SOLUTION"],
     title: ["Why most AI projects", "~never ship"],
@@ -356,8 +319,6 @@ window.SITE = {
       "Hands-on training for your team",
     ],
   },
-
-  // Section 10: FAQ. Prottek question/answer tomar nijer moto bodlao.
   faq: {
     eyebrow: ["10", "FAQ"],
     title: ["Got questions?", "~I have answers"],
@@ -401,8 +362,6 @@ window.SITE = {
       },
     ],
   },
-
-  // Section 11: Contact + footer
   contact: {
     eyebrow: ["11", "CONTACT"],
     title: ["Let\u2019s", "~Talk"],
@@ -420,6 +379,5 @@ window.SITE = {
     tagline: "Building intelligent systems. Automating the future.",
     copyright: "\u00a9 2026 Md. Roni Mahabub",
   },
-
   alt: "Md. Roni Mahabub, AI Engineer",
 };

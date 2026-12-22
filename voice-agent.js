@@ -81,7 +81,6 @@
     en: ['Show live demos', 'What services?', 'Book a session', 'Pricing?', 'Hire Roni'],
     bn: ['লাইভ ডেমো দেখাও', 'কী কী সার্ভিস?', 'সেশন বুক করতে চাই', 'দাম কত?', 'রনিকে হায়ার করতে চাই']
   };
-
   /* ---------- UI + continuous conversation ---------- */
   var lang = 'en', opened = false, muted = false, recog = null, listening = false;
   var sessionActive = false;  /* ONE click starts; stays on until Stop/close */
@@ -99,7 +98,6 @@
     return e;
   }
   function SR() { return window.SpeechRecognition || window.webkitSpeechRecognition; }
-
   function statusText(kind) {
     var bn = lang === 'bn';
     if (kind === 'listening') return bn ? '🎯 শুনছি… বলুন' : '🎯 Listening… just speak';
@@ -319,7 +317,6 @@
     playNext();
     setTimeout(finish, Math.max(30000, text.length * 260)); /* safety: cold start + natural TTS */
   }
-
   function addMsg(text, who, links) {
     var m = el('div', 'va-msg va-' + who);
     m.appendChild(el('p', null, text));
@@ -342,9 +339,6 @@
     log.scrollTop = log.scrollHeight;
     return m;
   }
-
-
-
   /* ---------- Gemini LLM only: every reply from backend /chat ---------- */
   var history = []; /* completed turns only: {role:'user'|'assistant', text} */
   var lastAssistantNorm = '', lastUserText = '', lastUserAt = 0, lastFailedText = '';
@@ -447,7 +441,6 @@
       if (voiceMode) resumeListening();
     });
   }
-
   /* One-click continuous session: ONE recognition instance, continuous=true.
      Restart only from onend (400ms) while session active and not speaking.
      Paused during TTS/thinking so the mic never hears the assistant. */
@@ -549,7 +542,6 @@
     }
     updateReticle();
   }
-
   function setLang(next, greet) {
     lang = next === 'bn' ? 'bn' : 'en';
     Object.keys(langBtns).forEach(function (k) {
@@ -579,7 +571,6 @@
     wa.target = '_blank'; wa.rel = 'noopener';
     box.appendChild(wa);
   }
-
   function build() {
     btn = el('button', 'va-float va-reticle');
     btn.type = 'button';
@@ -599,7 +590,6 @@
       btn.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100) + '%');
       btn.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100) + '%');
     });
-
     panel = el('section', 'va-panel');
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'Roni voice assistant');
@@ -643,7 +633,6 @@
     closeBtn.addEventListener('click', togglePanel);
     head.appendChild(closeBtn);
     panel.appendChild(head);
-
     connBanner = el('div', 'va-conn-banner'); connBanner.hidden = true;
     connBanner.appendChild(el('span', null, ''));
     var retryBtn = el('button', 'va-retry', 'Retry');
@@ -651,7 +640,6 @@
     retryBtn.addEventListener('click', function () { checkConnection(); });
     connBanner.appendChild(retryBtn);
     panel.appendChild(connBanner);
-
     /* ChatGPT-style voice mode: full-panel orb overlay */
     voiceOverlay = el('div', 'va-voice va-state-idle');
     voiceOverlay.hidden = true;
@@ -677,7 +665,6 @@
     exitBtn.addEventListener('click', exitVoiceMode);
     voiceOverlay.appendChild(exitBtn);
     panel.appendChild(voiceOverlay);
-
     log = el('div', 'va-log'); log.setAttribute('aria-live', 'polite');
     panel.appendChild(log);
     panel.appendChild(el('div', 'va-chips'));
@@ -686,7 +673,6 @@
     voiceStatusEl = el('p', 'va-voice-status', 'Natural voice');
     voiceStatusEl.setAttribute('aria-live', 'polite');
     panel.appendChild(voiceStatusEl);
-
     var form = el('form', 'va-form');
     micBtn = el('button', 'va-mic va-reticle-sm');
     micBtn.type = 'button';
@@ -711,7 +697,6 @@
       ask(t);
     });
     panel.appendChild(form);
-
     document.body.appendChild(btn);
     document.body.appendChild(panel);
     btn.addEventListener('click', togglePanel);
@@ -723,7 +708,6 @@
     btn.addEventListener('pointerenter', prewarm, { once: true });
     btn.addEventListener('focus', prewarm, { once: true });
   }
-
   function enterVoiceMode() {
     voiceMode = true;
     panel.classList.add('va-voice-on');
@@ -764,7 +748,6 @@
     }
     updateReticle();
   }
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
   else build();
   window.RoniVoiceAgent = {

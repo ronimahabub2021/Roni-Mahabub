@@ -2,7 +2,6 @@
 var C=window.SITE;
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
-
 /* ---------- Config theke content bosano ---------- */
 document.title=C.pageTitle;
 $('.brand').innerHTML=C.brand+'<i>.</i>';
@@ -24,24 +23,20 @@ addEventListener('resize',function(){if(innerWidth>900)setMenu(false)});
 $('.follow').innerHTML='<span>FOLLOW ME</span>'+C.social.map(function(s){return '<a href="'+s.href+'" target="_blank" rel="noopener" aria-label="'+s.name+'">'+s.label+'</a>'}).join('');
 [].forEach.call(document.querySelectorAll('.chip'),function(el,i){var c=C.chips[i];if(c)el.innerHTML=c.title+'<small>'+c.sub+'</small>';else el.remove()});
 $('#photo').alt=C.alt;
-
 var frame=$('#hero'),word=$('#word'),photo=$('#photo'),chips=[].slice.call(document.querySelectorAll('.chip')),
     ring=$('#ring'),ring3d=$('#ring3d'),spin=$('#spin'),lensLayer=$('#lensLayer'),lens=$('#lens'),
     apple=$('#apple'),robotImg=$('#robotImg'),robotSvg=$('#robotSvg'),vm=$('#vm');
 var fine=matchMedia('(pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
 /* ---------- Photo: cutout > photo > fallback ---------- */
 var srcs=[[C.images.cutout,true],[C.images.photo,false],[C.images.fallback,false]];
 (function next(i){if(i>=srcs.length)return;if(!srcs[i][0]){next(i+1);return}var t=new Image();
-  t.onload=function(){photo.src=srcs[i][0];if(srcs[i][1])photo.classList.add('cut')};
+  t.onload=function(){if(!photo.getAttribute('srcset')||srcs[i][1])photo.src=srcs[i][0];if(srcs[i][1])photo.classList.add('cut')};
   t.onerror=function(){next(i+1)};t.src=srcs[i][0]})(0);
-if(C.images.robot){var rt=new Image();rt.onload=function(){robotImg.src=C.images.robot;robotImg.hidden=false;robotSvg.style.display='none'};rt.src=C.images.robot}
-
+if(C.images.robot&&fine){var loadRobot=function(){var rt=new Image();rt.onload=function(){robotImg.src=C.images.robot;robotImg.hidden=false;robotSvg.style.display='none'};rt.src=C.images.robot};if('requestIdleCallback' in window)requestIdleCallback(loadRobot,{timeout:2500});else setTimeout(loadRobot,1200)}
 /* ---------- Boro word frame-er bhitore fit ---------- */
 function fit(){word.style.fontSize='100px';var w=word.offsetWidth||1;
   word.style.fontSize=Math.min(100*frame.clientWidth*.9/w,frame.clientHeight*(innerHeight<=720&&innerWidth>900?.42:.62))+'px'}
 fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-
 /* ---------- Timeline playhead ---------- */
 var info=$('.info'),title=$('h1'),hint=$('.hint'),lis=[].slice.call(document.querySelectorAll('.tl li')),ph=document.createElement('span');
 ph.className='ph';info.appendChild(ph);
@@ -55,7 +50,6 @@ lis.forEach(function(l){
   l.addEventListener('mouseenter',function(){lis.forEach(function(x){x.classList.remove('on')});l.classList.add('on');setAt(midY(l),true)});
   l.addEventListener('mouseleave',home)});
 addEventListener('resize',home);
-
 /* ---------- Project video ring (Apple logo-te click) ---------- */
 var P=C.projects||[],items=[];
 for(var r=0;r<(C.ringRepeat||1);r++)P.forEach(function(p,i){items.push([p,i])});
@@ -74,7 +68,6 @@ function setOpen(o){isOpen=o;frame.classList.toggle('open',o);apple.setAttribute
 apple.addEventListener('click',function(e){e.stopPropagation();setOpen(!isOpen)});
 frame.addEventListener('click',function(e){if(isOpen&&!e.target.closest('.card')&&!e.target.closest('.apple'))setOpen(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen&&!vm.open)setOpen(false)});
-
 /* ---------- Project modal ---------- */
 function openModal(p){
   var yid=p.youtube?String(p.youtube).replace(/^.*(?:v=|youtu\.be\/|embed\/)/,'').split(/[?&]/)[0]:'';
@@ -88,7 +81,6 @@ spin.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')retu
 $('#vmClose').addEventListener('click',function(){vm.close()});
 vm.addEventListener('click',function(e){if(e.target===vm)vm.close()});
 vm.addEventListener('close',function(){$('#vmBody').innerHTML=''});
-
 /* ---------- Logo intro popup (Watch intro button) ---------- */
 var introDlg=$('#introDlg'),introFrame=$('#introFrame');
 [].forEach.call(document.querySelectorAll('[data-intro]'),function(b){b.addEventListener('click',function(){
@@ -96,7 +88,6 @@ var introDlg=$('#introDlg'),introFrame=$('#introFrame');
 $('#introClose').addEventListener('click',function(){introDlg.close()});
 introDlg.addEventListener('click',function(e){if(e.target===introDlg)introDlg.close()});
 introDlg.addEventListener('close',function(){introFrame.src='about:blank'});
-
 /* ---------- Pointer: cursor ring, robot lens, parallax ---------- */
 var headX=0,headY=0,pupX=0,pupY=0,tiltA=0,heroHead=$('#heroHead'),pups=[].slice.call(document.querySelectorAll('.pup'));
 /* Robot-er chokh: mouse-er dike take, mathay mathay blink kore */
@@ -118,7 +109,6 @@ if(fine){
     el.addEventListener('mouseenter',function(){ring.classList.add('big')});
     el.addEventListener('mouseleave',function(){ring.classList.remove('big')})});
 }
-
 /* ---------- Shared helpers ---------- */
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function pad(n){return String(n).padStart(2,'0')}
@@ -151,7 +141,6 @@ function makePlayer(screen,btn,labelEl,cfg,label){
     screen.classList.add('playing');ring.classList.remove('hide')});
   addLeds(screen.parentNode);
 }
-
 /* ---------- Section 02: Showreel ---------- */
 var R=C.showreel||{},reelTitle=$('#reelTitle'),statsEl=$('#stats');
 $('#eyN').textContent=R.eyebrow[0];$('#eyT').textContent=R.eyebrow[1];$('#reelCopy').textContent=R.copy;$('#playLabel').textContent=R.playLabel;
@@ -164,7 +153,6 @@ statsEl.innerHTML=C.stats.map(function(s){
   return '<div class="stat"><div class="v"><span class="num">0</span><u>'+esc(s.suffix)+'</u></div><div class="lb">'+esc(s.label)+'</div><div class="ruler"><i class="f"></i><i class="k"></i></div></div>'}).join('');
 var statEls=[].slice.call(statsEl.children);
 makePlayer($('#pscreen'),$('#playbtn'),$('#playLabel'),R,R.playLabel);
-
 /* ---------- Section 03: My Story ---------- */
 var S=C.story||{};
 $('#stN').textContent=S.eyebrow[0];$('#stT').textContent=S.eyebrow[1];$('#splayLabel').textContent=S.playLabel;
@@ -172,7 +160,6 @@ addTitle($('#storyTitle'),S.headline);
 $('#sposter').innerHTML=S.poster?'<img class="full" width="1280" height="720" loading="lazy" decoding="async" src="'+esc(S.poster)+'" alt="My story poster">':
   '<div class="s-copy"><h4>'+esc(S.posterTitle)+'</h4>'+S.steps.map(function(st,i){return '<div class="s-step"><b>0'+(i+1)+'</b><strong>'+esc(st[0])+'</strong><span>'+esc(st[1])+'</span></div>'}).join('')+'</div>';
 makePlayer($('#sscreen'),$('#splay'),$('#splayLabel'),S,S.playLabel);
-
 /* ---------- Section 04: Work ---------- */
 var K=C.work||{cats:[]},cats=K.categories||[],tabsEl=$('#tabs'),catsEl=$('#cats');
 $('#wkN').textContent=K.eyebrow;addTitle($('#workTitle'),[K.title]);
@@ -198,7 +185,6 @@ var vstates=[].map.call(catsEl.querySelectorAll('.vcard'),function(card){var o={
   return o});
 tabsEl.addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;e.preventDefault();
   scrollTo({top:document.getElementById('cat'+t.dataset.i).getBoundingClientRect().top+scrollY-150,behavior:'smooth'})});
-
 /* ---------- Section 05: Before & After (problem -> result, 5 demo projects) ---------- */
 var B=C.beforeAfter||{items:[]};
 $('#baN').textContent=B.eyebrow[0];$('#baT').textContent=B.eyebrow[1];addTitle($('#baTitle'),[B.title]);
@@ -233,7 +219,6 @@ baTabsEl.addEventListener('keydown',function(e){
   baTabsEl.children[baCur].focus();
 });
 if(B.items.length)baRender();
-
 /* ---------- Section 06: Services ---------- */
 var V=C.services||{cards:[]};
 $('#svN').textContent=V.eyebrow[0];$('#svT').textContent=V.eyebrow[1];addTitle($('#svTitle'),V.title);$('#svCopy').textContent=V.copy;
@@ -244,7 +229,6 @@ $('#svGrid').innerHTML=V.cards.map(function(c,i){return '<article class="scard">
   (c.timeline?'<div class="sblock"><h4>Timeline</h4><p>'+esc(c.timeline)+'</p></div>':'')+
   (c.pricing?'<p class="sprice">'+esc(c.pricing)+' <a href="#contact">Ask on WhatsApp / Email \u2197</a></p>':'')+
   '<div class="schips">'+c.chips.map(function(ch){var ext=/^https?:/.test(ch[1]);return '<a href="'+esc(ch[1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(ch[0])+' <u>\u2197</u></a>'}).join('')+'</div></article>'}).join('');
-
 /* ---------- Section 07: Feedback (3D coverflow, drag kore ghorano jay) ---------- */
 var F=C.feedback||{items:[]};
 $('#fbN').textContent=F.eyebrow[0];$('#fbT').textContent=F.eyebrow[1];addTitle($('#fbTitle'),F.title);$('#fbCopy').textContent=F.copy;
@@ -269,7 +253,6 @@ addEventListener('pointerup',function(){fx0=null});
 flowEl.addEventListener('click',function(e){if(fmoved)return;var z=e.target.closest('.zoom'),c=e.target.closest('.fc');if(!c)return;var i=+c.dataset.i;
   if(z){var it=fitems[i];openModal({title:it.name||'Feedback',image:it.image,desc:it.text||''})}else if(i!==fcur)goFlow(i)});
 addEventListener('resize',layoutFlow);layoutFlow();
-
 /* ---------- Section 08: About ---------- */
 var A=C.about||{};
 function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
@@ -288,7 +271,6 @@ if(fine&&!calm){
     abWrap.style.setProperty('--ix',(px*-16).toFixed(1)+'px');abWrap.style.setProperty('--iy',(py*-12).toFixed(1)+'px');
     abStage.style.setProperty('--gx',((px+.5)*100).toFixed(1)+'%');abStage.style.setProperty('--gy',((py+.5)*100).toFixed(1)+'%')});
   abWrap.addEventListener('mouseleave',function(){abStage.style.setProperty('--rx','0deg');abStage.style.setProperty('--ry','0deg');abWrap.style.setProperty('--ix','0px');abWrap.style.setProperty('--iy','0px')})}
-
 /* ---------- Experience timeline, education, recommendation ---------- */
 var CR=C.career||{};
 if(CR.experience){
@@ -308,14 +290,12 @@ if(CR.experience){
       '<a class="rec-link" href="'+esc(RC.href||CR.recommendationHref||'https://www.linkedin.com/in/ronimahabub')+'" target="_blank" rel="noopener">View on LinkedIn \u2197</a></article>';
   }).join('');
 }
-
 /* ---------- Section 09: Our Solution ---------- */
 var O=C.solution||{};
 $('#soN').textContent=O.eyebrow[0];$('#soT').textContent=O.eyebrow[1];addTitle($('#soTitle'),O.title);
 $('#vs').innerHTML='<div class="vs-l"><h5>'+esc(O.problemLabel)+'</h5>'+O.problems.map(function(p){return '<p><i class="x">\u2715</i>'+esc(p)+'</p>'}).join('')+'</div>'+
   '<span class="vs-arrow">\u2192</span><div class="vs-r"><h5>'+esc(O.solutionLabel)+'</h5>'+O.solutions.map(function(p){return '<p><i class="ck">\u2713</i>'+esc(p)+'</p>'}).join('')+'</div>';
 var vsEl=$('#vs'),vsRows=[].slice.call(vsEl.querySelectorAll('p'));
-
 /* ---------- Section 10: FAQ (ekbar-e ekta khule) ---------- */
 var Q=C.faq||{items:[]},faqList=$('#faqList');
 $('#fqN').textContent=Q.eyebrow[0];$('#fqT').textContent=Q.eyebrow[1];addTitle($('#fqTitle'),Q.title);$('#fqCopy').textContent=Q.copy;
@@ -323,7 +303,6 @@ faqList.innerHTML=Q.items.map(function(it,i){return '<div class="fq'+(i===0?' op
 faqList.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var item=b.parentNode,was=item.classList.contains('open');
   [].forEach.call(faqList.children,function(f){f.classList.remove('open');f.firstChild.setAttribute('aria-expanded','false')});
   if(!was){item.classList.add('open');b.setAttribute('aria-expanded','true')}});
-
 /* ---------- Section 11: Contact + footer ---------- */
 var T=C.contact||{};
 $('#ctN').textContent=T.eyebrow[0];$('#ctT').textContent=T.eyebrow[1];addTitle($('#ctTitle'),T.title);
@@ -350,7 +329,6 @@ var ICONS={GitHub:GH,LinkedIn:'in',Kaggle:'k'};
 $('#ctSoc').innerHTML=C.social.map(function(s){return '<a href="'+esc(s.href)+'" target="_blank" rel="noopener" data-n="'+esc(s.name)+'" aria-label="'+esc(s.name)+'">'+(ICONS[s.name]||esc(s.label))+'</a>'}).join('');
 $('#ftTag').textContent=T.tagline;$('#ftCopy').textContent=T.copyright;
 $('.foot .brand').addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
-
 /* ---------- Scroll: nav timecode, progress ring, title reveals, counters, work tabs, scrollspy ---------- */
 var sbtn=$('#scrollBtn'),sbar=$('#sbar'),secs=[].slice.call(document.querySelectorAll('[data-sec]')),
     navLinks=[].slice.call(document.querySelectorAll('.links a')),tabEls=[].slice.call(tabsEl.children),TOTAL=240,tabTimes=false;
@@ -380,7 +358,6 @@ sbtn.addEventListener('click',function(e){e.preventDefault();
   if(scrollY>=max-40){scrollTo({top:0,behavior:'smooth'});return}
   var next=null;secs.forEach(function(s){var t=s.getBoundingClientRect().top+scrollY;if(!next&&t>scrollY+20)next=t});
   scrollTo({top:next!=null?Math.min(next,max):Math.min(scrollY+innerHeight*.85,max),behavior:'smooth'})});
-
 /* Photo-r jaygar sathe ring, lens, apple hotspot mele rakha */
 function place(){
   if(!photo.getAttribute('src'))return;
@@ -415,8 +392,6 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(en){heroVi
   tiltA+=(clamp(vx/260,-1,1)*6-tiltA)*.08;heroHead.style.transform='rotate('+tiltA.toFixed(2)+'deg) translate('+(pupX*.5).toFixed(2)+'px,'+(pupY*.4).toFixed(2)+'px)';}
   requestAnimationFrame(loop);
 })();
-
-
 /* Subtle section reveal: cards fade up once when scrolled into view */
 if(!calm&&'IntersectionObserver' in window){
   document.documentElement.classList.add('js-reveal');
@@ -424,7 +399,6 @@ if(!calm&&'IntersectionObserver' in window){
   [].forEach.call(document.querySelectorAll('.cat,.scard,.fq,.phone,.stat,.vs-l,.vs-r,.a-card,.player'),function(el,i){
     el.classList.add('rv');el.style.transitionDelay=((i%3)*70)+'ms';rvIO.observe(el)});
 }
-
 /* WhatsApp: number config-e bosale floating button + contact link dekhabe, khali thakle hidden */
 (function(){var num=((C.contact||{}).whatsappNumber||'').replace(/[^0-9]/g,'');if(!num)return;
 var href='https://wa.me/'+num+'?text='+encodeURIComponent('Hello Roni, I saw your portfolio and want to discuss a project.');
