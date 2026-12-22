@@ -298,6 +298,16 @@ if(CR.experience){
       '<a class="rec-link" href="'+esc(RC.href||CR.recommendationHref||'https://www.linkedin.com/in/ronimahabub')+'" target="_blank" rel="noopener">View on LinkedIn \u2197</a></article>';
   }).join('');
 }
+/* ---------- Achievements & certifications (LinkedIn) ---------- */
+var ACH=C.achievements||{},achWrap=$('#achWrap');
+if(achWrap&&ACH.certifications){
+  achWrap.innerHTML='<div class="career-head ach-head"><p class="eyebrow pill"><span>'+esc(ACH.label||'ACHIEVEMENTS')+'</span></p><h3 class="career-title" id="achTitle"></h3></div>'+
+  '<div class="ach-stats">'+(ACH.stats||[]).map(function(s){return '<div class="ach-stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join('')+'</div>'+
+  '<div class="ach-grid">'+ACH.certifications.map(function(ct){return '<article class="ach-card"><small>CERTIFICATION</small><h4>'+esc(ct.name)+'</h4><p>'+esc(ct.issuer)+'</p><span class="exp-period">'+esc(ct.date)+'</span></article>'}).join('')+'</div>'+
+  '<div class="ach-skills"><small>'+esc(ACH.skillsLabel||'TOP SKILLS')+'</small><div>'+(ACH.skills||[]).map(function(s){return '<span class="ach-chip">'+esc(s)+'</span>'}).join('')+'</div></div>'+
+  '<a class="rec-link ach-link" href="'+esc(ACH.href||'https://www.linkedin.com/in/ronimahabub')+'" target="_blank" rel="noopener">View certifications on LinkedIn \u2197</a>';
+  addTitle($('#achTitle'),[ACH.title||'Certifications & ~achievements']);
+}
 /* ---------- Section 09: Our Solution ---------- */
 var O=C.solution||{};
 $('#soN').textContent=O.eyebrow[0];$('#soT').textContent=O.eyebrow[1];addTitle($('#soTitle'),O.title);

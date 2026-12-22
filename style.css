@@ -40,3 +40,18 @@
 @media(max-width:900px){.trust-row{grid-template-columns:repeat(2,minmax(0,1fr))}.process-row{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.lead-grid{grid-template-columns:1fr}.process-row{grid-template-columns:1fr}.sell-cta{padding:20px}.sell-cta .sell-btn,.lead-actions .sell-btn{flex:1 1 100%}.hero-trust{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){.scard-cta,.sell-btn,.trust-row a,.mobile-cta{transition:none}.scard-cta:hover,.sell-btn:hover,.trust-row a:hover{transform:none}}
+
+/* Achievements */
+.ach-wrap{margin-top:56px}.ach-head{margin-bottom:22px}
+.ach-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.ach-stat{padding:22px;border:1px solid #ff8a3d33;border-radius:18px;background:linear-gradient(160deg,#1c0d04,#0b0502)}
+.ach-stat b{display:block;font-family:var(--display);font-size:clamp(34px,5vw,52px);line-height:1;color:var(--o2)}
+.ach-stat span{color:var(--mute);font-size:14px}
+.ach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ach-card{padding:22px;border:1px solid #ffffff1a;border-radius:18px;background:#ffffff08}
+.ach-card small,.ach-skills small{letter-spacing:.14em;font-size:11px;color:var(--o2);font-weight:700}
+.ach-card h4{margin:10px 0 6px;font-size:19px}.ach-card p{color:var(--mute);margin-bottom:12px}
+.ach-skills{margin-top:22px}.ach-skills div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ach-chip{padding:8px 14px;border:1px solid #ff8a3d44;border-radius:999px;font-size:13.5px;background:#ff5a1412}
+.ach-link{display:inline-flex;margin-top:20px;min-height:44px;align-items:center}
+@media(max-width:640px){.ach-grid,.ach-stats{grid-template-columns:1fr}.ach-card,.ach-stat{padding:18px 16px}}

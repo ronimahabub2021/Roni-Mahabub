@@ -322,6 +322,23 @@ window.SITE = {
     ],
     recommendationHref: "https://www.linkedin.com/in/ronimahabub",
   },
+  achievements: {
+    label: "ACHIEVEMENTS",
+    title: "Certifications & ~achievements",
+    stats: [
+      ["300+", "students trained"],
+      ["4", "LinkedIn recommendations"],
+    ],
+    certifications: [
+      { name: "Google Data Analytics", issuer: "Google", date: "Jan 2026" },
+      { name: "IBM ML", issuer: "IBM", date: "Jan 2026" },
+      { name: "Meta Front-End", issuer: "Meta", date: "Jan 2026" },
+      { name: "AWS ML Associate", issuer: "Amazon Web Services (AWS)", date: "Jan 2026" },
+    ],
+    skillsLabel: "TOP SKILLS",
+    skills: ["Python", "FastAPI", "n8n", "LangGraph", "LLM Agents", "RAG", "Machine Learning", "Data Analysis"],
+    href: "https://www.linkedin.com/in/ronimahabub",
+  },
   solution: {
     eyebrow: ["09", "MY SOLUTION"],
     title: ["Why most AI projects", "~never ship"],
