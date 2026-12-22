@@ -172,7 +172,7 @@
   function resumeListening() {
     if (!sessionActive || !opened || speaking || processing) return;
     clearTimeout(restartTimer);
-    restartTimer = setTimeout(startListening, 400); /* single delayed restart */
+    restartTimer = setTimeout(startListening, 200); /* single delayed restart */
   }
   var currentAudio = null, speakSeq = 0;
   function stopAudio() {
@@ -186,6 +186,22 @@
     /* Default to Roni's deployed Gemini backend even if this file is copied
        without the index.html endpoint line. Browser voice is only a fallback. */
     return 'https://roni-voice-llm-backend.onrender.com/tts';
+  }
+  var ttsCache = {};
+  function prewarm() {
+    if (!window.fetch) return;
+    try { fetch(backendBase() + '/', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
+    prefetchGreeting();
+  }
+  function prefetchGreeting() {
+    if (!window.fetch || muted) return;
+    var key = GREET[lang] + '|' + lang;
+    if (ttsCache[key]) return;
+    ttsCache[key] = fetch(ttsEndpoint(), { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: GREET[lang], lang: lang, emotion: 'happy' }) })
+      .then(function (r) { if (!r.ok) throw new Error('tts ' + r.status); return r.blob(); })
+      .then(function (blob) { return { blob: blob, voice: 'Aoede', model: 'Gemini TTS' }; })
+      .catch(function () { delete ttsCache[key]; return null; });
   }
   function speak(text, done, emotion) {
     pauseRecognition(); /* never listen to our own voice (echo loop) */
@@ -268,7 +284,8 @@
           .then(function () { return fetchChunkOnce(part); });
       });
     };
-    var idx = 0, nextBlob = fetchChunk(sentences[0]);
+    var idx = 0, greetKey = text + '|' + lang;
+    var nextBlob = (sentences.length === 1 && ttsCache[greetKey]) ? ttsCache[greetKey].then(function (m) { return m || fetchChunk(sentences[0]); }) : fetchChunk(sentences[0]);
     var playNext = function () {
       if (finished || seq !== speakSeq) return;
       if (idx >= sentences.length) { finish(); return; }
@@ -372,6 +389,8 @@
     if (!opts.retry && t === lastUserText && now - lastUserAt < 2500) return; /* duplicate submit */
     lastUserText = t; lastUserAt = now;
     processing = true; pauseRecognition();
+    if (!opts.retry) addMsg(t, 'user'); /* instant feedback */
+    var loading = addMsg('…', 'bot'); loading.classList.add('va-loading'); setVoiceState('thinking');
     var cmd = langCommand(t);
     var detected = cmd || detectLang(t);
     ctx.emotion = detectEmotion(t);
@@ -384,10 +403,8 @@
       recog = null; recogLang = null;
       if (panel) { Object.keys(langBtns).forEach(function (k) { langBtns[k].classList.toggle('on', k === lang); }); input.placeholder = lang === 'bn' ? 'মেসেজ লিখুন…' : 'Message Roni’s assistant…'; renderChips(); }
     }
-    if (!opts.retry) addMsg(t, 'user');
     track('llm', lang, t);
-    var loading = addMsg(lang === 'bn' ? 'ভাবছি…' : 'Thinking…', 'bot');
-    loading.classList.add('va-loading');
+    loading.querySelector('p').textContent = lang === 'bn' ? 'ভাবছি…' : 'Thinking…';
     setStatus(statusText('thinking')); setVoiceState('thinking');
     var attempt = function (isDupRetry) {
       return askLLM(t).then(function (replyText) {
@@ -466,7 +483,7 @@
         finalTimer = setTimeout(function () {
           var t = finalBuffer.trim(); finalBuffer = ''; input.value = '';
           if (t && sessionActive && !speaking && !processing) ask(t);
-        }, 1100);
+        }, 650);
       }
     };
     recog.onerror = function (ev) {
@@ -588,7 +605,8 @@
     panel.setAttribute('aria-label', 'Roni voice assistant');
     panel.hidden = true;
     var head = el('div', 'va-head');
-    var avatar = el('div', 'va-avatar', 'R'); avatar.setAttribute('aria-hidden', 'true');
+    var avatar = el('div', 'va-avatar'); avatar.setAttribute('aria-hidden', 'true');
+    avatar.innerHTML = '<img src="assets/avatar.webp" alt="" width="38" height="38" loading="eager" decoding="async">';
     head.appendChild(avatar);
     var title = el('div', 'va-title');
     title.appendChild(el('strong', null, 'Roni’s Assistant'));
@@ -640,7 +658,7 @@
     orbBtn = el('button', 'va-orb');
     orbBtn.type = 'button';
     orbBtn.setAttribute('aria-label', 'Tap to stop voice mode');
-    orbBtn.innerHTML = '<span class="va-orb-core" aria-hidden="true"></span>' +
+    orbBtn.innerHTML = '<span class="va-orb-core va-orb-avatar" aria-hidden="true"><img src="assets/avatar.webp" alt="" width="132" height="132"></span>' +
       '<span class="va-orb-ring" aria-hidden="true"></span>';
     orbBtn.addEventListener('click', exitVoiceMode);
     voiceOverlay.appendChild(orbBtn);
@@ -700,6 +718,10 @@
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && opened) togglePanel(); });
     setLang('en', false);
     updateLoopBtn();
+    /* Prewarm backend + greeting audio so first reply feels instant */
+    if (window.requestIdleCallback) requestIdleCallback(prewarm, { timeout: 2500 }); else setTimeout(prewarm, 1200);
+    btn.addEventListener('pointerenter', prewarm, { once: true });
+    btn.addEventListener('focus', prewarm, { once: true });
   }
 
   function enterVoiceMode() {

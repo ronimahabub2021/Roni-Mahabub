@@ -865,3 +865,10 @@ body.va-open .va-float,body.va-open .wa-float,body.va-open .scroll,body.va-open 
 .va-chips{flex-wrap:wrap;overflow:visible}
 .va-chip{padding:6px 10px;font-size:12px}
 @media(max-width:900px){.va-panel{bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+
+/* va9 avatar + instant thinking */
+.va-avatar{overflow:hidden;padding:0}.va-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.va-orb-avatar{overflow:hidden;display:block}.va-orb-avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.va-state-speaking .va-orb-avatar{background:none}
+.va-msg.va-loading p::after{content:'';animation:vaDots 1s steps(4) infinite}
+@keyframes vaDots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
