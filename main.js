@@ -276,6 +276,23 @@ if(fine&&!calm){
     abStage.style.setProperty('--gx',((px+.5)*100).toFixed(1)+'%');abStage.style.setProperty('--gy',((py+.5)*100).toFixed(1)+'%')});
   abWrap.addEventListener('mouseleave',function(){abStage.style.setProperty('--rx','0deg');abStage.style.setProperty('--ry','0deg');abWrap.style.setProperty('--ix','0px');abWrap.style.setProperty('--iy','0px')})}
 
+/* ---------- Experience timeline, education, recommendation ---------- */
+var CR=C.career||{};
+if(CR.experience){
+  $('#exT').textContent=CR.experienceLabel||'EXPERIENCE';
+  addTitle($('#exTitle'),[CR.experienceTitle||'Experience ~timeline']);
+  $('#expList').innerHTML=CR.experience.map(function(e){
+    return '<li class="exp-item"><span class="exp-dot" aria-hidden="true"></span><div class="exp-main"><h4>'+esc(e.role)+'</h4><p>'+esc(e.org)+'</p></div><span class="exp-period">'+esc(e.period)+'</span></li>';
+  }).join('');
+  var ED=CR.education||{};
+  $('#eduCard').innerHTML='<small>'+esc(ED.label||'EDUCATION')+'</small><h4>'+esc(ED.degree)+'</h4><p>'+esc(ED.school)+'</p><span class="exp-period">'+esc(ED.period)+'</span>';
+  var RC=CR.recommendation||{};
+  $('#recCard').innerHTML='<small>'+esc(RC.label||'RECOMMENDATION')+'</small>'+
+    (RC.quote?'<blockquote>&ldquo;'+esc(RC.quote)+'&rdquo;</blockquote>':'<p class="rec-note">'+esc(RC.note||'')+'</p>')+
+    '<h4>'+esc(RC.name)+'</h4><p>'+esc(RC.role)+'</p>'+
+    '<a class="rec-link" href="'+esc(RC.href)+'" target="_blank" rel="noopener">'+esc(RC.linkLabel||'View on LinkedIn')+'</a>';
+}
+
 /* ---------- Section 09: Our Solution ---------- */
 var O=C.solution||{};
 $('#soN').textContent=O.eyebrow[0];$('#soT').textContent=O.eyebrow[1];addTitle($('#soTitle'),O.title);

@@ -260,6 +260,35 @@ window.SITE = {
     caption: "Md. Roni Mahabub",
   },
 
+  // Experience timeline, education and recommendation (from LinkedIn profile)
+  career: {
+    experienceLabel: "EXPERIENCE",
+    experienceTitle: "Experience ~timeline",
+    experience: [
+      { role: "AI Engineer & AI Trainer", org: "E-Learning & Earning Ltd.", period: "Sep 2026 \u2014 Present" },
+      { role: "AI Trainer", org: "Prime Tech Solutions Ltd.", period: "Jun 2024 \u2014 Jun 2026" },
+      { role: "Mentor", org: "Rajshahi University Research Society (RURS)", period: "Aug 2025 \u2014 Nov 2025" },
+      { role: "Instructor", org: "ICT Division", period: "Jan 2024 \u2014 May 2024" },
+      { role: "AI Engineer & Instructor", org: "Core Campus", period: "Jan 2023 \u2014 Dec 2023" },
+      { role: "Machine Learning Engineer", org: "Freelance", period: "Jul 2022 \u2014 Oct 2023" },
+    ],
+    education: {
+      label: "EDUCATION",
+      degree: "B.Sc. in Computer Science and Engineering",
+      school: "Varendra University",
+      period: "2018 \u2014 2023",
+    },
+    recommendation: {
+      label: "RECOMMENDATION",
+      name: "Al-Amin Islam",
+      role: "General Secretary, RURS",
+      quote: "I highly recommend Md. Roni Mahabub for his expertise and dedication as a Machine Learning Trainer. He has a strong understanding of machine learning concepts and an excellent ability to explain complex topics in a clear, structured, and practical manner.",
+      note: "View Roni\u2019s LinkedIn profile for his professional experience and recommendations.",
+      href: "https://www.linkedin.com/in/ronimahabub",
+      linkLabel: "View on LinkedIn \u2197",
+    },
+  },
+
   // Section 09: Our Solution
   solution: {
     eyebrow: ["09", "MY SOLUTION"],
