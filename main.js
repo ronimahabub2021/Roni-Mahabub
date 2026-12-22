@@ -199,28 +199,40 @@ var vstates=[].map.call(catsEl.querySelectorAll('.vcard'),function(card){var o={
 tabsEl.addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;e.preventDefault();
   scrollTo({top:document.getElementById('cat'+t.dataset.i).getBoundingClientRect().top+scrollY-150,behavior:'smooth'})});
 
-/* ---------- Section 05: Before & After ---------- */
+/* ---------- Section 05: Before & After (problem -> result, 5 demo projects) ---------- */
 var B=C.beforeAfter||{items:[]};
 $('#baN').textContent=B.eyebrow[0];$('#baT').textContent=B.eyebrow[1];addTitle($('#baTitle'),[B.title]);
-function mock(kind,after){
-  if(kind==='chat')return after?'<div class="m dark"><h4>Support inbox</h4><div class="bub">Where is my order?</div><div class="bub ai">Your order is on its way. Want the tracking details?</div><div class="st">AI AGENT \u00b7 REPLIED INSTANTLY</div></div>'
-    :'<div class="m light"><h4>Support inbox</h4><div class="bub">Where is my order?</div><div class="bub">Hello? Anyone there?</div><div class="st">NO REPLY YET</div></div>';
-  return after?'<div class="m dark"><h4>AI data analyst</h4><div class="bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:86%"></i><i style="height:70%"></i></div><div class="bub ai">Here is what changed, and why.</div><div class="st">CHARTS + SUMMARY \u00b7 ONE VIEW</div></div>'
-    :'<div class="m light"><h4>Raw data</h4>'+new Array(11).join('<div class="row"></div>')+'<div class="st">SPREADSHEET</div></div>';
+var baCopyEl=$('#baCopy');if(baCopyEl)baCopyEl.textContent=B.copy||'';
+var baTabsEl=$('#baTabs'),baPanelEl=$('#baPanel'),baCur=0;
+function baRender(){
+  var it=B.items[baCur]||{};
+  [].forEach.call(baTabsEl.children,function(b,i){
+    var on=i===baCur;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
+  });
+  baPanelEl.setAttribute('aria-label',it.title||'Project');
+  baPanelEl.innerHTML=
+    '<figure class="ba-shot"><img loading="lazy" decoding="async" src="'+esc(it.poster)+'" alt="'+esc(it.title)+' demo poster" width="1280" height="720">'+
+    '<span class="ba-demo">'+esc(B.label||'DEMO PROJECT')+'</span></figure>'+
+    '<div class="ba-body"><h3>'+esc(it.title)+'</h3>'+
+    '<div class="ba-cols">'+
+      '<div class="ba-col prob"><h4><i aria-hidden="true">\u2715</i> PROBLEM</h4><p>'+esc(it.problem)+'</p></div>'+
+      '<span class="ba-arrow" aria-hidden="true">\u2192</span>'+
+      '<div class="ba-col res"><h4><i aria-hidden="true">\u2713</i> RESULT</h4><p>'+esc(it.result)+'</p></div>'+
+    '</div>'+
+    '<p class="ba-tech">'+esc(it.tech||'')+'</p>'+
+    '<div class="ba-links">'+(it.demo?'<a href="'+esc(it.demo)+'" target="_blank" rel="noopener">Live Demo \u2197</a>':'')+
+    (it.github?'<a href="'+esc(it.github)+'" target="_blank" rel="noopener">GitHub Code \u2197</a>':'')+'</div></div>';
 }
-function setX(scr,p){scr.style.setProperty('--x',(clamp(p,.04,.96)*100)+'%')}
-function sweep(scr){var t0=performance.now();(function f(n){var t=clamp((n-t0)/2600,0,1);setX(scr,.5+.38*Math.sin(t*Math.PI*2));if(t<1)requestAnimationFrame(f)})(t0)}
-var phonesEl=$('#phones');
-phonesEl.innerHTML=B.items.map(function(it,i){
-  var bef=it.before?'<img loading="lazy" decoding="async" src="'+esc(it.before)+'" alt="Before">':mock(it.mock,false),aft=it.after?'<img loading="lazy" decoding="async" src="'+esc(it.after)+'" alt="After">':mock(it.mock,true);
-  return '<div class="phone" data-i="'+i+'"><i class="notch"></i><div class="scr"><div class="pane after">'+aft+'</div><div class="pane before">'+bef+'</div>'+
-    '<span class="tag b">BEFORE</span><span class="tag a">AFTER</span><div class="dv"><i class="knob">\u2039\u203a</i></div><button class="pp" type="button" aria-label="Play"></button></div></div>'}).join('');
-var baDone=false;
-[].forEach.call(phonesEl.querySelectorAll('.scr'),function(scr,i){var drag=false;
-  scr.addEventListener('pointerdown',function(e){if(e.target.closest('.pp'))return;drag=true;try{scr.setPointerCapture(e.pointerId)}catch(_){}var r=scr.getBoundingClientRect();setX(scr,(e.clientX-r.left)/r.width)});
-  scr.addEventListener('pointermove',function(e){if(!drag&&e.pointerType!=='mouse')return;var r=scr.getBoundingClientRect();setX(scr,(e.clientX-r.left)/r.width)});
-  scr.addEventListener('pointerup',function(){drag=false});
-  scr.querySelector('.pp').addEventListener('click',function(e){e.stopPropagation();var it=B.items[i];if(it.video||it.youtube)openModal({title:it.title||'Before & After',video:it.video,youtube:it.youtube});else sweep(scr)})});
+baTabsEl.innerHTML=B.items.map(function(it,i){
+  return '<button class="ba-tab" type="button" role="tab" data-i="'+i+'" aria-selected="'+(i===0)+'"><b>0'+(i+1)+'</b>'+esc(it.tab||it.title)+'</button>';
+}).join('');
+baTabsEl.addEventListener('click',function(e){var b=e.target.closest('.ba-tab');if(!b)return;baCur=+b.dataset.i;baRender()});
+baTabsEl.addEventListener('keydown',function(e){
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();
+  baCur=(baCur+(e.key==='ArrowRight'?1:-1)+B.items.length)%B.items.length;baRender();
+  baTabsEl.children[baCur].focus();
+});
+if(B.items.length)baRender();
 
 /* ---------- Section 06: Services ---------- */
 var V=C.services||{cards:[]};
@@ -360,7 +372,6 @@ function onScroll(){
   tabEls.forEach(function(t,i){t.classList.toggle('on',i===act)});
   var cur='';secs.forEach(function(s){if(s.getBoundingClientRect().top<vh*.35)cur=s.id});
   navLinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
-  if(!baDone&&phonesEl.getBoundingClientRect().top<vh*.75){baDone=true;[].forEach.call(phonesEl.querySelectorAll('.scr'),function(s,i){setTimeout(function(){sweep(s)},i*350)})}
 }
 var scrollQueued=false;addEventListener('scroll',function(){if(scrollQueued)return;scrollQueued=true;requestAnimationFrame(function(){scrollQueued=false;onScroll()})},{passive:true});addEventListener('resize',function(){tabTimes=false;onScroll()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){tabTimes=false;onScroll()});onScroll();

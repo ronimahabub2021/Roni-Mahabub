@@ -159,13 +159,53 @@ window.SITE = {
     ],
   },
 
-  // Section 05: Before & After. before/after e screenshot dile oi image use hobe, na dile built-in concept mock.
+  // Section 05: Before & After — 5 project-er problem -> result. Demo project, sample data; kono invented metric na.
   beforeAfter: {
     eyebrow: ["05", "BEFORE & AFTER"],
-    title: "Before & ~After",
+    title: "Problem \u2192 ~Result",
+    copy: "Five demo projects, shown honestly: the problem each one tackles and what the working demo does today. Demo/sample data throughout \u2014 no client metrics claimed.",
+    label: "DEMO PROJECT \u00b7 SAMPLE DATA",
     items: [
-      { mock: "chat", before: "", after: "", video: "" }, // E-commerce support agent
-      { mock: "data", before: "", after: "", video: "" }, // AI Data Analyst
+      {
+        tab: "Automation", title: "AI Business Automation Platform", poster: "assets/posters/project-1.webp",
+        problem: "Leads and orders arrive scattered across channels, with manual follow-up, no scoring and no record of what was sent or approved.",
+        result: "One intake flow: Bangla + English intent detection, BD phone validation, lead scoring, a human-approval queue and execution logs on a dashboard. Telegram/email senders stay safely \u201cnot configured\u201d until real credentials are added.",
+        tech: "n8n \u00b7 FastAPI \u00b7 Python",
+        demo: "https://ai-business-automation-platform-rmqc.onrender.com",
+        github: "https://github.com/ronimahabub2021/ai-business-automation-platform",
+      },
+      {
+        tab: "RAG", title: "Enterprise RAG Knowledge Assistant", poster: "assets/posters/project-2.webp",
+        problem: "Answers are buried inside PDFs and documents, and a plain chatbot can reply without showing where the answer came from.",
+        result: "Upload PDF/TXT/MD and ask questions: answers cite the source chunks, and when the documents do not contain the answer it honestly says so instead of guessing. Retrieval is local TF-IDF (lexical), not semantic embeddings.",
+        tech: "Python \u00b7 TF-IDF retrieval \u00b7 FastAPI",
+        demo: "https://enterprise-rag-knowledge-assistant-qxzh.onrender.com",
+        github: "https://github.com/ronimahabub2021/enterprise-rag-knowledge-assistant",
+      },
+      {
+        tab: "Support Agent", title: "ShopBD AI Support", poster: "assets/posters/project-5.webp",
+        problem: "The same order, tracking and refund questions repeat all day, and a scripted bot cannot hand over to a person when it should.",
+        result: "Grounded support chat over the shop\u2019s own business document, with orders, human handoff and an admin panel \u2014 a full-stack demo on sample shop data, not vector RAG.",
+        tech: "FastAPI \u00b7 React \u00b7 Gemini chat",
+        demo: "https://shopbd-frontend.onrender.com",
+        github: "https://github.com/ronimahabub2021/customer-support-agent",
+      },
+      {
+        tab: "Voice Agent", title: "Bangla AI Voice Agent", poster: "assets/posters/project-3.webp",
+        problem: "Typing long support questions is a barrier for many Bangla-speaking users, and most voice demos only work in English.",
+        result: "Talk in the browser in Bangla, Banglish or English: Web Speech recognition and speech replies with a FastAPI rule-based brain, on clearly labelled demo data.",
+        tech: "Web Speech STT/TTS \u00b7 FastAPI",
+        demo: "https://bangla-ai-voice-agent.onrender.com",
+        github: "https://github.com/ronimahabub2021/bangla-ai-voice-agent",
+      },
+      {
+        tab: "Data Analyst", title: "AI Business Data Analyst", poster: "assets/posters/project-4.webp",
+        problem: "A raw CSV or Excel file does not explain itself \u2014 KPIs, cleaning and charts take manual spreadsheet work every time.",
+        result: "Upload CSV/XLSX for a data profile, KPIs, charts, cleaning suggestions, plain-language answers, a caveated linear-regression forecast and a Markdown report \u2014 on labelled sample data.",
+        tech: "Python \u00b7 CSV/Excel \u00b7 Charts",
+        demo: "https://ai-business-data-analyst.onrender.com",
+        github: "https://github.com/ronimahabub2021/ai-business-data-analyst",
+      },
     ],
   },
 
