@@ -872,3 +872,27 @@ body.va-open .va-float,body.va-open .wa-float,body.va-open .scroll,body.va-open 
 .va-state-speaking .va-orb-avatar{background:none}
 .va-msg.va-loading p::after{content:'';animation:vaDots 1s steps(4) infinite}
 @keyframes vaDots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+
+/* va10 Muse-like animated avatar */
+.va-avatar{animation:vaBreathe 3.6s ease-in-out infinite;transform-origin:50% 60%;box-shadow:0 0 0 2px #ff8a3d66,0 4px 14px #0008;transition:transform .3s}
+.va-avatar:hover{transform:perspective(300px) rotateY(-10deg) rotateX(6deg) scale(1.08)}
+.va-avatar img{animation:vaBlink 5.2s ease-in-out infinite;transform-origin:50% 42%}
+.va-orb{transition:transform .35s}
+.va-orb:hover{transform:perspective(600px) rotateY(-7deg) rotateX(5deg) scale(1.03)}
+.va-orb-avatar{animation:vaBreathe 3.6s ease-in-out infinite!important;box-shadow:0 0 0 3px #ff8a3d88,0 0 55px #ff5a1455}
+.va-orb-avatar img{animation:vaBlink 5.2s ease-in-out infinite;transform-origin:50% 42%}
+.va-orb::before,.va-orb::after{content:'';position:absolute;inset:8px;border-radius:50%;border:2px solid #ff8a3d00;pointer-events:none}
+.va-state-listening .va-orb::before{border-color:#ff8a3d99;animation:vaRingPulse 1.8s ease-out infinite}
+.va-state-listening .va-orb-avatar{animation:vaListen 1.6s ease-in-out infinite!important}
+.va-state-speaking .va-orb-avatar{animation:vaSpeakBounce .55s ease-in-out infinite!important;box-shadow:0 0 0 3px #25d366aa,0 0 65px #25d36666}
+.va-state-speaking .va-orb::before{border-color:#25d366aa;animation:vaRingPulse 1.1s ease-out infinite}
+.va-state-speaking .va-orb::after{border-color:#25d36677;animation:vaRingPulse 1.1s ease-out .38s infinite}
+.va-state-thinking .va-orb-ring{border:3px dashed #ffb46b;border-top-color:#fff;animation:va-spin .9s linear infinite}
+.va-state-thinking .va-orb-avatar{animation:vaThink 1.4s ease-in-out infinite!important}
+@keyframes vaBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.035)}}
+@keyframes vaBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.965)}}
+@keyframes vaListen{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes vaSpeakBounce{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-6px) scale(1.045)}70%{transform:translateY(2px) scale(.995)}}
+@keyframes vaThink{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.03)}}
+@keyframes vaRingPulse{0%{transform:scale(.86);opacity:.95}100%{transform:scale(1.22);opacity:0}}
+@media(prefers-reduced-motion:reduce){.va-avatar,.va-avatar img,.va-orb-avatar,.va-orb-avatar img,.va-orb::before,.va-orb::after{animation:none!important}.va-avatar:hover,.va-orb:hover{transform:none}}
