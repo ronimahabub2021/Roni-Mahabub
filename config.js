@@ -13,7 +13,7 @@ window.SITE = {
     "300+ students trained as an AI Trainer",
   ],
   exploreLink: { text: "Explore Projects", href: "#work" },
-  navCta: { text: "Let\u2019s Work Together", href: "#contact" },
+  navCta: { text: "Start a Project", href: "#contact" },
   nav: [
     ["Work", "#work"],
     ["Services", "#services"],
@@ -184,11 +184,14 @@ window.SITE = {
   services: {
     eyebrow: ["06", "SERVICES"],
     title: ["What I ~do best"],
-    copy: "Open to AI Automation Engineer / AI Engineer roles and automation projects — remote or Bangladesh-based. From agentic AI systems to hands-on training, I build and teach intelligent solutions that automate real work.",
+    copy: "Pick a starting point below — every package is scoped and quoted after a short brief, so you only pay for what your project actually needs. Open to automation projects and AI Engineer / AI Automation Engineer roles, remote or Bangladesh-based.",
     cards: [
       {
         icon: "</>",
         title: "Agentic AI Systems",
+        package: "PACKAGE 01 \u00b7 BUILD",
+        bestFor: "Best for: support, research or voice agents grounded in your own business knowledge.",
+        cta: "Start with an agent",
         desc: "Custom agents for support, research and voice — grounded in your business knowledge, with human handoff where it matters.",
         deliverables: ["Working agent with live demo", "Backend API + admin/handoff flow", "Setup guide for your team"],
         process: "Brief → prototype → staged review → handover",
@@ -203,6 +206,9 @@ window.SITE = {
       {
         icon: "\u2709",
         title: "Chatbots & Automation",
+        package: "PACKAGE 02 \u00b7 AUTOMATE",
+        bestFor: "Best for: repetitive support, lead and order tasks you want handled automatically.",
+        cta: "Automate my workflow",
         desc: "Chatbots and n8n workflows that handle repetitive support, lead and order tasks — tested before they go live.",
         deliverables: ["Chatbot / n8n workflow build", "Integration with your tools", "Testing + go-live support"],
         process: "Brief → workflow map → build → test → launch",
@@ -217,6 +223,9 @@ window.SITE = {
       {
         icon: "\u2726",
         title: "AI Training",
+        package: "PACKAGE 03 \u00b7 TRAIN",
+        bestFor: "Best for: students and teams who need practical, hands-on AI skills.",
+        cta: "Book training",
         desc: "Hands-on AI, data science and automation training for students and teams — practical, project-based sessions.",
         deliverables: ["Structured class sessions", "Hands-on practice materials", "Project guidance + Q&A"],
         process: "Needs discussion → session plan → classes → feedback",
@@ -228,6 +237,20 @@ window.SITE = {
           ["300+ Students", "#about"],
         ],
       },
+    ],
+    trust: [
+      ["5", "live AI demos you can open now", "#work"],
+      ["4", "LinkedIn recommendations", "#about"],
+      ["3", "real student feedback screenshots", "#feedback"],
+      ["300+", "students trained", "#about"],
+      ["GitHub", "source code for every demo", "https://github.com/ronimahabub2021"],
+    ],
+    processTitle: "How we work together",
+    process: [
+      ["01", "Short brief", "Send the problem on WhatsApp or email — no long form, no obligation."],
+      ["02", "Scope & quote", "We agree deliverables, timeline and price in writing before any build starts."],
+      ["03", "Build in stages", "You review a working version early and give feedback while it is easy to change."],
+      ["04", "Handover", "Setup guide, walkthrough and agreed go-live support so your team can run it."],
     ],
   },
   feedback: {
@@ -360,12 +383,33 @@ window.SITE = {
         q: "Are you available for new work?",
         a: "I am open to AI Automation Engineer / AI Engineer roles and automation projects. Send a short brief and I will reply with next steps.",
       },
+      {
+        q: "Can you guarantee results or sales?",
+        a: "No honest builder can guarantee sales. What I can commit to is a working system you review in stages, with demo/sample data clearly labelled and limits stated up front — judge it by the live demos before you hire me.",
+      },
+      {
+        q: "I already use other tools. Can you integrate with them?",
+        a: "Usually, yes — tell me which tools you use in the brief. I check the integration options first and only quote for what is actually possible, instead of promising everything.",
+      },
+      {
+        q: "Who owns the code, data and API keys?",
+        a: "Ownership, handover files and where API keys live are agreed in writing before the build starts. Keys go into your own accounts or server settings — never shared in chat.",
+      },
+      {
+        q: "What support do I get after launch?",
+        a: "Every package includes a setup guide and walkthrough. Ongoing support or changes after launch are scoped and quoted separately, so there are no surprise costs.",
+      },
+      {
+        q: "My budget is small. Where do I start?",
+        a: "Start with one workflow or one agent instead of a big system. Send a short brief and I will suggest the smallest useful first step and quote only that.",
+      },
     ],
   },
   contact: {
     eyebrow: ["11", "CONTACT"],
     title: ["Let\u2019s", "~Talk"],
     bookLabel: "Start a project conversation",
+    bookCallLabel: "Book a short intro call", // Calendly link bookUrl-e bosale button shekhane jabe; khali thakle WhatsApp/email
     bookUrl: "", // calendar link (Calendly etc.). Khali thakle email khule
     emailLabel: "Prefer to Email?",
     email: "ronimahabub2021@gmail.com",
@@ -378,6 +422,10 @@ window.SITE = {
     ],
     tagline: "Building intelligent systems. Automating the future.",
     copyright: "\u00a9 2026 Md. Roni Mahabub",
+  },
+  analytics: {
+    gaMeasurementId: "", // Google Analytics ID (G-XXXX) bosalei load hobe; khali = kono tracking nai
+    plausibleDomain: "", // Plausible domain bosale load hobe; khali = off
   },
   alt: "Md. Roni Mahabub, AI Engineer",
 };

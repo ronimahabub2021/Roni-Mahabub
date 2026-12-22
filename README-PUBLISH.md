@@ -54,3 +54,10 @@ Do **not** upload secrets or `.env` files — this is a static site, none are ne
   and CVs — consistent name/title everywhere.
 - Share each project demo on LinkedIn with a link back to the portfolio.
 - Keep demo/sample data labelled; never add fake stats, clients, or testimonials.
+
+## Selling setup (optional, khali thakle site ekhon-i kaj kore)
+- **Calendly / booking link:** `config.js` → `contact.bookUrl` e link bosale "Book a short intro call" + project conversation button shekhane jabe. Khali thakle WhatsApp/email diye booking hobe.
+- **Google Analytics:** `config.js` → `analytics.gaMeasurementId` e `G-XXXX` bosalei load hobe (CTA click event soho). Khali = kono tracking nai.
+- **Plausible:** `analytics.plausibleDomain` e domain bosale load hobe. Khali = off.
+- **Lead form:** backend lage na — form WhatsApp / Gmail / mail app e brief sajiye khule dey; visitor nije send chaple tobei jay.
+- **Pricing:** site-e dam lekha nai (contact-for-pricing). Dam bosate chaile `config.js` services card-er `pricing` line bodlao.

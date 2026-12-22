@@ -222,13 +222,21 @@ if(B.items.length)baRender();
 /* ---------- Section 06: Services ---------- */
 var V=C.services||{cards:[]};
 $('#svN').textContent=V.eyebrow[0];$('#svT').textContent=V.eyebrow[1];addTitle($('#svTitle'),V.title);$('#svCopy').textContent=V.copy;
-$('#svGrid').innerHTML=V.cards.map(function(c,i){return '<article class="scard"><div class="shead"><span class="sico">'+esc(c.icon)+'</span><small class="sn">#'+(i+1)+'</small></div><h3>'+esc(c.title)+'</h3>'+
+$('#svGrid').innerHTML=V.cards.map(function(c,i){return '<article class="scard"><div class="shead"><span class="sico">'+esc(c.icon)+'</span><small class="sn">'+esc(c.package||('#'+(i+1)))+'</small></div><h3>'+esc(c.title)+'</h3>'+
+  (c.bestFor?'<p class="sbest">'+esc(c.bestFor)+'</p>':'')+
   (c.desc?'<p class="sdesc">'+esc(c.desc)+'</p>':'')+
   (c.deliverables?'<div class="sblock"><h4>Deliverables</h4><ul>'+c.deliverables.map(function(d){return '<li>'+esc(d)+'</li>'}).join('')+'</ul></div>':'')+
   (c.process?'<div class="sblock"><h4>Process</h4><p>'+esc(c.process)+'</p></div>':'')+
   (c.timeline?'<div class="sblock"><h4>Timeline</h4><p>'+esc(c.timeline)+'</p></div>':'')+
   (c.pricing?'<p class="sprice">'+esc(c.pricing)+' <a href="#contact">Ask on WhatsApp / Email \u2197</a></p>':'')+
-  '<div class="schips">'+c.chips.map(function(ch){var ext=/^https?:/.test(ch[1]);return '<a href="'+esc(ch[1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(ch[0])+' <u>\u2197</u></a>'}).join('')+'</div></article>'}).join('');
+  '<div class="schips">'+c.chips.map(function(ch){var ext=/^https?:/.test(ch[1]);return '<a href="'+esc(ch[1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(ch[0])+' <u>\u2197</u></a>'}).join('')+'</div>'+
+  '<a class="scard-cta" href="#contact" data-service="'+esc(c.title)+'" data-track="package_cta">'+esc(c.cta||'Start a project')+' \u2197</a></article>'}).join('');
+var trustEl=$('#trustStrip');
+if(trustEl&&V.trust)trustEl.innerHTML='<p class="trust-label">PROOF YOU CAN CHECK</p><div class="trust-row">'+V.trust.map(function(x){
+  var ext=/^https?:/.test(x[2]);return '<a href="'+esc(x[2])+'"'+(ext?' target="_blank" rel="noopener"':'')+'><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></a>'}).join('')+'</div>';
+var procEl=$('#processBox');
+if(procEl&&V.process)procEl.innerHTML='<h3>'+esc(V.processTitle||'How we work together')+'</h3><ol class="process-row">'+V.process.map(function(s){
+  return '<li><b>'+esc(s[0])+'</b><h4>'+esc(s[1])+'</h4><p>'+esc(s[2])+'</p></li>'}).join('')+'</ol>';
 /* ---------- Section 07: Feedback (3D coverflow, drag kore ghorano jay) ---------- */
 var F=C.feedback||{items:[]};
 $('#fbN').textContent=F.eyebrow[0];$('#fbT').textContent=F.eyebrow[1];addTitle($('#fbTitle'),F.title);$('#fbCopy').textContent=F.copy;
@@ -321,13 +329,49 @@ copyBtn.addEventListener('click',function(){
   function fallback(){var ta=document.createElement('textarea');ta.value=T.email;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){em.textContent=T.email}ta.remove()}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(T.email).then(done,fallback);else fallback();
 });
-var mW=$('#mWhats'),mG=$('#mGmail');if(mG)mG.href=gmailUrl('Project conversation');
+var mW=$('#mWhats');
 if(mW){if(waHref)mW.href=waHref;else mW.style.display='none'}
 $('#ctChips').innerHTML=T.topics.map(function(t){return '<a href="'+gmailUrl(t)+'" target="_blank" rel="noopener">'+esc(t)+'</a>'}).join('');
 var GH='<svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>';
 var ICONS={GitHub:GH,LinkedIn:'in',Kaggle:'k'};
 $('#ctSoc').innerHTML=C.social.map(function(s){return '<a href="'+esc(s.href)+'" target="_blank" rel="noopener" data-n="'+esc(s.name)+'" aria-label="'+esc(s.name)+'">'+(ICONS[s.name]||esc(s.label))+'</a>'}).join('');
 $('#ftTag').textContent=T.tagline;$('#ftCopy').textContent=T.copyright;
+/* ---------- Booking + lead form (WhatsApp / Gmail / mailto; nothing auto-sends) ---------- */
+var callEl=$('#ctCall');
+if(callEl){callEl.querySelector('span').textContent=T.bookCallLabel||'Book a short intro call';
+  callEl.href=T.bookUrl||(waNum?'https://wa.me/'+waNum+'?text='+encodeURIComponent('Hello Roni, I want to book a short intro call about a project. Please share a time that works for you.'):gmailUrl('Book a short intro call'));}
+var leadForm=$('#leadForm');
+if(leadForm){
+  var leadStatus=$('#leadStatus'),sendVia='whatsapp';
+  leadForm.addEventListener('click',function(e){var b=e.target.closest('[data-send]');if(b)sendVia=b.dataset.send});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-service]');if(!a)return;
+    var sel=$('#leadService');if(sel)sel.value=a.dataset.service;});
+  leadForm.addEventListener('submit',function(e){e.preventDefault();
+    var fd=new FormData(leadForm),name=String(fd.get('name')||'').trim(),reply=String(fd.get('reply')||'').trim(),
+        service=String(fd.get('service')||''),timeline=String(fd.get('timeline')||''),msg=String(fd.get('message')||'').trim();
+    if(!name||!reply||!msg){leadStatus.textContent='Please add your name, a reply contact, and a short description — then send.';return}
+    var body='Hello Roni,\n\nName: '+name+'\nReply to: '+reply+'\nI need: '+service+'\nTimeline: '+timeline+'\n\nProject details:\n'+msg;
+    leadStatus.textContent='Opening '+(sendVia==='whatsapp'?'WhatsApp':sendVia==='gmail'?'Gmail':'your mail app')+' with your brief filled in — press send there to finish.';
+    if(sendVia==='whatsapp'&&waNum)window.open('https://wa.me/'+waNum+'?text='+encodeURIComponent(body),'_blank','noopener');
+    else if(sendVia==='gmail')window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(T.email)+'&su='+encodeURIComponent('Project brief: '+service)+'&body='+encodeURIComponent(body),'_blank','noopener');
+    else location.href=mail+'?subject='+encodeURIComponent('Project brief: '+service)+'&body='+encodeURIComponent(body);
+  });
+}
+/* Sticky mobile CTA: contact section-e gele hide (overlap na) */
+var stickyCta=$('.mobile-cta'),contactSec=$('#contact');
+if(stickyCta&&contactSec&&'IntersectionObserver' in window)
+  new IntersectionObserver(function(en){stickyCta.classList.toggle('hide',en[0].isIntersecting)},{threshold:.12}).observe(contactSec);
+/* ---------- Analytics placeholder: config-e ID na dile kichui load hoy na ---------- */
+var AN=C.analytics||{};
+if(AN.gaMeasurementId){var gs=document.createElement('script');gs.async=true;
+  gs.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(AN.gaMeasurementId);document.head.appendChild(gs);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());gtag('config',AN.gaMeasurementId);}
+if(AN.plausibleDomain){var ps=document.createElement('script');ps.defer=true;ps.dataset.domain=AN.plausibleDomain;
+  ps.src='https://plausible.io/js/script.js';document.head.appendChild(ps);}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-track]');if(!a)return;
+  if(window.gtag)gtag('event','cta_click',{cta:a.dataset.track});
+  if(window.plausible)plausible('CTA Click',{props:{cta:a.dataset.track}});});
 $('.foot .brand').addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
 /* ---------- Scroll: nav timecode, progress ring, title reveals, counters, work tabs, scrollspy ---------- */
 var sbtn=$('#scrollBtn'),sbar=$('#sbar'),secs=[].slice.call(document.querySelectorAll('[data-sec]')),
