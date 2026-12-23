@@ -303,6 +303,7 @@ window.SITE = {
       { role: "Instructor", org: "ICT Division", period: "Jan 2024 \u2014 May 2024" },
       { role: "AI Engineer & Instructor", org: "Core Campus", period: "Jan 2023 \u2014 Dec 2023" },
       { role: "Machine Learning Engineer", org: "Freelance", period: "Jul 2022 \u2014 Oct 2023" },
+      { role: "Junior Python Developer", org: "MateRoyal IT", period: "Jan 2019 \u2014 Jun 2022" },
     ],
     education: {
       label: "EDUCATION",
