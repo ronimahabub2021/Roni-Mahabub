@@ -1,5 +1,7 @@
-/* snow.js — interactive snowfall: move to catch flakes in cupped hands,
-   watch the pile grow, then click/tap to drop it onto the ground pile.
+/* snow.js - Claude-style snowfall.
+   Warm ivory flakes and clay starbursts drift over a soft cream drift,
+   in the spirit of Claude: quiet, warm, and unhurried.
+   Move to stir the air, click or tap for a small burst of sparks.
    The on/off toggle and reduced-motion preference are respected. */
 (() => {
   'use strict';
@@ -8,9 +10,12 @@
   window.__snowToggleInstalled = true;
 
   const STORAGE_KEY = 'snow-enabled';
-  const COLUMN_WIDTH = 8;
-  const MAX_CAUGHT = 120;
-  const MAX_GROUND_HEIGHT = 52;
+  const IVORY = '250, 249, 245';
+  const SAND = '232, 224, 208';
+  const CLAY = '217, 119, 87';
+  const CHARCOAL = '#141413';
+  const COLUMN_WIDTH = 10;
+  const MAX_GROUND_HEIGHT = 34;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let stored = null;
@@ -23,21 +28,12 @@
   let enabled = stored === null ? !prefersReducedMotion : stored === 'true';
   let animationFrame = null;
   let flakes = [];
-  let caught = [];
+  let sparks = [];
   let ground = [];
   let width = 0;
   let height = 0;
   let lastTime = 0;
-
-  const hand = {
-    x: -999,
-    y: -999,
-    velocityX: 0,
-    velocityY: 0,
-    tilt: 0,
-    active: false,
-    lastSeen: 0
-  };
+  const pointer = { x: -999, y: -999, active: false };
 
   const canvas = document.createElement('canvas');
   canvas.id = 'snow-canvas';
@@ -59,31 +55,34 @@
     left: '16px',
     bottom: '16px',
     zIndex: '9999',
-    padding: '8px 14px',
-    border: '1px solid rgba(255, 255, 255, 0.35)',
+    padding: '9px 16px',
+    border: '1px solid rgba(20, 20, 19, 0.14)',
     borderRadius: '999px',
-    background: 'rgba(10, 18, 32, 0.82)',
-    color: '#ffffff',
-    font: '600 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif',
+    background: '#faf9f5',
+    color: CHARCOAL,
+    font: '500 14px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+    letterSpacing: '0.01em',
     cursor: 'pointer',
-    backdropFilter: 'blur(6px)'
+    boxShadow: '0 6px 24px rgba(20, 20, 19, 0.28)',
+    transition: 'transform 160ms ease, box-shadow 160ms ease'
   });
 
   const hint = document.createElement('div');
   hint.id = 'snow-hint';
   hint.setAttribute('aria-hidden', 'true');
+  hint.textContent = 'A quiet snowfall - move gently, click for a sparkle';
   Object.assign(hint.style, {
     position: 'fixed',
-    left: '152px',
+    left: '148px',
     bottom: '16px',
     zIndex: '9999',
     maxWidth: 'calc(100vw - 32px)',
-    padding: '8px 12px',
-    border: '1px solid rgba(255, 255, 255, 0.25)',
+    padding: '9px 14px',
+    border: '1px solid rgba(250, 249, 245, 0.22)',
     borderRadius: '999px',
-    background: 'rgba(10, 18, 32, 0.62)',
-    color: '#ffffff',
-    font: '500 13px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif',
+    background: 'rgba(20, 20, 19, 0.72)',
+    color: '#f0eee6',
+    font: 'italic 500 13.5px/1.2 Georgia, "Times New Roman", serif',
     pointerEvents: 'none',
     backdropFilter: 'blur(6px)',
     whiteSpace: 'nowrap',
@@ -98,14 +97,6 @@
     return Math.max(minimum, Math.min(maximum, value));
   }
 
-  function pileHeight() {
-    return caught.length ? Math.min(34, 5 + caught.length * 0.32) : 0;
-  }
-
-  function pileHalfWidth() {
-    return Math.min(54, 28 + caught.length * 0.24);
-  }
-
   function groundIndex(x) {
     return clamp(Math.floor(x / COLUMN_WIDTH), 0, Math.max(0, ground.length - 1));
   }
@@ -117,7 +108,7 @@
   function addToGround(x, amount) {
     if (!ground.length) return;
     const center = groundIndex(x);
-    const weights = [0.22, 0.58, 1, 0.58, 0.22];
+    const weights = [0.25, 0.6, 1, 0.6, 0.25];
     for (let offset = -2; offset <= 2; offset += 1) {
       const index = center + offset;
       if (index >= 0 && index < ground.length) {
@@ -127,48 +118,37 @@
   }
 
   function makeFlake(initial) {
+    const depth = Math.random();
+    const sparkle = Math.random() < 0.12;
     return {
       x: Math.random() * width,
-      y: initial ? Math.random() * height : -8 - Math.random() * 32,
-      radius: 1 + Math.random() * 2.7,
-      speed: 36 + Math.random() * 82,
-      drift: Math.random() * Math.PI * 2,
-      driftSpeed: 0.45 + Math.random() * 1.05,
-      opacity: 0.45 + Math.random() * 0.55,
-      velocityX: 0,
-      velocityY: 0,
-      falling: false
+      y: initial ? Math.random() * height : -10 - Math.random() * 36,
+      depth: depth,
+      radius: sparkle ? 3.2 + depth * 3.4 : 0.8 + depth * 2.4,
+      speed: 16 + depth * 52,
+      phase: Math.random() * Math.PI * 2,
+      sway: 8 + Math.random() * 18,
+      opacity: 0.35 + depth * 0.6,
+      sparkle: sparkle,
+      rotation: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 0.7,
+      pushX: 0,
+      pushY: 0
     };
   }
 
-  function resetFlake(flake) {
-    Object.assign(flake, makeFlake(false));
-  }
-
   function makeFlakes() {
-    const count = Math.min(150, Math.max(60, Math.floor(width / 9)));
+    const count = clamp(Math.floor((width * height) / 15000), 70, 160);
     flakes = Array.from({ length: count }, () => makeFlake(true));
   }
 
   function layoutHint() {
     if (width < 640) {
       hint.style.left = '16px';
-      hint.style.bottom = '62px';
+      hint.style.bottom = '64px';
     } else {
-      hint.style.left = '152px';
+      hint.style.left = '148px';
       hint.style.bottom = '16px';
-    }
-  }
-
-  function updateHint() {
-    hint.style.display = enabled ? 'block' : 'none';
-    if (!enabled) return;
-    if (caught.length >= MAX_CAUGHT) {
-      hint.textContent = '\uD83E\uDD32 Pile full (' + caught.length + ') \u2014 click to drop it';
-    } else if (caught.length) {
-      hint.textContent = '\uD83E\uDD32 Caught ' + caught.length + ' \u2014 click to drop the pile';
-    } else {
-      hint.textContent = '\uD83E\uDD32 Move to catch snow in your hands';
     }
   }
 
@@ -180,7 +160,6 @@
     canvas.width = Math.floor(width * ratio);
     canvas.height = Math.floor(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
     const columns = Math.ceil(width / COLUMN_WIDTH) + 1;
     ground = new Array(columns).fill(0);
     if (oldGround.length) {
@@ -189,200 +168,157 @@
         ground[index] = oldGround[oldIndex] || 0;
       }
     }
-    if (!flakes.length) makeFlakes();
+    makeFlakes();
     layoutHint();
   }
 
-  function catchFlake(flake) {
-    caught.push({
-      offset: clamp((flake.x - hand.x) / 48, -1, 1),
-      depth: Math.random(),
-      radius: flake.radius,
-      opacity: flake.opacity
-    });
-    updateHint();
-  }
-
-  function dropPile() {
-    if (!caught.length) return;
-    const halfWidth = pileHalfWidth();
-    const moundHeight = pileHeight();
-    for (const snow of caught) {
-      flakes.push({
-        x: hand.x + snow.offset * halfWidth * 0.9,
-        y: hand.y - moundHeight * (1 - Math.abs(snow.offset)) * 0.7,
-        radius: snow.radius,
-        speed: 0,
-        drift: Math.random() * Math.PI * 2,
-        driftSpeed: 0.5,
-        opacity: snow.opacity,
-        velocityX: snow.offset * 62 + (Math.random() - 0.5) * 34,
-        velocityY: 24 + Math.random() * 46,
-        falling: true
-      });
+  function drawStarburst(x, y, radius, rotation, color, alpha) {
+    context.save();
+    context.translate(x, y);
+    context.rotate(rotation);
+    context.globalAlpha = alpha;
+    context.strokeStyle = color;
+    context.lineCap = 'round';
+    context.lineWidth = Math.max(1, radius * 0.3);
+    context.beginPath();
+    for (let ray = 0; ray < 8; ray += 1) {
+      const angle = (ray / 8) * Math.PI * 2;
+      const inner = radius * 0.18;
+      const outer = radius * (ray % 2 === 0 ? 1 : 0.72);
+      context.moveTo(Math.cos(angle) * inner, Math.sin(angle) * inner);
+      context.lineTo(Math.cos(angle) * outer, Math.sin(angle) * outer);
     }
-    caught = [];
-    updateHint();
+    context.stroke();
+    context.restore();
   }
 
   function drawGround() {
     if (!ground.some((value) => value > 0.4)) return;
+    const gradient = context.createLinearGradient(0, height - MAX_GROUND_HEIGHT, 0, height);
+    gradient.addColorStop(0, 'rgba(' + IVORY + ', 0.92)');
+    gradient.addColorStop(1, 'rgba(' + SAND + ', 0.78)');
     context.beginPath();
     context.moveTo(0, height);
-    for (let index = 0; index < ground.length; index += 1) {
-      context.lineTo(index * COLUMN_WIDTH, height - ground[index]);
+    context.lineTo(0, height - ground[0]);
+    for (let index = 1; index < ground.length; index += 1) {
+      const x = index * COLUMN_WIDTH;
+      const y = height - ground[index];
+      const previousX = (index - 1) * COLUMN_WIDTH;
+      const previousY = height - ground[index - 1];
+      context.quadraticCurveTo(previousX, previousY, (previousX + x) / 2, (previousY + y) / 2);
     }
     context.lineTo(width, height);
     context.closePath();
-    context.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    context.fillStyle = gradient;
     context.fill();
-    context.strokeStyle = 'rgba(186, 220, 255, 0.85)';
-    context.lineWidth = 1.5;
-    context.stroke();
   }
 
-  function drawHand(now) {
-    if (!hand.active) return;
-    const idle = now - hand.lastSeen;
-    if (idle > 4000 && !caught.length) return;
-
-    const alpha = caught.length || idle < 3000 ? 1 : 1 - (idle - 3000) / 1000;
-    const targetTilt = clamp(hand.velocityX / 1100, -0.28, 0.28);
-    hand.tilt += (targetTilt - hand.tilt) * 0.12;
-
-    context.save();
-    context.globalAlpha = clamp(alpha, 0, 1);
-    context.translate(hand.x, hand.y + 18);
-    context.rotate(hand.tilt);
-    context.font = '54px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-    context.shadowColor = 'rgba(0, 0, 0, 0.35)';
-    context.shadowBlur = 8;
-    context.shadowOffsetY = 3;
-    context.fillText('\uD83E\uDD32', 0, 10);
-    context.shadowColor = 'transparent';
-    context.shadowBlur = 0;
-    context.shadowOffsetY = 0;
-
-    if (caught.length) {
-      const halfWidth = pileHalfWidth();
-      const moundHeight = pileHeight();
-      context.beginPath();
-      context.moveTo(-halfWidth, -10);
-      context.bezierCurveTo(
-        -halfWidth * 0.55, -10 - moundHeight,
-        halfWidth * 0.55, -10 - moundHeight,
-        halfWidth, -10
-      );
-      context.quadraticCurveTo(0, -1, -halfWidth, -10);
-      context.closePath();
-      context.fillStyle = 'rgba(255, 255, 255, 0.97)';
-      context.fill();
-      context.strokeStyle = 'rgba(186, 220, 255, 0.9)';
-      context.lineWidth = 1.25;
-      context.stroke();
-
-      context.fillStyle = '#ffffff';
-      for (const snow of caught) {
-        const x = snow.offset * halfWidth * 0.88;
-        const surface = (1 - snow.offset * snow.offset) * moundHeight;
-        const y = -10 - surface * (0.3 + snow.depth * 0.62);
-        context.globalAlpha = clamp(alpha, 0, 1) * snow.opacity;
-        context.beginPath();
-        context.arc(x, y, Math.max(1, snow.radius * 0.72), 0, Math.PI * 2);
-        context.fill();
-      }
+  function burst(x, y) {
+    for (let index = 0; index < 22; index += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const velocity = 40 + Math.random() * 150;
+      sparks.push({
+        x: x,
+        y: y,
+        velocityX: Math.cos(angle) * velocity,
+        velocityY: Math.sin(angle) * velocity - 40,
+        radius: 2.4 + Math.random() * 3.6,
+        rotation: Math.random() * Math.PI,
+        spin: (Math.random() - 0.5) * 4,
+        life: 1,
+        clay: Math.random() < 0.65
+      });
     }
-    context.restore();
-    context.globalAlpha = 1;
   }
 
   function draw(now) {
+    animationFrame = window.requestAnimationFrame(draw);
+    if (document.hidden) {
+      lastTime = now;
+      return;
+    }
     const delta = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
     lastTime = now;
     context.clearRect(0, 0, width, height);
 
-    const handIsFresh = hand.active && now - hand.lastSeen < 4000;
-    const catchY = hand.y + 2 - pileHeight() * 0.75;
-    const catchHalfWidth = Math.max(42, pileHalfWidth() + 8);
-    hand.velocityX *= Math.exp(-delta * 5);
-    hand.velocityY *= Math.exp(-delta * 5);
+    const gust = Math.sin(now * 0.00013) * 14 + Math.sin(now * 0.000041) * 9;
 
     for (let index = 0; index < ground.length; index += 1) {
-      ground[index] = Math.max(0, ground[index] - delta * 0.045);
+      ground[index] = Math.max(0, ground[index] - delta * 0.05);
     }
 
-    context.fillStyle = '#ffffff';
-    for (let index = flakes.length - 1; index >= 0; index -= 1) {
-      const flake = flakes[index];
-      const previousY = flake.y;
+    for (const flake of flakes) {
+      flake.phase += delta * (0.5 + flake.depth * 0.7);
+      flake.rotation += flake.spin * delta;
+      flake.pushX *= Math.exp(-delta * 2.4);
+      flake.pushY *= Math.exp(-delta * 2.4);
 
-      if (flake.falling) {
-        flake.velocityY += 540 * delta;
-        flake.x += flake.velocityX * delta;
-        flake.y += flake.velocityY * delta;
-      } else {
-        flake.drift += flake.driftSpeed * delta;
-        flake.x += Math.sin(flake.drift) * 17 * delta;
-        flake.y += flake.speed * delta;
-
-        if (handIsFresh) {
-          const dx = flake.x - hand.x;
-          const dy = flake.y - hand.y;
-          const distance = Math.hypot(dx, dy);
-          if (distance > 1 && distance < 125) {
-            const influence = 1 - distance / 125;
-            flake.x += hand.velocityX * delta * 0.2 * influence;
-            flake.x += (dx / distance) * 15 * delta * influence;
-            flake.y += hand.velocityY * delta * 0.045 * influence;
-          }
+      if (pointer.active) {
+        const dx = flake.x - pointer.x;
+        const dy = flake.y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        const radius = 115;
+        if (distance > 1 && distance < radius) {
+          const influence = 1 - distance / radius;
+          flake.pushX += ((dx / distance) * 130 - (dy / distance) * 55) * influence * delta;
+          flake.pushY += ((dy / distance) * 70 + (dx / distance) * 35) * influence * delta;
         }
       }
 
-      if (flake.x > width + flake.radius) flake.x = -flake.radius;
-      if (flake.x < -flake.radius) flake.x = width + flake.radius;
+      flake.x += (Math.sin(flake.phase) * flake.sway + gust * flake.depth + flake.pushX * 60) * delta;
+      flake.y += (flake.speed + flake.pushY * 60) * delta;
 
-      const caughtByHand = !flake.falling && handIsFresh &&
-        caught.length < MAX_CAUGHT &&
-        previousY <= catchY && flake.y >= catchY &&
-        Math.abs(flake.x - hand.x) <= catchHalfWidth;
-
-      if (caughtByHand) {
-        catchFlake(flake);
-        resetFlake(flake);
-        continue;
-      }
+      if (flake.x > width + 12) flake.x = -12;
+      if (flake.x < -12) flake.x = width + 12;
 
       if (flake.y >= height - groundHeightAt(flake.x) - flake.radius) {
-        addToGround(flake.x, flake.falling ? 1.05 : 0.5 + flake.radius * 0.24);
-        if (flake.falling) {
-          flakes.splice(index, 1);
-          continue;
-        }
-        resetFlake(flake);
+        addToGround(flake.x, 0.16 + flake.depth * 0.3);
+        Object.assign(flake, makeFlake(false));
         continue;
       }
 
-      context.globalAlpha = flake.opacity;
-      context.beginPath();
-      context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-      context.fill();
+      const twinkle = 0.82 + 0.18 * Math.sin(now * 0.002 + flake.phase * 3);
+      const alpha = clamp(flake.opacity * twinkle, 0, 1);
+      if (flake.sparkle) {
+        drawStarburst(flake.x, flake.y, flake.radius, flake.rotation,
+          'rgba(' + CLAY + ', 1)', alpha);
+      } else {
+        const tone = flake.depth > 0.55 ? IVORY : SAND;
+        context.globalAlpha = alpha;
+        context.fillStyle = 'rgba(' + tone + ', 1)';
+        context.beginPath();
+        context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+    context.globalAlpha = 1;
+
+    for (let index = sparks.length - 1; index >= 0; index -= 1) {
+      const spark = sparks[index];
+      spark.life -= delta * 0.9;
+      if (spark.life <= 0) {
+        sparks.splice(index, 1);
+        continue;
+      }
+      spark.velocityY += 150 * delta;
+      spark.velocityX *= Math.exp(-delta * 1.6);
+      spark.x += spark.velocityX * delta;
+      spark.y += spark.velocityY * delta;
+      spark.rotation += spark.spin * delta;
+      drawStarburst(spark.x, spark.y, spark.radius * spark.life, spark.rotation,
+        'rgba(' + (spark.clay ? CLAY : IVORY) + ', 1)', spark.life);
     }
 
-    context.globalAlpha = 1;
     drawGround();
-    drawHand(now);
-    animationFrame = window.requestAnimationFrame(draw);
   }
 
   function render() {
-    button.textContent = enabled ? '\u2744 Snow: On' : '\u2744 Snow: Off';
+    button.innerHTML = '<span style="color:#d97757" aria-hidden="true">\u2733</span> Snow: ' +
+      (enabled ? 'On' : 'Off');
     button.setAttribute('aria-pressed', String(enabled));
     button.setAttribute('aria-label', enabled ? 'Turn snow off' : 'Turn snow on');
     canvas.style.display = enabled ? 'block' : 'none';
-    updateHint();
-
+    hint.style.display = enabled ? 'block' : 'none';
     if (enabled && animationFrame === null) {
       lastTime = 0;
       animationFrame = window.requestAnimationFrame(draw);
@@ -394,29 +330,6 @@
     }
   }
 
-  function updateHand(event) {
-    if (!enabled) return;
-    const now = window.performance.now();
-    const nextX = event.clientX;
-    const nextY = event.clientY - (event.pointerType === 'touch' ? 76 : 0);
-    const elapsed = (now - hand.lastSeen) / 1000;
-
-    if (hand.active && elapsed > 0.008 && elapsed < 0.25) {
-      const instantX = clamp((nextX - hand.x) / elapsed, -1700, 1700);
-      const instantY = clamp((nextY - hand.y) / elapsed, -1700, 1700);
-      hand.velocityX = hand.velocityX * 0.55 + instantX * 0.45;
-      hand.velocityY = hand.velocityY * 0.55 + instantY * 0.45;
-    } else {
-      hand.velocityX = 0;
-      hand.velocityY = 0;
-    }
-
-    hand.x = nextX;
-    hand.y = nextY;
-    hand.active = true;
-    hand.lastSeen = now;
-  }
-
   button.addEventListener('click', () => {
     enabled = !enabled;
     try {
@@ -426,20 +339,34 @@
     }
     render();
   });
+  button.addEventListener('mouseenter', () => {
+    button.style.transform = 'translateY(-1px)';
+    button.style.boxShadow = '0 10px 28px rgba(217, 119, 87, 0.35)';
+  });
+  button.addEventListener('mouseleave', () => {
+    button.style.transform = '';
+    button.style.boxShadow = '0 6px 24px rgba(20, 20, 19, 0.28)';
+  });
 
-  window.addEventListener('pointermove', updateHand, { passive: true });
+  window.addEventListener('pointermove', (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.active = true;
+  }, { passive: true });
   window.addEventListener('pointerdown', (event) => {
-    updateHand(event);
-    if (!enabled || !caught.length) return;
+    if (!enabled) return;
     const target = event.target;
     if (target && target.closest &&
         target.closest('a, button, input, textarea, select, label, [role="button"]')) {
       return;
     }
-    dropPile();
+    burst(event.clientX, event.clientY);
   }, { passive: true });
   window.addEventListener('blur', () => {
-    hand.active = false;
+    pointer.active = false;
+  });
+  document.addEventListener('mouseleave', () => {
+    pointer.active = false;
   });
 
   function init() {
