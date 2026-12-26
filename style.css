@@ -89,3 +89,15 @@ section[id],[id]{scroll-margin-top:96px}
 }
 @media(max-width:640px){.hero-avail{margin-left:0;font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){.avail-dot{box-shadow:0 0 0 4px #2ee06f33}}
+/* Work 01-05: keep glass tabs and headers inside the viewport */
+.work .tabs{grid-template-columns:repeat(var(--n,5),minmax(0,1fr));max-width:100%;overflow:hidden}
+.work .tab{min-width:0;max-width:100%}
+.work .tab strong,.work .tab span{max-width:100%}
+.work .cat{max-width:100%;overflow:clip;scroll-margin-top:var(--work-offset,158px)}
+.work .chead{top:var(--work-offset,158px);max-width:100%}
+.work .chead>div{min-width:0}
+.work .chead h3,.work .vout,.work .vmeta p{overflow-wrap:anywhere}
+.work .cnt{max-width:100%;white-space:normal;text-align:center}
+.work .cgrid{grid-template-columns:minmax(0,1fr)}
+.work .cgrid>*,.work .vwrap,.work .vcard,.work .vmeta{min-width:0;max-width:100%}
+@media(max-width:640px){.work .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.work .chead{position:relative;top:auto;flex-wrap:wrap}.work .cnt{margin-left:0}}
