@@ -183,8 +183,8 @@ var vstates=[].map.call(catsEl.querySelectorAll('.vcard'),function(card){var o={
   card.addEventListener('mouseenter',function(){ring.classList.add('hide')});
   card.addEventListener('mouseleave',function(){o.tx=.5;o.ty=.5;ring.classList.remove('hide')});
   return o});
-tabsEl.addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;e.preventDefault();
-  scrollTo({top:document.getElementById('cat'+t.dataset.i).getBoundingClientRect().top+scrollY-150,behavior:'smooth'})});
+function workOffset(){var o=Math.ceil(tabsEl.getBoundingClientRect().height)+(innerWidth<=640?72:76);document.documentElement.style.setProperty('--work-offset',o+'px');return o}workOffset();addEventListener('resize',workOffset);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(workOffset);tabsEl.addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;e.preventDefault();
+  scrollTo({top:document.getElementById('cat'+t.dataset.i).getBoundingClientRect().top+scrollY-workOffset(),behavior:'smooth'})});
 /* ---------- Section 05: Before & After (problem -> result, 5 demo projects) ---------- */
 var B=C.beforeAfter||{items:[]};
 $('#baN').textContent=B.eyebrow[0];$('#baT').textContent=B.eyebrow[1];addTitle($('#baTitle'),[B.title]);
