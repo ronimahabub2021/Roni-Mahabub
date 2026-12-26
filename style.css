@@ -102,3 +102,4 @@ section[id],[id]{scroll-margin-top:96px}
 .work .cgrid>*,.work .vwrap,.work .vcard,.work .vmeta{min-width:0;max-width:100%}
 @media(max-width:640px){.work .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.work .chead{position:relative;top:auto;flex-wrap:wrap}.work .cnt{margin-left:0}}
 .work{overflow:clip}.work .tabs,.work .cat{overflow:visible}
+html{overflow-x:visible}body{overflow-x:clip}
