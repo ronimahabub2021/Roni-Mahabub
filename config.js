@@ -4,7 +4,7 @@
    ============================================================ */
 window.SITE = {
   brand: "RM", // logo text (dot auto-add hoy)
-  pageTitle: "Md. Roni Mahabub — AI Engineer | AI Automation Engineer",
+  pageTitle: "Md. Roni Mahabub | AI Automation Engineer in Bangladesh",
   giantWord: "AI ENGINEER", // pichoner boro word
   headlineHTML: '<span class="sr-only">Md. Roni Mahabub — AI Engineer and AI Automation Engineer in Bangladesh. </span>Building the future <em>with</em> AI.', // <em> = orange italic
   timeline: [
