@@ -1,4 +1,1 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ronimahabub2021.github.io/Roni-Mahabub/sitemap.xml
+User-agent: *Allow: /Sitemap: https://roni-mahabub-portfolio.vercel.app/sitemap.xml
