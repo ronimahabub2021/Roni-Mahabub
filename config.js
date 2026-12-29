@@ -36,7 +36,7 @@ window.SITE = {
   ],
   chips: [
     { title: "Agents", sub: "Tool-using, multi-step" },
-    { title: "LangGraph + FastAPI", sub: "Agent backends & APIs" },
+    { title: "Hybrid RAG", sub: "Retrieval + LLM evals" },
     { title: "Automation", sub: "n8n + FastAPI workflows" },
   ],
   images: {
@@ -279,7 +279,7 @@ window.SITE = {
     tools: [
       ["Py", "Python"],
       ["Fa", "FastAPI"],
-      ["Lg", "LangGraph"],
+      ["HR", "Hybrid RAG"], ["Ev", "LLM evals"],
       ["n8", "n8n"],
       ["Ge", "Gemini"],
       ["Gi", "Git"],
@@ -289,7 +289,7 @@ window.SITE = {
     chips: [
       "AI Automation Engineer",
       "300+ students trained",
-      "FastAPI \u00b7 LangGraph",
+      "FastAPI \u00b7 Hybrid RAG \u00b7 LLM evals",
     ],
     caption: "Md. Roni Mahabub",
   },
@@ -342,7 +342,7 @@ window.SITE = {
       { src: "assets/achievements/nsda-level-3.webp", alt: "Md. Roni Mahabub NSDA competent, Web Design and Development for Freelancing Level 3", caption: "NSDA Level 3 \u2014 Competent", sub: "Web Design & Development for Freelancing \u00b7 NSDA", href: "https://www.linkedin.com/posts/ronimahabub_nsda-certification-webdevelopment-share-7340512225830326272-fo3n/", linkLabel: "View on LinkedIn \u2197" },
     ],
     skillsLabel: "TOP SKILLS",
-    skills: ["Python", "FastAPI", "n8n", "LangGraph", "LLM Agents", "RAG", "Machine Learning", "Data Analysis"],
+    skills: ["Python", "FastAPI", "n8n", "Hybrid RAG", "LLM evals", "LLM Agents", "RAG", "Machine Learning", "Data Analysis"],
     href: "https://www.linkedin.com/in/ronimahabub",
   },
   solution: {
@@ -361,7 +361,7 @@ window.SITE = {
       "Agents that handle order tracking and product questions",
       "AI analysts that turn raw data into answers",
       "Chatbots grounded in your business knowledge",
-      "Tested backends with live demos (FastAPI + LangGraph)",
+      "Tested backends with live demos (FastAPI, hybrid RAG, LLM evals)",
       "Hands-on training for your team",
     ],
   },
@@ -372,7 +372,7 @@ window.SITE = {
     items: [
       {
         q: "What kind of AI projects do you build?",
-        a: "Agentic AI systems, customer-support agents, chatbots grounded in your business knowledge, research and voice agents, and data-analysis assistants, built with Python, FastAPI and LangGraph.",
+        a: "Agentic AI systems, customer-support agents, chatbots grounded in your business knowledge, research and voice agents, and data-analysis assistants, built with Python, FastAPI, hybrid RAG and LLM evals.",
       },
       {
         q: "Do you train teams and students?",

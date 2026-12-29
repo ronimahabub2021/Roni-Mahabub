@@ -2,17 +2,20 @@
 
 ![Portfolio banner](assets/banner.png)
 
-**Live site:** https://ronimahabub2021.github.io/Roni-Mahabub/
+**Live site:** https://roni-mahabub-portfolio.vercel.app/
 
 I build practical AI systems for businesses and learners: agentic AI, chatbots, workflow automation, and hands-on AI training. This repository contains my portfolio website — fast, mobile-friendly, and selling-ready, with live demos, service packages, real student feedback, and a short lead form.
 
 ## Start a project
 
-- **Live portfolio:** https://ronimahabub2021.github.io/Roni-Mahabub/
+- **Live portfolio:** https://roni-mahabub-portfolio.vercel.app/
 - **WhatsApp:** https://wa.me/8801601182828
 - **Email:** ronimahabub2021@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/ronimahabub
 - **GitHub:** https://github.com/ronimahabub2021
+- **CV (AI Engineer):** [Download PDF](assets/Roni-Mahabub-CV-TrackA-AI-Engineer.pdf)
+- **CV (AI Automation Engineer):** [Download PDF](assets/Roni-Mahabub-CV-TrackB-AI-Automation-Engineer.pdf)
+- **Location:** Dhaka, Bangladesh
 
 ## Services and packages
 
@@ -39,7 +42,7 @@ The portfolio includes five live project demos with video previews, including ag
 
 - HTML, CSS, and vanilla JavaScript — no build step
 - Optimized WebP images and poster frames for fast loading
-- GitHub Pages deployment via GitHub Actions
+- Vercel deployment from the main branch
 - SEO basics: meta/Open Graph tags, `robots.txt`, `sitemap.xml`, `manifest.json`
 - Voice-agent and chatbot UI components in the browser
 
