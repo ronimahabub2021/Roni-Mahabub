@@ -82,7 +82,8 @@ function openModal(p){
   var yid=p.youtube?String(p.youtube).replace(/^.*(?:v=|youtu\.be\/|embed\/)/,'').split(/[?&]/)[0]:'';
   var h=p.image?'<img class="vm-img" src="'+esc(p.image)+'" alt="'+esc(p.title||'Project')+' thumbnail">':p.video?'<video controls autoplay muted loop playsinline preload="metadata" src="'+esc(p.video)+'"'+(p.poster?' poster="'+esc(p.poster)+'"':'')+'></video>':yid?'<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px" src="https://www.youtube.com/embed/'+esc(yid)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>':p.poster?'<img class="vm-img" width="1280" height="720" decoding="async" src="'+esc(p.poster)+'" alt="'+esc(p.title||'Project')+' thumbnail">':'<div class="vm-empty">OPEN GITHUB / LIVE DEMO BELOW</div>';
   h+='<h3>'+esc(p.title)+'</h3><p>'+esc(p.desc||'Details coming soon.')+'</p><div class="vm-links">'+
-    (p.github?'<a href="'+esc(p.github)+'" target="_blank" rel="noopener">GitHub</a>':'')+(p.demo?'<a href="'+esc(p.demo)+'" target="_blank" rel="noopener">Live demo</a>':'')+'</div>';
+    (p.github?'<a href="'+esc(p.github)+'" target="_blank" rel="noopener">GitHub</a>':'')+(p.demo?'<a href="'+esc(p.demo)+'" target="_blank" rel="noopener">Live demo</a>':'')+'</div>'+
+    (p.demo?'<p class="vm-note">Live demo runs on a free server — first load may take ~30 seconds to wake up.</p>':'');
   $('#vmBody').innerHTML=h;if(vm.showModal)vm.showModal();else vm.setAttribute('open','')}
 spin.addEventListener('click',function(e){var c=e.target.closest('.card');if(c&&P[+c.dataset.i])openModal(P[+c.dataset.i])});
 spin.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var c=e.target.closest('.card');
