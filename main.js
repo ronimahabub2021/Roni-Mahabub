@@ -28,10 +28,19 @@ var frame=$('#hero'),word=$('#word'),photo=$('#photo'),chips=[].slice.call(docum
     apple=$('#apple'),robotImg=$('#robotImg'),robotSvg=$('#robotSvg'),vm=$('#vm');
 var fine=matchMedia('(pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- Photo: cutout > photo > fallback ---------- */
-var srcs=[[C.images.cutout,true],[C.images.photo,false],[C.images.fallback,false]];
-(function next(i){if(i>=srcs.length)return;if(!srcs[i][0]){next(i+1);return}var t=new Image();
-  t.onload=function(){if(!photo.getAttribute('srcset')||srcs[i][1])photo.src=srcs[i][0];if(srcs[i][1])photo.classList.add('cut')};
-  t.onerror=function(){next(i+1)};t.src=srcs[i][0]})(0);
+if(C.images.cutout){var ct=new Image();
+  ct.onload=function(){photo.src=C.images.cutout;photo.classList.add('cut')};
+  ct.src=C.images.cutout}
+else if(photo.getAttribute('srcset')){
+  /* Responsive hero already loads exactly one variant via srcset/preload.
+     Do NOT probe C.images.photo here: that downloaded the full-size file
+     on top of the 800w variant on mobile. JPG fallback only on error. */
+  photo.addEventListener('error',function h(){photo.removeEventListener('error',h);
+    if(C.images.fallback){photo.removeAttribute('srcset');photo.src=C.images.fallback}})}
+else{var srcs=[[C.images.photo,false],[C.images.fallback,false]];
+  (function next(i){if(i>=srcs.length)return;if(!srcs[i][0]){next(i+1);return}var t=new Image();
+    t.onload=function(){photo.src=srcs[i][0]};
+    t.onerror=function(){next(i+1)};t.src=srcs[i][0]})(0)}
 if(C.images.robot&&fine){var loadRobot=function(){var rt=new Image();rt.onload=function(){robotImg.src=C.images.robot;robotImg.hidden=false;robotSvg.style.display='none'};rt.src=C.images.robot};if('requestIdleCallback' in window)requestIdleCallback(loadRobot,{timeout:2500});else setTimeout(loadRobot,1200)}
 /* ---------- Boro word frame-er bhitore fit ---------- */
 function fit(){word.style.fontSize='100px';var w=word.offsetWidth||1;

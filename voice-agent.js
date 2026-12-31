@@ -186,11 +186,8 @@
     return 'https://roni-voice-llm-backend.onrender.com/tts';
   }
   var ttsCache = {};
-  function prewarm() {
-    if (!window.fetch) return;
-    try { fetch(backendBase() + '/', { cache: 'no-store' }).catch(function () {}); } catch (e) {}
-    prefetchGreeting();
-  }
+  /* Called only after the visitor opens the assistant (togglePanel) —
+     never on page load. speak() reuses this cached greeting blob. */
   function prefetchGreeting() {
     if (!window.fetch || muted) return;
     var key = GREET[lang] + '|' + lang;
@@ -703,10 +700,9 @@
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && opened) togglePanel(); });
     setLang('en', false);
     updateLoopBtn();
-    /* Prewarm backend + greeting audio so first reply feels instant */
-    if (window.requestIdleCallback) requestIdleCallback(prewarm, { timeout: 2500 }); else setTimeout(prewarm, 1200);
-    btn.addEventListener('pointerenter', prewarm, { once: true });
-    btn.addEventListener('focus', prewarm, { once: true });
+    /* No backend prewarm on page load: the greeting TTS audio is ~2.1 MB and
+       must not download for visitors who never open the assistant. The
+       greeting is prefetched on first open instead (see togglePanel). */
   }
   function enterVoiceMode() {
     voiceMode = true;
@@ -736,8 +732,11 @@
     document.body.classList.toggle('va-open', opened);
     btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
     if (opened) {
-      /* Chat first, like ChatGPT: type normally, mic starts voice mode. */
+      /* Chat first, like ChatGPT: type normally, mic starts voice mode.
+         First explicit interaction: now warm the backend and prefetch the
+         greeting audio so voice mode starts fast (never on page load). */
       checkConnection();
+      prefetchGreeting();
       if (!greeted) { greeted = true; addMsg(GREET[lang], 'bot'); }
       input.focus();
     } else {
